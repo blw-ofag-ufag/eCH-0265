@@ -2,7 +2,7 @@
 
 ## Which queries are available?
 
-Ready-to-use SPARQL queries against the published eCH-0265 graph on [LINDAS](https://lindas.admin.ch/). These serve as examples for data consumers and are not part of the build pipeline.
+Ready-to-use SPARQL queries against the published eCH-0265 graph on [LINDAS](https://lindas.admin.ch/sparql/). These serve as examples for data consumers and are not part of the build pipeline.
 
 | File | Returns |
 |:-----|:--------|
