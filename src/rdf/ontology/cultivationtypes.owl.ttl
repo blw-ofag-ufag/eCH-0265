@@ -3802,7 +3802,7 @@ cultivationtype:908 a eCH-0265:CultivationType ;
 cultivationtype:909 a eCH-0265:CultivationType ;
     schema:name "Hausgärten"@de,
         "Home gardens"@en,
-        "Jardins potager"@fr,
+        "Jardins potagers"@fr,
         "Giardini e orti domestici"@it ;
     rdfs:subClassOf cultivationtype:12 .
 
