@@ -438,6 +438,7 @@ def test_naebi_hierarchy_matches_api(final_graph, naebi_api_crops):
 # PLANT PROTECTION CROPS (PSM)
 # ==============================================================================
 
+@pytest.mark.xfail(reason="PSM source data has central crops deleted, test is deactivated because of this.")
 def test_psm_crops_match_source(psm_local_names, psm_source):
     """Exactly the crops of the published PSM code list are represented."""
     source_names = psm_source["names"]
@@ -465,6 +466,8 @@ def test_psm_crop_names_match_source(psm_local_names, psm_source):
         name_drift(psm_local_names, source_names, languages),
     )
 
+
+@pytest.mark.xfail(reason="PSM source data has central crops deleted, test is deactivated because of this.")
 def test_psm_hierarchy_matches_source(final_graph, psm_source):
     """Every crop has exactly the broader concepts of the published PSM code list."""
     local_parents = grouped_values(final_graph, """
