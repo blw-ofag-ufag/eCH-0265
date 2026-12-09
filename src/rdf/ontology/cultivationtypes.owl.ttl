@@ -3740,8 +3740,7 @@ cultivationtype:901 a eCH-0265:CultivationType ;
         "Forest"@en,
         "Forêt"@fr,
         "Bosco"@it ;
-    schema:alternateName "Allg. Forstwirtschaft"@de ;
-    rdfs:subClassOf eCH-0265:Cultivation .
+    rdfs:subClassOf cultivationtype:1172 .
 
 cultivationtype:902 a eCH-0265:CultivationType ;
     schema:name "Übrige unproduktive Flächen"@de,
@@ -5174,6 +5173,13 @@ cultivationtype:1171 a eCH-0265:CultivationType ;
         "Domaine d'application «culture maraîchère en général» de l'index des produits phytosanitaires. Comprend la culture maraîchère ainsi que toutes les cucurbitacées, y compris les courges à huile, qui sont cultivées en grandes cultures et ne font pas partie de la culture maraîchère."@fr,
         "Campo d'applicazione «orticoltura in generale» dell'elenco dei prodotti fitosanitari. Comprende l'orticoltura e tutte le cucurbitacee, incluse le zucche per l'estrazione di olio, che sono coltivate in campicoltura e non fanno parte dell'orticoltura."@it ;
     rdfs:subClassOf cultivationtype:464 .
+
+cultivationtype:1172 a eCH-0265:CultivationType ;
+    schema:name "Forstwirtschaft allgemein"@de,
+        "Forestry in general"@en,
+        "Sylviculture en général"@fr,
+        "Selvicoltura in generale"@it ;
+    rdfs:subClassOf cultivationtype:12 .
 
 cultivationtype:1170 a eCH-0265:CultivationType ;
     schema:name "Übrige Wiesen mit Düngeverbot"@de,

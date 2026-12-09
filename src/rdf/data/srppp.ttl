@@ -2153,7 +2153,7 @@ psm:296 a eCH-0265:PlantProtectionCrop ;
         "sylviculture en général"@fr,
         "Selvicoltura in generale"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:901 .
+    eCH-0265:exactMatch cultivationtype:1172 .
 
 psm:297 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
