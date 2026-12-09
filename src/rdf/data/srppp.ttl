@@ -1595,7 +1595,7 @@ psm:242 a eCH-0265:PlantProtectionCrop ;
         "terres ouvertes"@fr,
         "Superficie coltiva aperta"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:1 .
+    eCH-0265:exactMatch cultivationtype:910 .
 
 psm:243 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
