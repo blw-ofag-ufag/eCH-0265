@@ -3429,6 +3429,7 @@ cultivationtype:717 a eCH-0265:CultivationType ;
         "Vineyards with natural biodiversity"@en,
         "Surfaces viticoles présentant une biodiversité naturelle"@fr,
         "Vigneti con biodiversità naturale"@it ;
+    schema:alternateName "Rebflächen mit hoher Artenvielfalt"@de ;
     rdfs:subClassOf cultivationtype:4 .
 
 cultivationtype:718 a eCH-0265:CultivationType ;
