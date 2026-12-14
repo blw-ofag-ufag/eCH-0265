@@ -293,7 +293,7 @@ cultivationtype:33 a eCH-0265:CultivationType ;
         "Valerian"@en,
         "Valériane"@fr,
         "Valeriana"@it ;
-    rdfs:subClassOf cultivationtype:209 .
+    rdfs:subClassOf cultivationtype:209, cultivationtype:83 .
 
 cultivationtype:34 a eCH-0265:CultivationType ;
     schema:name "Begonie"@de,
@@ -1697,7 +1697,7 @@ cultivationtype:279 a eCH-0265:CultivationType ;
         "Grecian foxglove"@en,
         "Digitale lanifère"@fr,
         "Digitale lanata"@it ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:706, cultivationtype:83 .
 
 cultivationtype:282 a eCH-0265:CultivationType ;
     schema:name "Stielmus"@de,
@@ -1734,7 +1734,7 @@ cultivationtype:287 a eCH-0265:CultivationType ;
         "Erba limona"@it,
         "Balm mint"@en,
         "Common balm"@en ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:706, cultivationtype:67 .
 
 cultivationtype:288 a eCH-0265:CultivationType ;
     schema:name "Himbeere"@de,
@@ -2129,7 +2129,7 @@ cultivationtype:412 a eCH-0265:CultivationType ;
         "Sweet cicely"@en,
         "Cerfeuil musqué"@fr,
         "Finocchiella"@it ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:706, cultivationtype:67 .
 
 cultivationtype:413 a eCH-0265:CultivationType ;
     schema:name "Weisskohl"@de ,
