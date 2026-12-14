@@ -2628,14 +2628,14 @@ cultivationtype:532 a  eCH-0265:CultivationType ;
         "Low-THC hemp according to FOAG variety list"@en,
         "Chanvre sorte pauvre en THC selon liste OFAG"@fr,
         "Canapa varietà a basso tenore in THC cfr. elenco delle varietà UFAG"@it ;
-    rdfs:subClassOf cultivationtype:535 .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:533 a  eCH-0265:CultivationType ;
     schema:name "Hanf andere Sorten"@de,
         "Hemp other varieties"@en,
         "Chanvre autres variétés"@fr,
         "Canapa altre varietà"@it ;
-    rdfs:subClassOf cultivationtype:535 .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:534 a eCH-0265:CultivationType ;
     schema:name "Lein"@de,
@@ -2645,13 +2645,12 @@ cultivationtype:534 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:1 .
 
 cultivationtype:535 a eCH-0265:CultivationType ;
-    schema:name "Hanf"@de,
-        "Hemp"@en,
-        "Chanvre"@fr,
-        "Canapa"@it ;
-    schema:description "Der Anbau von Hanf für jegliche Zwecke."@de ;
-    rdfs:subClassOf cultivationtype:1 ;
-    eCH-0265:botanicalPlant taxon:1CNIG .
+    schema:name "Hanf nur Sorten nach BLW- und EU-Sortenkatalog"@de,
+        "Hemp only varieties according to FOAG and EU catalogue"@en,
+        "Chanvre uniquement variétés selon catalogue OFAG et UE"@fr,
+        "Canapa unicamente varietà nel catalogo UFAG e UE"@it ;
+    rdfs:subClassOf cultivationtype:1175 ;
+    eCH-0265:botanicalPlant taxon:CNISA .
 
 cultivationtype:536 a eCH-0265:CultivationType ;
     schema:name "Bohnen und Wicken zur Körnergewinnung"@de,
@@ -2977,7 +2976,7 @@ cultivationtype:575 a eCH-0265:CultivationType ;
         "Chanvre pour l’utilisation des graines"@fr,
         "Canapa per i semi"@it ;
     schema:description "Der Anbau von Hanf zur Körnergewinnung."@de ;
-    rdfs:subClassOf cultivationtype:535 ;
+    rdfs:subClassOf cultivationtype:1175 ;
     eCH-0265:botanicalPlant taxon:CNISA .
 
 cultivationtype:576 a eCH-0265:CultivationType ;
@@ -2986,7 +2985,7 @@ cultivationtype:576 a eCH-0265:CultivationType ;
         "Chanvre pour l’utilisation des fibres"@fr,
         "Canapa da fibra"@it ;
     schema:description "Der Anbau von Hanf für die Produktion von Seil, Textilien, Dämmstoff, Papier etc."@de ;
-    rdfs:subClassOf cultivationtype:535 ;
+    rdfs:subClassOf cultivationtype:1175 ;
     eCH-0265:botanicalPlant taxon:CNISA .
 
 cultivationtype:577 a eCH-0265:CultivationType ;
@@ -2995,7 +2994,7 @@ cultivationtype:577 a eCH-0265:CultivationType ;
         "Autre chanvre"@fr,
         "Altra canapa"@it ;
     schema:description "Hanf, der weder zur Körnergewinnung noch für die Nutzung der Fasern angebaut wird."@de ;
-    rdfs:subClassOf cultivationtype:535 ;
+    rdfs:subClassOf cultivationtype:1175 ;
     eCH-0265:botanicalPlant taxon:1CNIG .
 
 cultivationtype:578 a eCH-0265:CultivationType ;
@@ -5159,6 +5158,14 @@ cultivationtype:1168 a eCH-0265:CultivationType ;
         "Zucchine seminate estate e autunno"@it ;
     rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
 
+cultivationtype:1170 a eCH-0265:CultivationType ;
+    schema:name "Übrige Wiesen mit Düngeverbot"@de,
+        "Other meadows with fertilisation ban"@en,
+        "Autres prairies avec interdiction de fumure"@fr,
+        "Altri prati con divieto di concimazione"@it ;
+    rdfs:subClassOf cultivationtype:2 ;
+    eCH-0265:managementIntensity intensity:Extensive .
+
 cultivationtype:1171 a eCH-0265:CultivationType ;
     schema:name "Gemüsebau allgemein im Pflanzenschutz"@de,
         "General vegetable production in plant protection"@en,
@@ -5193,13 +5200,14 @@ cultivationtype:1174 a eCH-0265:CultivationType ;
         "Prosohirse"@de ;
     rdfs:subClassOf cultivationtype:542 .
 
-cultivationtype:1170 a eCH-0265:CultivationType ;
-    schema:name "Übrige Wiesen mit Düngeverbot"@de,
-        "Other meadows with fertilisation ban"@en,
-        "Autres prairies avec interdiction de fumure"@fr,
-        "Altri prati con divieto di concimazione"@it ;
-    rdfs:subClassOf cultivationtype:2 ;
-    eCH-0265:managementIntensity intensity:Extensive .
+cultivationtype:1175 a eCH-0265:CultivationType ;
+    schema:name "Hanf"@de,
+        "Hemp"@en,
+        "Chanvre"@fr,
+        "Canapa"@it ;
+    schema:description "Der Anbau von Hanf für jegliche Zwecke."@de ;
+    rdfs:subClassOf cultivationtype:1 ;
+    eCH-0265:botanicalPlant taxon:1CNIG .
 
 cultivationtype:1180 a eCH-0265:CultivationType ;
     schema:name "Aprikosenanlage hoher Ertrag"@de,
@@ -6057,7 +6065,7 @@ cultivationtype:1317 a eCH-0265:CultivationType ;
 [] a owl:AllDisjointClasses ;
     owl:members (
         cultivationtype:534
-        cultivationtype:535
+        cultivationtype:1175
         cultivationtype:541
         cultivationtype:544
         cultivationtype:551
@@ -6099,7 +6107,7 @@ cultivationtype:1317 a eCH-0265:CultivationType ;
         cultivationtype:557
     ) .
 
-# Disjoint AGIS subclasses of cultivationtype:535
+# Disjoint AGIS subclasses of cultivationtype:1175
 [] a owl:AllDisjointClasses ;
     owl:members (
         cultivationtype:575

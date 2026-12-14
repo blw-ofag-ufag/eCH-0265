@@ -3149,7 +3149,7 @@ psm:82 a eCH-0265:PlantProtectionCrop ;
         "Chanvre"@fr,
         "Canapa"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:535 .
+    eCH-0265:exactMatch cultivationtype:1175 .
 
 psm:83 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
