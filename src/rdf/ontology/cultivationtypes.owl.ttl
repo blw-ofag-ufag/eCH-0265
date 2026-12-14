@@ -2716,10 +2716,7 @@ cultivationtype:542 a eCH-0265:CultivationType ;
         "Millet"@en,
         "Millet"@fr,
         "Miglio"@it ;
-    schema:alternateName "Rispenhirse"@de,
-        "Echte Hirse"@de,
-        "Prosohirse"@de,
-        "Baraga"@de ;
+    schema:alternateName "Baraga"@de ;
     rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:543 a eCH-0265:CultivationType ;
@@ -5186,6 +5183,15 @@ cultivationtype:1173 a eCH-0265:CultivationType ;
         "Viticulture en général"@fr,
         "Viticoltura in generale"@it ;
     rdfs:subClassOf cultivationtype:465 .
+
+cultivationtype:1174 a eCH-0265:CultivationType ;
+    schema:name "Rispenhirse"@de,
+        "Proso millet"@en,
+        "Millet commun"@fr,
+        "Miglio comune"@it ;
+    schema:alternateName "Echte Hirse"@de,
+        "Prosohirse"@de ;
+    rdfs:subClassOf cultivationtype:542 .
 
 cultivationtype:1170 a eCH-0265:CultivationType ;
     schema:name "Übrige Wiesen mit Düngeverbot"@de,
