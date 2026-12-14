@@ -71,9 +71,8 @@ cultivationtype:4 a eCH-0265:CultivationType ;
         "Vines"@en,
         "Vignobles"@fr,
         "Vigna"@it ;
-    schema:alternateName "Weinbau"@de ,
-        "Weinreben"@de;
-    rdfs:subClassOf cultivationtype:465 ;
+    schema:alternateName "Weinreben"@de ;
+    rdfs:subClassOf cultivationtype:1173 ;
     owl:unionOf ( cultivationtype:701 cultivationtype:735 ) .
 
 cultivationtype:5 a eCH-0265:CultivationType ;
@@ -5180,6 +5179,13 @@ cultivationtype:1172 a eCH-0265:CultivationType ;
         "Sylviculture en général"@fr,
         "Selvicoltura in generale"@it ;
     rdfs:subClassOf cultivationtype:12 .
+
+cultivationtype:1173 a eCH-0265:CultivationType ;
+    schema:name "Weinbau allgemein"@de,
+        "Viticulture in general"@en,
+        "Viticulture en général"@fr,
+        "Viticoltura in generale"@it ;
+    rdfs:subClassOf cultivationtype:465 .
 
 cultivationtype:1170 a eCH-0265:CultivationType ;
     schema:name "Übrige Wiesen mit Düngeverbot"@de,
