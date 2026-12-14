@@ -5086,7 +5086,7 @@ cultivationtype:1163 a eCH-0265:CultivationType ;
         "Planted courgette early short-season crop"@en,
         "Courgette plantée culture courte précoce"@fr,
         "Zucchine piantate coltura breve precoce"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1164 a eCH-0265:CultivationType ;
     schema:name "Patisson und Kürbis im geschützten Anbau"@de,
@@ -5100,7 +5100,7 @@ cultivationtype:1165 a eCH-0265:CultivationType ;
         "Planted courgette summer and autumn"@en,
         "Courgette plantée été et automne"@fr,
         "Zucchine piantate estate e autunno"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1166 a eCH-0265:CultivationType ;
     schema:name "Zucchetti geschützter Anbau"@de,
@@ -5121,7 +5121,7 @@ cultivationtype:1168 a eCH-0265:CultivationType ;
         "Zucchini sown summer and fall"@en,
         "Courgette semée été et automne"@fr,
         "Zucchine seminate estate e autunno"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1170 a eCH-0265:CultivationType ;
     schema:name "Übrige Wiesen mit Düngeverbot"@de,
