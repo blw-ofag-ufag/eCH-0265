@@ -5209,6 +5209,13 @@ cultivationtype:1175 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:1 ;
     eCH-0265:botanicalPlant taxon:1CNIG .
 
+cultivationtype:1176 a eCH-0265:CultivationType ;
+    schema:name "Übriger Ökoausgleich"@de,
+        "Other ecological compensation"@en,
+        "Autre compensation écologique"@fr,
+        "Altre superfici per la compensazione ecologica"@it ;
+    rdfs:subClassOf eCH-0265:Cultivation .
+
 cultivationtype:1180 a eCH-0265:CultivationType ;
     schema:name "Aprikosenanlage hoher Ertrag"@de,
         "Apricot orchard high yield"@en,
