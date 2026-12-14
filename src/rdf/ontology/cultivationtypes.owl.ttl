@@ -1281,7 +1281,7 @@ cultivationtype:207 a eCH-0265:CultivationType ;
         "Cornichons"@fr,
         "Cetrioli da conserva"@it ;
     schema:alternateName "Essiggurken"@de ;
-    rdfs:subClassOf cultivationtype:32 .
+    rdfs:subClassOf cultivationtype:32, cultivationtype:1079 .
 
 cultivationtype:208 a eCH-0265:CultivationType ;
     schema:name "Löwenzahn"@de,
@@ -4479,15 +4479,12 @@ cultivationtype:1078 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:31 .
 
 cultivationtype:1079 a eCH-0265:CultivationType ;
-    schema:name "Gurken und Essiggurken"@de,
-        "Cucumbers and gherkins"@en,
-        "Concombres et cornichons"@fr,
-        "Cetrioli e cetriolini"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 ;
-    owl:unionOf (
-        cultivationtype:32
-        cultivationtype:207
-    ) .
+    schema:name "Gurken und Essiggurken (Freiland)"@de,
+        "Cucumbers and gherkins (open field)"@en,
+        "Concombres et cornichons (plein champ)"@fr,
+        "Cetrioli e cetriolini (pieno campo)"@it ;
+    rdfs:subClassOf cultivationtype:32,
+        cultivationtype:24 .
 
 cultivationtype:1080 a eCH-0265:CultivationType ;
     schema:name "Intensive Weiden und Mähweiden"@de,
