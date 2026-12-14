@@ -5217,6 +5217,13 @@ cultivationtype:1176 a eCH-0265:CultivationType ;
         "Altre superfici per la compensazione ecologica"@it ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
+cultivationtype:1177 a eCH-0265:CultivationType ;
+    schema:name "Rosenkohl Strünke abgeführt"@de,
+        "Brussels sprouts stalks removed"@en,
+        "Chou de Bruxelles troncs exportés"@fr,
+        "Cavoli di Bruxelles fusto principale asportato"@it ;
+    rdfs:subClassOf cultivationtype:473 .
+
 cultivationtype:1180 a eCH-0265:CultivationType ;
     schema:name "Aprikosenanlage hoher Ertrag"@de,
         "Apricot orchard high yield"@en,
