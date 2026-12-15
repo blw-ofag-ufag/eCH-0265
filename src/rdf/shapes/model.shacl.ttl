@@ -181,6 +181,29 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
             }
         """ ;
     ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "AGIS crop maps to the same or a narrower cultivation type than AGIS crop {?value}, and their validity periods overlap" ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+            SELECT $this ?value
+            WHERE {
+                $this eCH-0265:exactMatch ?type ;
+                    schema:validFrom ?from .
+                ?value a eCH-0265:DirectPaymentCrop ;
+                    eCH-0265:exactMatch ?otherType ;
+                    schema:validFrom ?otherFrom .
+                FILTER ($this != ?value)
+                ?type rdfs:subClassOf* ?otherType .
+                OPTIONAL { $this schema:validThrough ?through . }
+                OPTIONAL { ?value schema:validThrough ?otherThrough . }
+                FILTER ((!BOUND(?otherThrough) || STR(?from) <= STR(?otherThrough))
+                     && (!BOUND(?through) || STR(?otherFrom) <= STR(?through)))
+            }
+        """ ;
+    ] ;
     sh:property
         [
             sh:order 1 ;
