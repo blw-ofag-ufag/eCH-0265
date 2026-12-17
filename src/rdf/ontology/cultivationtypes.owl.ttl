@@ -70,12 +70,13 @@ cultivationtype:4 a eCH-0265:CultivationType ;
         "Vines"@en,
         "Vignobles"@fr,
         "Vigna"@it ;
-    schema:alternateName "Weinreben"@de ;
+    schema:alternateName "Weinbau"@de ,
+        "Weinreben"@de;
     schema:description "Mit Reben bestockte Flächen (Rebflächen) mit Ertrags- und Jungreben, mit und ohne regionsspezifische Biodiversitätsförderflächen."@de,
         "Areas planted with vines (vineyards) with productive and young vines, with and without region-specific biodiversity promotion areas."@en,
         "Surfaces plantées de vignes (surfaces viticoles) avec vigne en production et jeune vigne, avec et sans surfaces de promotion de la biodiversité spécifiques à la région."@fr,
         "Superfici coltivate a vite (vigneti) con vite in produzione e ceppi giovani, con e senza superfici per la promozione della biodiversità specifiche di una regione."@it ;
-    rdfs:subClassOf cultivationtype:1173 ;
+    rdfs:subClassOf cultivationtype:465 ;
     owl:unionOf ( cultivationtype:701 cultivationtype:735 ) .
 
 cultivationtype:5 a eCH-0265:CultivationType ;
@@ -5171,17 +5172,6 @@ cultivationtype:1172 a eCH-0265:CultivationType ;
         "Domaine d'application «sylviculture en général» de l'index des produits phytosanitaires. Comprend la forêt, les pépinières forestières ainsi que les grumes en forêt et sur les places de stockage."@fr,
         "Campo d'applicazione «selvicoltura in generale» dell'elenco dei prodotti fitosanitari. Comprende il bosco, i vivai forestali nonché i tronchi abbattuti nella foresta e presso piazzali di deposito."@it ;
     rdfs:subClassOf cultivationtype:12 .
-
-cultivationtype:1173 a eCH-0265:CultivationType ;
-    schema:name "Weinbau allgemein"@de,
-        "Viticulture in general"@en,
-        "Viticulture en général"@fr,
-        "Viticoltura in generale"@it ;
-    schema:description "Anwendungsbereich «allg. Weinbau» im Pflanzenschutzmittelverzeichnis, einschliesslich Ertrags- und Jungreben."@de,
-        "Scope «allg. Weinbau» in the plant protection product register, including productive and young vines."@en,
-        "Domaine d'application «viticulture en général» de l'index des produits phytosanitaires, y compris la vigne en production et la jeune vigne."@fr,
-        "Campo d'applicazione «viticoltura in generale» dell'elenco dei prodotti fitosanitari, incluse la vite in produzione e i ceppi giovani."@it ;
-    rdfs:subClassOf cultivationtype:465 .
 
 cultivationtype:1174 a eCH-0265:CultivationType ;
     schema:name "Rispenhirse"@de,
