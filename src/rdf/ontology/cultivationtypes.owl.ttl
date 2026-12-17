@@ -1039,7 +1039,7 @@ cultivationtype:162 a eCH-0265:CultivationType ;
         "Forest nurseries"@en,
         "Pépinières forestières"@fr,
         "Vivai forestali"@it ;
-    rdfs:subClassOf cultivationtype:901 .
+    rdfs:subClassOf cultivationtype:1172 .
 
 cultivationtype:165 a eCH-0265:CultivationType ;
     schema:name "Puffbohne"@de,
@@ -3377,7 +3377,8 @@ cultivationtype:713 a eCH-0265:CultivationType ;
         "Forest plant nurseries outside forest areas"@en,
         "Pépinières de plantes forestières hors zone forestière"@fr,
         "Vivai forestali fuori delle zone forestali"@it ;
-    rdfs:subClassOf cultivationtype:750 .
+    rdfs:subClassOf cultivationtype:162,
+        cultivationtype:750 .
 
 cultivationtype:714 a eCH-0265:CultivationType ;
     schema:name "Ziersträucher sowie Ziergehölze und Zierstauden"@de,
@@ -3720,7 +3721,8 @@ cultivationtype:901 a eCH-0265:CultivationType ;
         "Forest area outside the utilised agricultural area."@en,
         "Surface forestière non comprise dans la surface agricole utile."@fr,
         "Superficie boschiva fuori della superficie agricola utile."@it ;
-    rdfs:subClassOf cultivationtype:1172 .
+    rdfs:subClassOf cultivationtype:12,
+        cultivationtype:1172 .
 
 cultivationtype:902 a eCH-0265:CultivationType ;
     schema:name "Übrige unproduktive Flächen"@de,
@@ -5171,11 +5173,11 @@ cultivationtype:1172 a eCH-0265:CultivationType ;
         "Forestry in general"@en,
         "Sylviculture en général"@fr,
         "Selvicoltura in generale"@it ;
-    schema:description "Anwendungsbereich «Forstwirtschaft allg.» im Pflanzenschutzmittelverzeichnis. Umfasst den Wald, forstliche Pflanzgärten sowie liegendes Rundholz im Wald und auf Lagerplätzen."@de,
-        "Scope «Forstwirtschaft allg.» in the plant protection product register. Covers the forest, forest nurseries and felled roundwood in the forest and at storage sites."@en,
-        "Domaine d'application «sylviculture en général» de l'index des produits phytosanitaires. Comprend la forêt, les pépinières forestières ainsi que les grumes en forêt et sur les places de stockage."@fr,
-        "Campo d'applicazione «selvicoltura in generale» dell'elenco dei prodotti fitosanitari. Comprende il bosco, i vivai forestali nonché i tronchi abbattuti nella foresta e presso piazzali di deposito."@it ;
-    rdfs:subClassOf cultivationtype:12 .
+    schema:description "Bewirtschaftung des Waldes und forstlicher Pflanzgärten, einschliesslich des im Wald und auf Lagerplätzen liegenden Rundholzes."@de,
+        "Management of forests and forest nurseries, including roundwood lying in the forest and at storage sites."@en,
+        "Exploitation de la forêt et des pépinières forestières, y compris le bois rond entreposé en forêt et sur les places de dépôt."@fr,
+        "Gestione del bosco e dei vivai forestali, compreso il legname tondo depositato nel bosco e su piazzali di deposito."@it ;
+    rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:1174 a eCH-0265:CultivationType ;
     schema:name "Rispenhirse"@de,
