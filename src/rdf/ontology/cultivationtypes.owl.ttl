@@ -41,9 +41,7 @@ cultivationtype:1 a eCH-0265:CultivationType ;
         "Arable land"@en,
         "Terres cultivées"@fr,
         "Superficie coltiva"@it ;
-    schema:alternateName "Ackerkulturen"@de,
-        "Ackerbau"@de,
-        "Domaine app. grande culture"@fr ;
+    schema:alternateName "Ackerkulturen"@de ;
     schema:description "Umfasst Flächen, die im Rahmen der Fruchtfolge für den Anbau von einjährigen oder temporären Kulturen genutzt werden."@de ;
     rdfs:subClassOf cultivationtype:464 .
 
@@ -4115,11 +4113,13 @@ cultivationtype:1022 a eCH-0265:CultivationType ;
         "Grandes cultures"@fr,
         "Campicoltura"@it ;
     schema:alternateName "Allg. Feldbau"@de,
-        "Grande culture en général"@fr ;
-    schema:description "Die im Pflanzenschutzmittelverzeichnis unter «Feldbau allg.» aufgeführten Ackerkulturen, z. B. Getreide, Mais, Kartoffeln, Futter- und Zuckerrüben, Raps, Sonnenblumen, Ackerbohnen, Eiweisserbsen und Sojabohnen."@de,
-        "The arable crops listed under «Feldbau allg.» in the plant protection product register, e.g. cereals, maize, potatoes, fodder and sugar beet, rapeseed, sunflowers, field beans, protein peas and soybeans."@en,
-        "Les grandes cultures répertoriées sous «grande culture en général» dans l'index des produits phytosanitaires, p. ex. les céréales, le maïs, les pommes de terre, les betteraves à sucre et fourragères, le colza, le tournesol, la féverole, le pois protéagineux et le soja."@fr,
-        "Le colture campicole elencate sotto «campicoltura in generale» nell'elenco dei prodotti fitosanitari, p. es. cereali, mais, patate, barbabietole da foraggio e da zucchero, colza, girasole, fava, pisello proteico e soia."@it ;
+        "Ackerbau"@de,
+        "Grande culture en général"@fr,
+        "Domaine app. grande culture"@fr ;
+    schema:description "Anbau von Ackerkulturen wie Getreide, Hackfrüchten, Körnerleguminosen und Ölsaaten. Gemüse-, Beeren-, Gewürz- und Medizinalpflanzenkulturen gehören nicht dazu."@de,
+        "Cultivation of arable crops such as cereals, root crops, grain legumes and oilseeds. Vegetable, berry, spice and medicinal plant crops are not included."@en,
+        "Culture de grandes cultures telles que les céréales, les plantes sarclées, les légumineuses à graines et les oléagineux. Les cultures maraîchères, de petits fruits, de plantes aromatiques et médicinales n'en font pas partie."@fr,
+        "Coltivazione di colture campicole come cereali, piante sarchiate, leguminose da granella e semi oleosi. Le colture orticole, di bacche, di piante aromatiche e medicinali non ne fanno parte."@it ;
     rdfs:subClassOf cultivationtype:910 .
 
 cultivationtype:1023 a eCH-0265:CultivationType ;
