@@ -43,8 +43,7 @@ cultivationtype:1 a eCH-0265:CultivationType ;
         "Superficie coltiva"@it ;
     schema:alternateName "Ackerkulturen"@de,
         "Ackerbau"@de,
-        "Domaine app. grande culture"@fr,
-        "Grande culture en général"@fr ;
+        "Domaine app. grande culture"@fr ;
     schema:description "Umfasst Flächen, die im Rahmen der Fruchtfolge für den Anbau von einjährigen oder temporären Kulturen genutzt werden."@de ;
     rdfs:subClassOf cultivationtype:464 .
 
@@ -4115,7 +4114,12 @@ cultivationtype:1022 a eCH-0265:CultivationType ;
         "Arable farming"@en,
         "Grandes cultures"@fr,
         "Campicoltura"@it ;
-    schema:alternateName "Allg. Feldbau"@de ;
+    schema:alternateName "Allg. Feldbau"@de,
+        "Grande culture en général"@fr ;
+    schema:description "Die im Pflanzenschutzmittelverzeichnis unter «Feldbau allg.» aufgeführten Ackerkulturen, z. B. Getreide, Mais, Kartoffeln, Futter- und Zuckerrüben, Raps, Sonnenblumen, Ackerbohnen, Eiweisserbsen und Sojabohnen."@de,
+        "The arable crops listed under «Feldbau allg.» in the plant protection product register, e.g. cereals, maize, potatoes, fodder and sugar beet, rapeseed, sunflowers, field beans, protein peas and soybeans."@en,
+        "Les grandes cultures répertoriées sous «grande culture en général» dans l'index des produits phytosanitaires, p. ex. les céréales, le maïs, les pommes de terre, les betteraves à sucre et fourragères, le colza, le tournesol, la féverole, le pois protéagineux et le soja."@fr,
+        "Le colture campicole elencate sotto «campicoltura in generale» nell'elenco dei prodotti fitosanitari, p. es. cereali, mais, patate, barbabietole da foraggio e da zucchero, colza, girasole, fava, pisello proteico e soia."@it ;
     rdfs:subClassOf cultivationtype:910 .
 
 cultivationtype:1023 a eCH-0265:CultivationType ;
