@@ -72,6 +72,10 @@ cultivationtype:4 a eCH-0265:CultivationType ;
         "Vignobles"@fr,
         "Vigna"@it ;
     schema:alternateName "Weinreben"@de ;
+    schema:description "Mit Reben bestockte Flächen (Rebflächen) mit Ertrags- und Jungreben, mit und ohne regionsspezifische Biodiversitätsförderflächen."@de,
+        "Areas planted with vines (vineyards) with productive and young vines, with and without region-specific biodiversity promotion areas."@en,
+        "Surfaces plantées de vignes (surfaces viticoles) avec vigne en production et jeune vigne, avec et sans surfaces de promotion de la biodiversité spécifiques à la région."@fr,
+        "Superfici coltivate a vite (vigneti) con vite in produzione e ceppi giovani, con e senza superfici per la promozione della biodiversità specifiche di una regione."@it ;
     rdfs:subClassOf cultivationtype:1173 ;
     owl:unionOf ( cultivationtype:701 cultivationtype:735 ) .
 
@@ -2649,6 +2653,10 @@ cultivationtype:535 a eCH-0265:CultivationType ;
         "Hemp only varieties according to FOAG and EU catalogue"@en,
         "Chanvre uniquement variétés selon catalogue OFAG et UE"@fr,
         "Canapa unicamente varietà nel catalogo UFAG e UE"@it ;
+    schema:description "Der Anbau von Hanf, beschränkt auf Sorten nach BLW- und EU-Sortenkatalog."@de,
+        "The cultivation of hemp, restricted to varieties according to the FOAG and EU catalogue."@en,
+        "La culture du chanvre, limitée aux variétés selon le catalogue OFAG et UE."@fr,
+        "La coltivazione della canapa, limitata alle varietà nel catalogo UFAG e UE."@it ;
     rdfs:subClassOf cultivationtype:1175 ;
     eCH-0265:botanicalPlant taxon:CNISA .
 
@@ -2716,6 +2724,10 @@ cultivationtype:542 a eCH-0265:CultivationType ;
         "Millet"@fr,
         "Miglio"@it ;
     schema:alternateName "Baraga"@de ;
+    schema:description "Hirse, ausgenommen Sorghum."@de,
+        "Millet, excluding sorghum."@en,
+        "Millet, à l'exception du sorgho."@fr,
+        "Miglio, ad eccezione del sorgo."@it ;
     rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:543 a eCH-0265:CultivationType ;
@@ -3736,6 +3748,10 @@ cultivationtype:901 a eCH-0265:CultivationType ;
         "Forest"@en,
         "Forêt"@fr,
         "Bosco"@it ;
+    schema:description "Waldfläche ausserhalb der landwirtschaftlichen Nutzfläche."@de,
+        "Forest area outside the utilised agricultural area."@en,
+        "Surface forestière non comprise dans la surface agricole utile."@fr,
+        "Superficie boschiva fuori della superficie agricola utile."@it ;
     rdfs:subClassOf cultivationtype:1172 .
 
 cultivationtype:902 a eCH-0265:CultivationType ;
@@ -5183,6 +5199,10 @@ cultivationtype:1172 a eCH-0265:CultivationType ;
         "Forestry in general"@en,
         "Sylviculture en général"@fr,
         "Selvicoltura in generale"@it ;
+    schema:description "Anwendungsbereich «Forstwirtschaft allg.» im Pflanzenschutzmittelverzeichnis. Umfasst den Wald, forstliche Pflanzgärten sowie liegendes Rundholz im Wald und auf Lagerplätzen."@de,
+        "Scope «Forstwirtschaft allg.» in the plant protection product register. Covers the forest, forest nurseries and felled roundwood in the forest and at storage sites."@en,
+        "Domaine d'application «sylviculture en général» de l'index des produits phytosanitaires. Comprend la forêt, les pépinières forestières ainsi que les grumes en forêt et sur les places de stockage."@fr,
+        "Campo d'applicazione «selvicoltura in generale» dell'elenco dei prodotti fitosanitari. Comprende il bosco, i vivai forestali nonché i tronchi abbattuti nella foresta e presso piazzali di deposito."@it ;
     rdfs:subClassOf cultivationtype:12 .
 
 cultivationtype:1173 a eCH-0265:CultivationType ;
@@ -5190,6 +5210,10 @@ cultivationtype:1173 a eCH-0265:CultivationType ;
         "Viticulture in general"@en,
         "Viticulture en général"@fr,
         "Viticoltura in generale"@it ;
+    schema:description "Anwendungsbereich «allg. Weinbau» im Pflanzenschutzmittelverzeichnis, einschliesslich Ertrags- und Jungreben."@de,
+        "Scope «allg. Weinbau» in the plant protection product register, including productive and young vines."@en,
+        "Domaine d'application «viticulture en général» de l'index des produits phytosanitaires, y compris la vigne en production et la jeune vigne."@fr,
+        "Campo d'applicazione «viticoltura in generale» dell'elenco dei prodotti fitosanitari, incluse la vite in produzione e i ceppi giovani."@it ;
     rdfs:subClassOf cultivationtype:465 .
 
 cultivationtype:1174 a eCH-0265:CultivationType ;
@@ -5199,6 +5223,10 @@ cultivationtype:1174 a eCH-0265:CultivationType ;
         "Miglio comune"@it ;
     schema:alternateName "Echte Hirse"@de,
         "Prosohirse"@de ;
+    schema:description "Die Art Rispenhirse (Panicum miliaceum), auch Echte Hirse oder Prosohirse genannt."@de,
+        "The species proso millet (Panicum miliaceum), also called common millet."@en,
+        "L'espèce millet commun (Panicum miliaceum)."@fr,
+        "La specie miglio comune (Panicum miliaceum)."@it ;
     rdfs:subClassOf cultivationtype:542 .
 
 cultivationtype:1175 a eCH-0265:CultivationType ;
@@ -5206,7 +5234,10 @@ cultivationtype:1175 a eCH-0265:CultivationType ;
         "Hemp"@en,
         "Chanvre"@fr,
         "Canapa"@it ;
-    schema:description "Der Anbau von Hanf für jegliche Zwecke."@de ;
+    schema:description "Der Anbau von Hanf für jegliche Zwecke."@de,
+        "The cultivation of hemp for any purpose."@en,
+        "La culture du chanvre à toutes fins."@fr,
+        "La coltivazione della canapa per qualsiasi scopo."@it ;
     rdfs:subClassOf cultivationtype:1 ;
     eCH-0265:botanicalPlant taxon:1CNIG .
 
@@ -5215,6 +5246,10 @@ cultivationtype:1176 a eCH-0265:CultivationType ;
         "Other ecological compensation"@en,
         "Autre compensation écologique"@fr,
         "Altre superfici per la compensazione ecologica"@it ;
+    schema:description "Unterkategorie «übriger Ökoausgleich» der Suisse-Bilanz. Umfasst Hecken und Feldgehölze, Hochstamm-Obstbäume, Nussbäume, Edelkastanien sowie Streue- und Torfland; nicht alle davon sind Biodiversitätsförderflächen."@de,
+        "Subcategory «übriger Ökoausgleich» of the Suisse-Bilanz. Covers hedges and field trees, high-stem fruit trees, walnut trees, sweet chestnuts as well as litter and peat land; not all of them are biodiversity promotion areas."@en,
+        "Sous-catégorie «autre compensation écologique» de la Suisse-Bilanz. Comprend les haies et bosquets, les arbres fruitiers à haute tige, les noyers, les châtaigniers ainsi que la litière et la tourbe ; tous ne sont pas des surfaces de promotion de la biodiversité."@fr,
+        "Sottocategoria «altre superfici per la compensazione ecologica» della Suisse-Bilanz. Comprende siepi e boschetti campestri, alberi da frutto ad alto fusto, noci, castagni nonché terreni da strame e da torba; non tutti sono superfici per la promozione della biodiversità."@it ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:1177 a eCH-0265:CultivationType ;
