@@ -1595,7 +1595,7 @@ psm:242 a eCH-0265:PlantProtectionCrop ;
         "terres ouvertes"@fr,
         "Superficie coltiva aperta"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:1 .
+    eCH-0265:exactMatch cultivationtype:910 .
 
 psm:243 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
@@ -2153,7 +2153,7 @@ psm:296 a eCH-0265:PlantProtectionCrop ;
         "sylviculture en général"@fr,
         "Selvicoltura in generale"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:901 .
+    eCH-0265:exactMatch cultivationtype:1172 .
 
 psm:297 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
@@ -2612,7 +2612,7 @@ psm:338 a eCH-0265:PlantProtectionCrop ;
         "Common millet"@en,
         "Miglio"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:542 .
+    eCH-0265:exactMatch cultivationtype:1174 .
 
 psm:339 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;
@@ -3149,7 +3149,7 @@ psm:82 a eCH-0265:PlantProtectionCrop ;
         "Chanvre"@fr,
         "Canapa"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:535 .
+    eCH-0265:exactMatch cultivationtype:1175 .
 
 psm:83 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme psm:ConceptScheme ;

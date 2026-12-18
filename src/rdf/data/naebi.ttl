@@ -147,7 +147,7 @@ naebi:ECOBL a eCH-0265:NutrientBalanceCropSubCategory ;
     schema:name "übriger Ökoausgleich"@de,
         "Autre compensation écologique"@fr,
         "Altre sup. per la compensazione ecologica"@it ;
-    eCH-0265:exactMatch cultivationtype:414 .
+    eCH-0265:exactMatch cultivationtype:1176 .
 
 # ==============================================================================
 # NUTRIENT BALANCE CROPS
@@ -2497,7 +2497,7 @@ naebi:31 a eCH-0265:NutrientBalanceCrop ;
         "Cavolini di Bruxelles, fusto principale asportato"@it ;
     eCH-0265:cultivationCategory naebi:SPECIAL ;
     eCH-0265:cultivationSubCategory naebi:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:473 .
+    eCH-0265:exactMatch cultivationtype:1177 .
 
 naebi:310 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme naebi:ConceptScheme ;
