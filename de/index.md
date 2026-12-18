@@ -762,10 +762,10 @@ deterministische Abbildbarkeit (Abbildbar) und Abdeckung des Zielsystems
 
 | Quellsystem | Zielsystem |   N | Exakt | Abbildbar | Abdeckung |
 |:------------|:-----------|----:|------:|----------:|----------:|
-| NB          | PS         | 314 | 15.6% |     71.0% |     42.5% |
-| DZ          | PS         | 162 | 13.6% |     56.8% |     14.2% |
-| NB          | DZ         | 314 |  8.3% |     29.9% |     30.9% |
-| PS          | NB         | 240 | 20.4% |     28.8% |     17.8% |
+| NB          | PS         | 314 | 15.0% |     69.1% |     42.1% |
+| DZ          | PS         | 162 | 13.6% |     51.2% |     14.2% |
+| NB          | DZ         | 314 |  8.3% |     30.3% |     31.5% |
+| PS          | NB         | 240 | 19.6% |     27.5% |     17.5% |
 | DZ          | NB         | 162 | 16.0% |     23.5% |     10.5% |
 | PS          | DZ         | 240 |  9.2% |     18.8% |     21.6% |
 
@@ -1116,7 +1116,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-185 Instanzen mit je 9 bis 17 Tripeln (im Mittel 12.2)
+185 Instanzen mit je 9 bis 17 Tripeln (im Mittel 12.1)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20eCH-0265%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-0265%2F2%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%3Firi%20%3Fbroader%20%3FinScheme%20%3Fname%20%3Fidentifier%20%3FvalidFrom%20%3FvalidThrough%20%3FexactMatch%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fech%2F0265%2F2%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20eCH-0265%3ADirectPaymentCrop%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20skos%3Abroader%20%3Fbroader%20.%20%7D%0A%20%20%3Firi%20skos%3AinScheme%20%3FinScheme%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20%3Firi%20schema%3Aidentifier%20%3Fidentifier%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AvalidFrom%20%3FvalidFrom%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AvalidThrough%20%3FvalidThrough%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20eCH-0265%3AexactMatch%20%3FexactMatch%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -1216,6 +1216,28 @@ Referenztaxonomie.</td>
 
 ### Regeln (SPARQL)
 
+#### AGIS crop maps to the same or a narrower cultivation type than AGIS crop {?value}, and their validity periods overlap
+
+``` sparql
+PREFIX schema: <http://schema.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+SELECT $this ?value
+WHERE {
+    $this eCH-0265:exactMatch ?type ;
+        schema:validFrom ?from .
+    ?value a eCH-0265:DirectPaymentCrop ;
+        eCH-0265:exactMatch ?otherType ;
+        schema:validFrom ?otherFrom .
+    FILTER ($this != ?value)
+    ?type rdfs:subClassOf* ?otherType .
+    OPTIONAL { $this schema:validThrough ?through . }
+    OPTIONAL { ?value schema:validThrough ?otherThrough . }
+    FILTER ((!BOUND(?otherThrough) || STR(?from) <= STR(?otherThrough))
+         && (!BOUND(?through) || STR(?otherFrom) <= STR(?through)))
+}
+```
+
 #### schema:validFrom must be less than or equal to schema:validThrough
 
 ``` sparql
@@ -1241,7 +1263,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-7 Instanzen mit je 8 bis 20 Tripeln (im Mittel 10.4)
+7 Instanzen mit je 8 bis 63 Tripeln (im Mittel 18.1)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20eCH-0265%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-0265%2F2%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%3Firi%20%3FtopConceptOf%20%3FinScheme%20%3Fname%20%3FexactMatch%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fech%2F0265%2F2%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20eCH-0265%3ADirectPaymentAreaCategory%20.%0A%20%20%3Firi%20skos%3AtopConceptOf%20%3FtopConceptOf%20.%0A%20%20%3Firi%20skos%3AinScheme%20%3FinScheme%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20eCH-0265%3AexactMatch%20%3FexactMatch%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -1324,7 +1346,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-760 Instanzen mit je 8 bis 21 Tripeln (im Mittel 8.8)
+765 Instanzen mit je 8 bis 20 Tripeln (im Mittel 8.8)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20eCH-0265%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-0265%2F2%2F%3E%0APREFIX%20owl%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2002%2F07%2Fowl%23%3E%0APREFIX%20rdfs%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0ASELECT%20%3Firi%20%3Fname%20%3FalternateName%20%3Fdescription%20%3FsubClassOf%20%3FdisjointWith%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fech%2F0265%2F2%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20eCH-0265%3ACultivationType%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3AalternateName%20%3FalternateName%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20schema%3Adescription%20%3Fdescription%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20rdfs%3AsubClassOf%20%3FsubClassOf%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Firi%20owl%3AdisjointWith%20%3FdisjointWith%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -1429,7 +1451,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-3 Instanzen mit je 9 bis 109 Tripeln (im Mittel 43.0)
+3 Instanzen mit je 9 bis 110 Tripeln (im Mittel 61.0)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20eCH-0265%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-0265%2F2%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%3Firi%20%3Fidentifier%20%3FinScheme%20%3FtopConceptOf%20%3Fname%20%3FexactMatch%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fech%2F0265%2F2%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20eCH-0265%3ANutrientBalanceCropCategory%20.%0A%20%20%3Firi%20schema%3Aidentifier%20%3Fidentifier%20.%0A%20%20%3Firi%20skos%3AinScheme%20%3FinScheme%20.%0A%20%20%3Firi%20skos%3AtopConceptOf%20%3FtopConceptOf%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20eCH-0265%3AexactMatch%20%3FexactMatch%20.%20%7D%0A%7D%0ALIMIT%201000)
@@ -1520,7 +1542,7 @@ Geschlossen
 Ja (nur die aufgeführten Eigenschaften zulässig)
 
 Kennzahlen  
-8 Instanzen mit je 9 bis 67 Tripeln (im Mittel 18.4)
+8 Instanzen mit je 9 bis 67 Tripeln (im Mittel 18.1)
 
 Datenzugriff  
 [SPARQL-Dienst](https://lindas.admin.ch/sparql/#query=PREFIX%20eCH-0265%3A%20%3Chttps%3A%2F%2Fagriculture.ld.admin.ch%2FeCH-0265%2F2%2F%3E%0APREFIX%20schema%3A%20%3Chttp%3A%2F%2Fschema.org%2F%3E%0APREFIX%20skos%3A%20%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23%3E%0ASELECT%20%3Firi%20%3Fidentifier%20%3FinScheme%20%3Fname%20%3FexactMatch%0AFROM%20%3Chttps%3A%2F%2Flindas.admin.ch%2Ffoag%2Fech%2F0265%2F2%3E%0AWHERE%20%7B%0A%20%20%3Firi%20a%20eCH-0265%3ANutrientBalanceCropSubCategory%20.%0A%20%20%3Firi%20schema%3Aidentifier%20%3Fidentifier%20.%0A%20%20%3Firi%20skos%3AinScheme%20%3FinScheme%20.%0A%20%20%3Firi%20schema%3Aname%20%3Fname%20.%0A%20%20OPTIONAL%20%7B%20%3Firi%20eCH-0265%3AexactMatch%20%3FexactMatch%20.%20%7D%0A%7D%0ALIMIT%201000)

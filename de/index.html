@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-572db49a8e08865e814f7db22aa4e184.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-18d475651039c39420af31b3b866025b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-572db49a8e08865e814f7db22aa4e184.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-796a064734e1450700bd11013d46abbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6532ccbc1f91a13674e768c0f9cbe1ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-796a064734e1450700bd11013d46abbf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -1092,16 +1092,16 @@ div.csl-indent {
 <td style="text-align: left;">NB</td>
 <td style="text-align: left;">PS</td>
 <td style="text-align: right;">314</td>
-<td style="text-align: right;">15.6%</td>
-<td style="text-align: right;">71.0%</td>
-<td style="text-align: right;">42.5%</td>
+<td style="text-align: right;">15.0%</td>
+<td style="text-align: right;">69.1%</td>
+<td style="text-align: right;">42.1%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DZ</td>
 <td style="text-align: left;">PS</td>
 <td style="text-align: right;">162</td>
 <td style="text-align: right;">13.6%</td>
-<td style="text-align: right;">56.8%</td>
+<td style="text-align: right;">51.2%</td>
 <td style="text-align: right;">14.2%</td>
 </tr>
 <tr class="odd">
@@ -1109,16 +1109,16 @@ div.csl-indent {
 <td style="text-align: left;">DZ</td>
 <td style="text-align: right;">314</td>
 <td style="text-align: right;">8.3%</td>
-<td style="text-align: right;">29.9%</td>
-<td style="text-align: right;">30.9%</td>
+<td style="text-align: right;">30.3%</td>
+<td style="text-align: right;">31.5%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">PS</td>
 <td style="text-align: left;">NB</td>
 <td style="text-align: right;">240</td>
-<td style="text-align: right;">20.4%</td>
-<td style="text-align: right;">28.8%</td>
-<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">19.6%</td>
+<td style="text-align: right;">27.5%</td>
+<td style="text-align: right;">17.5%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">DZ</td>
@@ -1387,7 +1387,7 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 </dd>
 <dt>Kennzahlen</dt>
 <dd>
-185 Instanzen mit je 9 bis 17 Tripeln (im Mittel 12.2)
+185 Instanzen mit je 9 bis 17 Tripeln (im Mittel 12.1)
 </dd>
 <dt>Datenzugriff</dt>
 <dd>
@@ -1468,14 +1468,34 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 <section id="sec-nodeshape-directpaymentcrop-rules" class="level3 unlisted" data-number="7.3.3">
 <h3 class="unlisted anchored" data-number="7.3.3" data-anchor-id="sec-nodeshape-directpaymentcrop-rules"><span class="header-section-number">7.3.3</span> Regeln (SPARQL)</h3>
 <section id="sec-nodeshape-directpaymentcrop-rule-1" class="level4 unlisted" data-number="7.3.3.1">
-<h4 class="unlisted anchored" data-number="7.3.3.1" data-anchor-id="sec-nodeshape-directpaymentcrop-rule-1"><span class="header-section-number">7.3.3.1</span> schema:validFrom must be less than or equal to schema:validThrough</h4>
+<h4 class="unlisted anchored" data-number="7.3.3.1" data-anchor-id="sec-nodeshape-directpaymentcrop-rule-1"><span class="header-section-number">7.3.3.1</span> AGIS crop maps to the same or a narrower cultivation type than AGIS crop {?value}, and their validity periods overlap</h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource sparql number-lines code-with-copy"><code class="sourceCode sparql"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="kw">PREFIX</span> schema: <span class="st">&lt;http://schema.org/&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="kw">SELECT</span> $this ?validFrom ?validThrough</span>
-<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="kw">WHERE</span> <span class="op">{</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>    $this schema:validFrom ?validFrom <span class="op">.</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>    $this schema:validThrough ?validThrough <span class="op">.</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    <span class="kw">FILTER</span> <span class="op">(</span>?validFrom <span class="op">&gt;</span> ?validThrough<span class="op">)</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="kw">PREFIX</span> rdfs: <span class="st">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="kw">PREFIX</span> eCH<span class="dv">-0265</span>: <span class="st">&lt;https://agriculture.ld.admin.ch/eCH-0265/2/&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="kw">SELECT</span> $this ?value</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="kw">WHERE</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>    $this eCH<span class="dv">-0265</span>:exactMatch ?type <span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>        schema:validFrom ?<span class="kw">from</span> <span class="op">.</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>    ?value a eCH<span class="dv">-0265</span>:DirectPaymentCrop <span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>        eCH<span class="dv">-0265</span>:exactMatch ?otherType <span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>        schema:validFrom ?otherFrom <span class="op">.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>    <span class="kw">FILTER</span> <span class="op">(</span>$this <span class="op">!=</span> ?value<span class="op">)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>    ?type rdfs:subClassOf<span class="op">*</span> ?otherType <span class="op">.</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    <span class="kw">OPTIONAL</span> <span class="op">{</span> $this schema:validThrough ?through <span class="op">.</span> <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>    <span class="kw">OPTIONAL</span> <span class="op">{</span> ?value schema:validThrough ?otherThrough <span class="op">.</span> <span class="op">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>    <span class="kw">FILTER</span> <span class="op">((!</span><span class="fu">BOUND</span><span class="op">(</span>?otherThrough<span class="op">)</span> <span class="op">||</span> <span class="fu">STR</span><span class="op">(</span>?<span class="kw">from</span><span class="op">)</span> <span class="op">&lt;=</span> <span class="fu">STR</span><span class="op">(</span>?otherThrough<span class="op">))</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>         <span class="op">&amp;&amp;</span> <span class="op">(!</span><span class="fu">BOUND</span><span class="op">(</span>?through<span class="op">)</span> <span class="op">||</span> <span class="fu">STR</span><span class="op">(</span>?otherFrom<span class="op">)</span> <span class="op">&lt;=</span> <span class="fu">STR</span><span class="op">(</span>?through<span class="op">)))</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-nodeshape-directpaymentcrop-rule-2" class="level4 unlisted" data-number="7.3.3.2">
+<h4 class="unlisted anchored" data-number="7.3.3.2" data-anchor-id="sec-nodeshape-directpaymentcrop-rule-2"><span class="header-section-number">7.3.3.2</span> schema:validFrom must be less than or equal to schema:validThrough</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource sparql number-lines code-with-copy"><code class="sourceCode sparql"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="kw">PREFIX</span> schema: <span class="st">&lt;http://schema.org/&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="kw">SELECT</span> $this ?validFrom ?validThrough</span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a><span class="kw">WHERE</span> <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>    $this schema:validFrom ?validFrom <span class="op">.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a>    $this schema:validThrough ?validThrough <span class="op">.</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>    <span class="kw">FILTER</span> <span class="op">(</span>?validFrom <span class="op">&gt;</span> ?validThrough<span class="op">)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 </section>
@@ -1495,7 +1515,7 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 </dd>
 <dt>Kennzahlen</dt>
 <dd>
-7 Instanzen mit je 8 bis 20 Tripeln (im Mittel 10.4)
+7 Instanzen mit je 8 bis 63 Tripeln (im Mittel 18.1)
 </dd>
 <dt>Datenzugriff</dt>
 <dd>
@@ -1569,7 +1589,7 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 </dd>
 <dt>Kennzahlen</dt>
 <dd>
-760 Instanzen mit je 8 bis 21 Tripeln (im Mittel 8.8)
+765 Instanzen mit je 8 bis 20 Tripeln (im Mittel 8.8)
 </dd>
 <dt>Datenzugriff</dt>
 <dd>
@@ -1653,7 +1673,7 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 </dd>
 <dt>Kennzahlen</dt>
 <dd>
-3 Instanzen mit je 9 bis 109 Tripeln (im Mittel 43.0)
+3 Instanzen mit je 9 bis 110 Tripeln (im Mittel 61.0)
 </dd>
 <dt>Datenzugriff</dt>
 <dd>
@@ -1734,7 +1754,7 @@ Ja (nur die aufgeführten Eigenschaften zulässig)
 </dd>
 <dt>Kennzahlen</dt>
 <dd>
-8 Instanzen mit je 9 bis 67 Tripeln (im Mittel 18.4)
+8 Instanzen mit je 9 bis 67 Tripeln (im Mittel 18.1)
 </dd>
 <dt>Datenzugriff</dt>
 <dd>
