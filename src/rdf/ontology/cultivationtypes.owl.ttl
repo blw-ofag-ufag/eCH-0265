@@ -41,10 +41,7 @@ cultivationtype:1 a eCH-0265:CultivationType ;
         "Arable land"@en,
         "Terres cultivées"@fr,
         "Superficie coltiva"@it ;
-    schema:alternateName "Ackerkulturen"@de,
-        "Ackerbau"@de,
-        "Domaine app. grande culture"@fr,
-        "Grande culture en général"@fr ;
+    schema:alternateName "Ackerkulturen"@de ;
     schema:description "Umfasst Flächen, die im Rahmen der Fruchtfolge für den Anbau von einjährigen oder temporären Kulturen genutzt werden."@de ;
     rdfs:subClassOf cultivationtype:464 .
 
@@ -162,7 +159,7 @@ cultivationtype:15 a eCH-0265:CultivationType ;
         "Leguminose"@it ;
     schema:alternateName "Hülsenfrüchte"@de ;
     schema:description "Der Anbau von Pflanzen aus der Familie der Hülsenfrüchtler (Leguminosae). Das Ziel ist typischerweise die Gewinnung der Körner zur menschlichen Ernährung oder als Tierfutter."@de ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:16 a eCH-0265:CultivationType ;
     schema:name "Pseudogetreide"@de,
@@ -2231,7 +2228,7 @@ cultivationtype:468 a eCH-0265:CultivationType ;
         "Field bean"@en,
         "Féverole"@fr,
         "Fava"@it ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:536 .
 
 cultivationtype:469 a eCH-0265:CultivationType ;
     schema:name "Beeren Freiland"@de,
@@ -2622,7 +2619,7 @@ cultivationtype:534 a eCH-0265:CultivationType ;
         "Flax"@en,
         "Lin"@fr,
         "Lino"@it ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:535 a eCH-0265:CultivationType ;
     schema:name "Hanf nur Sorten nach BLW- und EU-Sortenkatalog"@de,
@@ -2691,7 +2688,7 @@ cultivationtype:541 a eCH-0265:CultivationType ;
         "Tobacco"@en,
         "Tabac"@fr,
         "Tabacco"@it ;
-    rdfs:subClassOf cultivationtype:1, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:1022, cultivationtype:465 .
 
 cultivationtype:542 a eCH-0265:CultivationType ;
     schema:name "Hirse"@de,
@@ -2781,7 +2778,7 @@ cultivationtype:552 a eCH-0265:CultivationType ;
         "Kenaf etc."@en,
         "Kénaf etc."@fr,
         "Kenaf ecc."@it ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:553 a eCH-0265:CultivationType ;
     schema:name "Einjährige Gewürz- und Medizinalpflanzen"@de,
@@ -2886,7 +2883,7 @@ cultivationtype:566 a eCH-0265:CultivationType ;
         "Poppy"@en, 
         "Pavot"@fr,
         "Papavero"@it ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:567 a eCH-0265:CultivationType ;
     schema:name "Saflor"@de,
@@ -2894,7 +2891,7 @@ cultivationtype:567 a eCH-0265:CultivationType ;
         "Carthame"@fr,
         "Cartamo"@it ;
     schema:alternateName "Färberdistel"@de ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:568 a eCH-0265:CultivationType ;
     schema:name "Linsen"@de,
@@ -4118,7 +4115,14 @@ cultivationtype:1022 a eCH-0265:CultivationType ;
         "Arable farming"@en,
         "Grandes cultures"@fr,
         "Campicoltura"@it ;
-    schema:alternateName "Allg. Feldbau"@de ;
+    schema:alternateName "Allg. Feldbau"@de,
+        "Ackerbau"@de,
+        "Grande culture en général"@fr,
+        "Domaine app. grande culture"@fr ;
+    schema:description "Anbau von Ackerkulturen wie Getreide, Hackfrüchten, Körnerleguminosen und Ölsaaten. Gemüse-, Beeren-, Gewürz- und Medizinalpflanzenkulturen gehören nicht dazu."@de,
+        "Cultivation of arable crops such as cereals, root crops, grain legumes and oilseeds. Vegetable, berry, spice and medicinal plant crops are not included."@en,
+        "Culture de grandes cultures telles que les céréales, les plantes sarclées, les légumineuses à graines et les oléagineux. Les cultures maraîchères, de petits fruits, de plantes aromatiques et médicinales n'en font pas partie."@fr,
+        "Coltivazione di colture campicole come cereali, piante sarchiate, leguminose da granella e semi oleosi. Le colture orticole, di bacche, di piante aromatiche e medicinali non ne fanno parte."@it ;
     rdfs:subClassOf cultivationtype:910 .
 
 cultivationtype:1023 a eCH-0265:CultivationType ;
@@ -5197,7 +5201,7 @@ cultivationtype:1175 a eCH-0265:CultivationType ;
         "The cultivation of hemp for any purpose."@en,
         "La culture du chanvre à toutes fins."@fr,
         "La coltivazione della canapa per qualsiasi scopo."@it ;
-    rdfs:subClassOf cultivationtype:1 .
+    rdfs:subClassOf cultivationtype:1022 .
 
 cultivationtype:1176 a eCH-0265:CultivationType ;
     schema:name "Übriger Ökoausgleich"@de,
