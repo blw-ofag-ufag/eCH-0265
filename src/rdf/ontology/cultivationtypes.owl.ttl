@@ -5983,26 +5983,15 @@ cultivationtype:1317 a eCH-0265:CultivationType ;
        cultivationtype:21
    ) .
 
-# Disjoint AGIS subclasses of cultivationtype:1033
+# Disjoint cereal species (AGIS)
 [] a owl:AllDisjointClasses ;
     owl:members (
         cultivationtype:504
         cultivationtype:505
         cultivationtype:509
         cultivationtype:514
-        cultivationtype:515
         cultivationtype:542
-        cultivationtype:543
         cultivationtype:549
-    ) .
-
-# Disjoint AGIS subclasses of cultivationtype:18
-[] a owl:AllDisjointClasses ;
-    owl:members (
-        cultivationtype:506
-        cultivationtype:515
-        cultivationtype:569
-        cultivationtype:570
     ) .
 
 # Disjoint AGIS subclasses of cultivationtype:497
