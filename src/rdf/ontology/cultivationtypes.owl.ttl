@@ -4087,19 +4087,19 @@ cultivationtype:1018 a eCH-0265:CultivationType ;
         cultivationtype:505 .
 
 cultivationtype:1019 a eCH-0265:CultivationType ;
-    schema:name "Triticale ohne Nitratprojekt"@de,
-        "Triticale without nitrate project"@en,
-        "Triticale sans projet nitrate"@fr,
-        "Triticale senza progetto nitrati"@it ;
-    schema:alternateName "Triticale ohne 62a Nitrat-Projekt"@de ;
+    schema:name "Wintertriticale ohne Nitratprojekt"@de,
+        "Winter triticale without nitrate project"@en,
+        "Triticale d'automne sans projet nitrate"@fr,
+        "Triticale autunnale senza progetto nitrati"@it ;
+    schema:alternateName "Wintertriticale ohne 62a Nitrat-Projekt"@de ;
     rdfs:subClassOf cultivationtype:1017 .
 
 cultivationtype:1020 a eCH-0265:CultivationType ;
-    schema:name "Triticale mit Nitratprojekt"@de,
-        "Triticale with nitrate project"@en,
-        "Triticale avec projet nitrate"@fr,
-        "Triticale con progetto nitrati"@it ;
-    schema:alternateName "Triticale in 62a Nitrat-Projekt"@de ;
+    schema:name "Wintertriticale mit Nitratprojekt"@de,
+        "Winter triticale with nitrate project"@en,
+        "Triticale d'automne avec projet nitrate"@fr,
+        "Triticale autunnale con progetto nitrati"@it ;
+    schema:alternateName "Wintertriticale in 62a Nitrat-Projekt"@de ;
     rdfs:subClassOf cultivationtype:1017 .
 
 cultivationtype:1021 a eCH-0265:CultivationType ;
