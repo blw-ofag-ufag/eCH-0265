@@ -86,10 +86,6 @@ schema:hasPart a owl:ObjectProperty ;
 schema:isPartOf a owl:ObjectProperty ;
     owl:inverseOf schema:hasPart .
 
-eCH-0265:botanicalPlant a owl:ObjectProperty ;
-    rdfs:domain eCH-0265:CultivationType ;
-    rdfs:range eCH-0265:Taxon .
-
 eCH-0265:managementIntensity a owl:ObjectProperty ;
     schema:name "Cultivation intensity"@en ;
     rdfs:domain eCH-0265:CultivationType ;

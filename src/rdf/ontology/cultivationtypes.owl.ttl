@@ -5,7 +5,6 @@
 # Project-specific namespaces/qnames
 @prefix eCH-0265:        <https://agriculture.ld.admin.ch/eCH-0265/2/> .
 @prefix cultivationtype: <https://agriculture.ld.admin.ch/crops/cultivationtype/> .
-@prefix taxon:           <https://agriculture.ld.admin.ch/crops/taxon/> .
 @prefix intensity:       <https://agriculture.ld.admin.ch/crops/intensity/> .
 
 # Globally used namespaces/qnames
@@ -581,8 +580,7 @@ cultivationtype:85 a eCH-0265:CultivationType ;
         "Tomatoes"@en,
         "Tomates"@fr,
         "Pomodori"@it ;
-    rdfs:subClassOf cultivationtype:175 ;
-    eCH-0265:botanicalPlant taxon:SOLYC .
+    rdfs:subClassOf cultivationtype:175 .
 
 cultivationtype:86 a eCH-0265:CultivationType ;
     schema:name "Kohlrabi"@de,
@@ -1592,8 +1590,7 @@ cultivationtype:263 a eCH-0265:CultivationType ;
         "Labiates"@en,
         "Lamiacées"@fr,
         "Lamiacee"@it ; 
-    rdfs:subClassOf cultivationtype:22 ;
-    eCH-0265:botanicalPlant taxon:1LAMF .
+    rdfs:subClassOf cultivationtype:22 .
 
 cultivationtype:264 a eCH-0265:CultivationType ;
     schema:name "Rettich"@de,
@@ -1799,8 +1796,7 @@ cultivationtype:300 a eCH-0265:CultivationType ;
         "Chenopods"@en,
         "Chénopodiacées"@fr,
         "Chenopodiacee"@it ;
-    rdfs:subClassOf cultivationtype:22 ;
-    eCH-0265:botanicalPlant taxon:1CHES .
+    rdfs:subClassOf cultivationtype:22 .
 
 cultivationtype:301 a eCH-0265:CultivationType ;
     schema:name "Brunnenkresse"@de,
@@ -2157,7 +2153,6 @@ cultivationtype:413 a eCH-0265:CultivationType ;
         "Wittekool"@nl ;
     schema:description "Anbau von Weisskohl, in der Regel für den menschlichen Verzehr."@de ;
     schema:image <https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Weisskohlfeld.jpg/1280px-Weisskohlfeld.jpg> ;
-    eCH-0265:botanicalPlant taxon:BRSOH ;
     rdfs:subClassOf cultivationtype:81 .
 
 cultivationtype:414 a eCH-0265:CultivationType ;
@@ -2174,8 +2169,7 @@ cultivationtype:460 a eCH-0265:CultivationType ;
         "Semences de maïs"@fr,
         "Mais da semina"@it ;
     schema:description "Anbau von Mais (Zea mays) mit dem Ziel der Saatgutproduktion."@de ;
-    rdfs:subClassOf cultivationtype:461 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:461 .
 
 cultivationtype:461 a eCH-0265:CultivationType ;
     schema:name "Körnermais"@de,
@@ -2183,8 +2177,7 @@ cultivationtype:461 a eCH-0265:CultivationType ;
         "Maïs grain"@fr,
         "Mais da granella"@it ;
     schema:description "Anbau von Mais, bei dem das Hauptziel die Gewinnung der reifen, trockenen Körner ist. Im Gegensatz zum Silo- oder Grünmais wird hier nur der Kolben geerntet und gedroschen. Die Körner werden typischerweise als Futter- oder Lebensmittel sowie für industrielle Zwecke verwendet."@de ;
-    rdfs:subClassOf cultivationtype:497 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:497 .
 
 cultivationtype:462 a eCH-0265:CultivationType ;
     schema:name "Diverse Kulturen"@de,
@@ -2337,8 +2330,7 @@ cultivationtype:490 a eCH-0265:CultivationType ;
         "Blé tendre d'automne"@fr,
         "Grano tenero autunnale"@it ;
     rdfs:subClassOf cultivationtype:1007,
-        cultivationtype:491 ;
-    eCH-0265:botanicalPlant taxon:TRZAX .
+        cultivationtype:491 .
 
 cultivationtype:491 a eCH-0265:CultivationType ;
     schema:name "Weichweizen"@de,
@@ -2347,16 +2339,14 @@ cultivationtype:491 a eCH-0265:CultivationType ;
         "Grano tenero"@it ;
     schema:alternateName "Brotweizen"@de,
         "bread wheat"@en ;
-    rdfs:subClassOf cultivationtype:492 ;
-    eCH-0265:botanicalPlant taxon:TRZAX .
+    rdfs:subClassOf cultivationtype:492 .
 
 cultivationtype:492 a eCH-0265:CultivationType ;
     schema:name "Weizen"@de,
         "Wheat"@en,
         "Blé"@fr,
         "Frumento"@it ;
-    rdfs:subClassOf cultivationtype:1033 ;
-    eCH-0265:botanicalPlant taxon:1TRZG .
+    rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:493 a eCH-0265:CultivationType ;
     schema:name "Sonnenblumen"@de,
@@ -2392,24 +2382,21 @@ cultivationtype:497 a eCH-0265:CultivationType ;
         "Maïs"@fr,
         "Mais"@it ;
     schema:description "Der Anbau von Mais (Zea mays) für alle möglichen Zwecke."@de ;
-    rdfs:subClassOf cultivationtype:14 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:498 a eCH-0265:CultivationType ;
     schema:name "Gerste"@de,
         "Barley"@en,
         "Orge"@fr,
         "Orzo"@it ;
-    rdfs:subClassOf cultivationtype:1033 ;
-    eCH-0265:botanicalPlant taxon:HORVX .
+    rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:500 a eCH-0265:CultivationType ;
     schema:name "Emmer"@de,
         "Emmer wheat"@en,
         "Amidonnier"@fr,
         "Farro"@it ;
-    rdfs:subClassOf cultivationtype:511 ;
-    eCH-0265:botanicalPlant taxon:TRZDI .
+    rdfs:subClassOf cultivationtype:511 .
 
 cultivationtype:501 a eCH-0265:CultivationType ;
     schema:name "Sommergerste"@de,
@@ -2432,8 +2419,7 @@ cultivationtype:504 a eCH-0265:CultivationType ;
         "Oats"@en,
         "Avoine"@fr,
         "Avena"@it ;
-    rdfs:subClassOf cultivationtype:1033 ;
-    eCH-0265:botanicalPlant taxon:AVESA .
+    rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:505 a eCH-0265:CultivationType ;
     schema:name "Triticale"@de,
@@ -2441,8 +2427,7 @@ cultivationtype:505 a eCH-0265:CultivationType ;
         "Triticale"@fr,
         "Triticale"@it ;
     schema:description "Umfasst den Anbau der Weizen-Roggen-Kreuzung Triticale, vorwiegend als ertragreiches Futtergetreide."@de ;
-    rdfs:subClassOf cultivationtype:1033 ;
-    eCH-0265:botanicalPlant taxon:TTLRI .
+    rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:506 a eCH-0265:CultivationType ;
     schema:name "Mischel Futtergetreide"@de,
@@ -2466,8 +2451,7 @@ cultivationtype:508 a eCH-0265:CultivationType ;
         "Grain maize excluding contract seed maize"@en,
         "Maïs grain sans semences sous contrat de culture"@fr,
         "Mais da granella escl. coltivazione contrattuale per sementi"@it ;
-    rdfs:subClassOf cultivationtype:461 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:461 .
 
 cultivationtype:509 a eCH-0265:CultivationType ;
     schema:name "Reis"@de,
@@ -2475,16 +2459,14 @@ cultivationtype:509 a eCH-0265:CultivationType ;
         "Riz"@fr,
         "Riso"@it ;
     schema:description "Der Anbau von Reis auf offener Fläche."@de ;
-    rdfs:subClassOf cultivationtype:14 ;
-    eCH-0265:botanicalPlant taxon:ORYSA .
+    rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:510 a eCH-0265:CultivationType ;
     schema:name "Hartweizen"@de,
         "Durum wheat"@en,
         "Blé dur"@fr,
         "Grano duro"@it ;
-    rdfs:subClassOf cultivationtype:492 ;
-    eCH-0265:botanicalPlant taxon:TRZDU .
+    rdfs:subClassOf cultivationtype:492 .
 
 cultivationtype:511 a eCH-0265:CultivationType ;
     schema:name "Emmer und Einkorn"@de,
@@ -2514,8 +2496,7 @@ cultivationtype:514 a eCH-0265:CultivationType ;
         "Rye"@en,
         "Seigle"@fr,
         "Segale"@it ;
-    rdfs:subClassOf cultivationtype:1033 ;
-    eCH-0265:botanicalPlant taxon:SECCE .
+    rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:515 a eCH-0265:CultivationType ;
     schema:name "Mischel Brotgetreide"@de,
@@ -2524,16 +2505,14 @@ cultivationtype:515 a eCH-0265:CultivationType ;
         "Miscela di cereali panificabili"@it ;
     schema:description "Gemeinsame Ansaat von mehreren Getreidearten bzw. von Getreide mit Hülsenfrüchten, welche mindestens auch Brotgetreide beinhaltet."@de ;
     rdfs:subClassOf cultivationtype:14 ,
-        cultivationtype:18 ;
-    eCH-0265:botanicalPlant taxon:TRZAX .
+        cultivationtype:18 .
 
 cultivationtype:516 a eCH-0265:CultivationType ;
     schema:name "Dinkel"@de,
         "Spelt"@en,
         "Epeautre"@fr,
         "Spelta"@it ;
-    rdfs:subClassOf cultivationtype:492 ;
-    eCH-0265:botanicalPlant taxon:TRZSP .
+    rdfs:subClassOf cultivationtype:492 .
 
 cultivationtype:517 a  eCH-0265:CultivationType ;
     schema:name "Getreide für die Saatgutproduktion"@de,
@@ -2548,8 +2527,7 @@ cultivationtype:519 a eCH-0265:CultivationType ;
         "Semences de maïs sous contrat de culture"@fr,
         "Mais da semina in coltivazione contrattuale"@it ;
     schema:description "Anbau von Mais (Zea mays) mit dem Ziel der Saatgutproduktion. Um Saatmais im Vertragsanbau als solche deklarieren zu können, muss der Bewirtschafter einen Vertrag mit einer Saatzuchtorganisation vorweisen können."@de ;
-    rdfs:subClassOf cultivationtype:460 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:460 .
 
 cultivationtype:520 a eCH-0265:CultivationType ;
     schema:name "Trockenreis"@de,
@@ -2557,8 +2535,7 @@ cultivationtype:520 a eCH-0265:CultivationType ;
         "Riz en culture sèche"@fr,
         "Riso seminato su terreno asciutto"@it ;
     schema:description "Der Anbau von Reis im Trockenverfahren. Im Gegensatz zum Nassreisbau werden die Felder bei dieser Methode nicht geflutet."@de ;
-    rdfs:subClassOf cultivationtype:509 ;
-    eCH-0265:botanicalPlant taxon:ORYSA .
+    rdfs:subClassOf cultivationtype:509 .
 
 cultivationtype:521 a eCH-0265:CultivationType ;
     schema:name "Silo- und Grünmais"@de,
@@ -2566,8 +2543,7 @@ cultivationtype:521 a eCH-0265:CultivationType ;
         "Maïs d'ensilage et maïs vert"@fr,
         "Mais da insilamento e verde"@it ;
     schema:description "Anbau von Mais (Zea mays), der primär als Tierfutter dient. Bei dieser Anbauart wird die gesamte Pflanze geerntet, entweder zur direkten Verfütterung (Grünmais) oder zur Konservierung durch Silierung (Silomais)."@de ;
-    rdfs:subClassOf cultivationtype:497 ;
-    eCH-0265:botanicalPlant taxon:ZEAMX .
+    rdfs:subClassOf cultivationtype:497 .
 
 cultivationtype:522 a eCH-0265:CultivationType ;
     schema:name "Zuckerrüben"@de,
@@ -2618,8 +2594,7 @@ cultivationtype:529 a eCH-0265:CultivationType ;
         "Riz en culture humide"@fr,
         "Riso seminato su terreno bagnato"@it ;
     schema:description "Der Anbau von Reis im Nassverfahren. Bei dieser Methode werden die Reisfelder (Paddys) während eines Grossteils der Wachstumsperiode zur Unkrautregulierung und Wachstumsförderung geflutet."@de ;
-    rdfs:subClassOf cultivationtype:509 ;
-    eCH-0265:botanicalPlant taxon:ORYSA .
+    rdfs:subClassOf cultivationtype:509 .
 
 cultivationtype:531 a eCH-0265:CultivationType ;
     schema:name "Sonnenblumen zur Speiseölgewinnung"@de,
@@ -2658,8 +2633,7 @@ cultivationtype:535 a eCH-0265:CultivationType ;
         "The cultivation of hemp, restricted to varieties according to the FOAG and EU catalogue."@en,
         "La culture du chanvre, limitée aux variétés selon le catalogue OFAG et UE."@fr,
         "La coltivazione della canapa, limitata alle varietà nel catalogo UFAG e UE."@it ;
-    rdfs:subClassOf cultivationtype:1175 ;
-    eCH-0265:botanicalPlant taxon:CNISA .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:536 a eCH-0265:CultivationType ;
     schema:name "Bohnen und Wicken zur Körnergewinnung"@de,
@@ -2736,8 +2710,7 @@ cultivationtype:543 a eCH-0265:CultivationType ;
         "Silage cereals"@en,
         "Céréales ensilées"@fr,
         "Cereali insilati"@it ;
-    rdfs:subClassOf cultivationtype:14 ;
-    eCH-0265:botanicalPlant taxon:1GRAF .
+    rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:544 a eCH-0265:CultivationType ;
     schema:name "Leindotter"@de,
@@ -2989,8 +2962,7 @@ cultivationtype:575 a eCH-0265:CultivationType ;
         "Chanvre pour l’utilisation des graines"@fr,
         "Canapa per i semi"@it ;
     schema:description "Der Anbau von Hanf zur Körnergewinnung."@de ;
-    rdfs:subClassOf cultivationtype:1175 ;
-    eCH-0265:botanicalPlant taxon:CNISA .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:576 a eCH-0265:CultivationType ;
     schema:name "Hanf zur Fasernutzung"@de,
@@ -2998,8 +2970,7 @@ cultivationtype:576 a eCH-0265:CultivationType ;
         "Chanvre pour l’utilisation des fibres"@fr,
         "Canapa da fibra"@it ;
     schema:description "Der Anbau von Hanf für die Produktion von Seil, Textilien, Dämmstoff, Papier etc."@de ;
-    rdfs:subClassOf cultivationtype:1175 ;
-    eCH-0265:botanicalPlant taxon:CNISA .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:577 a eCH-0265:CultivationType ;
     schema:name "Anderer Hanf"@de,
@@ -3007,8 +2978,7 @@ cultivationtype:577 a eCH-0265:CultivationType ;
         "Autre chanvre"@fr,
         "Altra canapa"@it ;
     schema:description "Hanf, der weder zur Körnergewinnung noch für die Nutzung der Fasern angebaut wird."@de ;
-    rdfs:subClassOf cultivationtype:1175 ;
-    eCH-0265:botanicalPlant taxon:1CNIG .
+    rdfs:subClassOf cultivationtype:1175 .
 
 cultivationtype:578 a eCH-0265:CultivationType ;
     schema:name "Hirse zur Körnergewinnung"@de,
@@ -3857,8 +3827,7 @@ cultivationtype:923 a eCH-0265:CultivationType ;
         "Sweet chestnut trees"@en,
         "Châtaigniers"@fr,
         "Alberi castagni"@it ;
-    rdfs:subClassOf cultivationtype:20 ;
-    eCH-0265:botanicalPlant taxon:CSNSA .
+    rdfs:subClassOf cultivationtype:20 .
 
 cultivationtype:924 a eCH-0265:CultivationType ;
     schema:name "Einheimische standortgerechte Einzelbäume und Alleen als Punkte oder Flächen"@de,
@@ -3954,8 +3923,7 @@ cultivationtype:951 a eCH-0265:CultivationType ;
         "Céréales en lignes de semis espacées"@fr,
         "Cereali in file distanziate"@it ;
     schema:description "Anbau von Sommer- oder Wintergetreide, bei denen mindestens 40% der Anzahl Reihen über die Breite der Sämaschine ungesät sind. Mindestfläche 20 Aren, Mindestbreite 20 m. Der Reihenabstand in ungesäten Bereichen muss mindestens 30 cm betragen."@de ;
-    rdfs:subClassOf cultivationtype:14 ;
-    eCH-0265:botanicalPlant taxon:1GRAF .
+    rdfs:subClassOf cultivationtype:14 .
 
 cultivationtype:998 a eCH-0265:CultivationType ;
     schema:name "Übrige Flächen ausserhalb der landwirtschaftlichen Nutzfläche und Sömmerungsfläche"@de,
@@ -4028,8 +3996,7 @@ cultivationtype:1006 a eCH-0265:CultivationType ;
         "Blé tendre de printemps"@fr,
         "Grano tenero primaverile"@it ;
     rdfs:subClassOf cultivationtype:491,
-        cultivationtype:999 ;
-    eCH-0265:botanicalPlant taxon:TRZAX .
+        cultivationtype:999 .
 
 cultivationtype:1007 a eCH-0265:CultivationType ;
     schema:name "Winterweizen"@de,
@@ -5230,8 +5197,7 @@ cultivationtype:1175 a eCH-0265:CultivationType ;
         "The cultivation of hemp for any purpose."@en,
         "La culture du chanvre à toutes fins."@fr,
         "La coltivazione della canapa per qualsiasi scopo."@it ;
-    rdfs:subClassOf cultivationtype:1 ;
-    eCH-0265:botanicalPlant taxon:1CNIG .
+    rdfs:subClassOf cultivationtype:1 .
 
 cultivationtype:1176 a eCH-0265:CultivationType ;
     schema:name "Übriger Ökoausgleich"@de,
@@ -5835,8 +5801,7 @@ cultivationtype:1294 a eCH-0265:CultivationType ;
         "Pomodori pieno campo"@it ;
     rdfs:subClassOf cultivationtype:85,
         cultivationtype:24 ;
-    owl:disjointWith cultivationtype:1141 ;
-    eCH-0265:botanicalPlant taxon:SOLYC .
+    owl:disjointWith cultivationtype:1141 .
 
 cultivationtype:1295 a eCH-0265:CultivationType ;
     schema:name "Krautstiel Freiland"@de,

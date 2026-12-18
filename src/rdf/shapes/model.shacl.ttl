@@ -42,7 +42,7 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         "Nutzungstyp"@de ;
     rdfs:comment "Die Kernklasse für die Klassifikation von «Kulturen», bzw. Landnutzungen. Eine (teilweise) Übersetzung anderer Kulturarten ist über die mit dieser Klasse modellierte Hierarchie möglich. Für die allgemeine Hierarchiemodellierung wird das [*RDF-Schema* (RDFS)](https://www.w3.org/TR/rdf-schema/) sowie die [*Web Ontology Language* (OWL)](https://www.w3.org/TR/owl-guide/) verwendet."@de ;
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:intersectionOf owl:unionOf owl:equivalentClass skos:exactMatch skos:broadMatch skos:narrowMatch eCH-0265:managementIntensity eCH-0265:botanicalPlant schema:image ) ;
+    sh:ignoredProperties ( rdf:type owl:intersectionOf owl:unionOf owl:equivalentClass skos:exactMatch skos:broadMatch skos:narrowMatch eCH-0265:managementIntensity schema:image ) ;
     # Require AT LEAST ONE of the following relationships:
     # - a parent class (rdfs:subClassOf),
     # - an intersection definition (owl:intersectionOf),
