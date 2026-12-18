@@ -1283,7 +1283,7 @@ cultivationtype:207 a eCH-0265:CultivationType ;
         "Cornichons"@fr,
         "Cetrioli da conserva"@it ;
     schema:alternateName "Essiggurken"@de ;
-    rdfs:subClassOf cultivationtype:32 .
+    rdfs:subClassOf cultivationtype:32, cultivationtype:1079 .
 
 cultivationtype:208 a eCH-0265:CultivationType ;
     schema:name "Löwenzahn"@de,
@@ -4502,15 +4502,12 @@ cultivationtype:1078 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:31 .
 
 cultivationtype:1079 a eCH-0265:CultivationType ;
-    schema:name "Gurken und Essiggurken"@de,
-        "Cucumbers and gherkins"@en,
-        "Concombres et cornichons"@fr,
-        "Cetrioli e cetriolini"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 ;
-    owl:unionOf (
-        cultivationtype:32
-        cultivationtype:207
-    ) .
+    schema:name "Gurken und Essiggurken (Freiland)"@de,
+        "Cucumbers and gherkins (open field)"@en,
+        "Concombres et cornichons (plein champ)"@fr,
+        "Cetrioli e cetriolini (pieno campo)"@it ;
+    rdfs:subClassOf cultivationtype:32,
+        cultivationtype:24 .
 
 cultivationtype:1080 a eCH-0265:CultivationType ;
     schema:name "Intensive Weiden und Mähweiden"@de,
@@ -5112,7 +5109,7 @@ cultivationtype:1163 a eCH-0265:CultivationType ;
         "Planted courgette early short-season crop"@en,
         "Courgette plantée culture courte précoce"@fr,
         "Zucchine piantate coltura breve precoce"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1164 a eCH-0265:CultivationType ;
     schema:name "Patisson und Kürbis im geschützten Anbau"@de,
@@ -5126,7 +5123,7 @@ cultivationtype:1165 a eCH-0265:CultivationType ;
         "Planted courgette summer and autumn"@en,
         "Courgette plantée été et automne"@fr,
         "Zucchine piantate estate e autunno"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1166 a eCH-0265:CultivationType ;
     schema:name "Zucchetti geschützter Anbau"@de,
@@ -5147,7 +5144,7 @@ cultivationtype:1168 a eCH-0265:CultivationType ;
         "Zucchini sown summer and fall"@en,
         "Courgette semée été et automne"@fr,
         "Zucchine seminate estate e autunno"@it ;
-    rdfs:subClassOf cultivationtype:235, cultivationtype:22 .
+    rdfs:subClassOf cultivationtype:225, cultivationtype:24 .
 
 cultivationtype:1170 a eCH-0265:CultivationType ;
     schema:name "Übrige Wiesen mit Düngeverbot"@de,
