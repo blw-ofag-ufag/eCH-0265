@@ -112,7 +112,7 @@ Momentan können diese Daten aber nicht in maschinenlesbarer Form vom AGIS-Webse
 [^stru]: Hierfür gilt die Definition, die das BFS im Rahmen der Strukturdatenerhebung macht.
 
 Die Direktzahlungskulturen kommen nicht nur im Rahmen der Strukturdatenerhebung zum Einsatz, sondern auch bei der gesamtschweizerischen räumlichen Erfassung von Nutzungsflächen (siehe [«landwirtschaftliche Kulturflächen»](https://www.blw.admin.ch/de/landwirtschaftliche-kulturflaechen)).
-Die Kantone erfassen diese Geodaten gemäss dem minimalen Geodatenmodell 153.1 «Nutzungsflächen» und stellen die Daten via dem interkantonalen Portal [geodienste.ch](https://geodienste.ch/) zur Verfügung.
+Die Kantone erfassen diese Geodaten gemäss dem minimalen Geodatenmodell 153.1 «Nutzungsflächen» und stellen die Daten via dem interkantonalen Portal geodienste.ch zur Verfügung.
 Die im Rahmen der Geodaten verwendeten Kulturkategorien sind als XML-File auf <https://models.geo.admin.ch/BLW/> publiziert, wobei weitere (aggregierende) Kulturkategorien definiert wurden und die Gültigkeitsangaben nicht deckungsgleich zu denjenigen der Direktzahlungskulturen der Strukturdatenerhebung (AGIS) sind.
 
 Die Direktzahlungskulturen sind selbst in acht Flächenkategorien eingeteilt (@tbl-directpaymentcrops-categories).
