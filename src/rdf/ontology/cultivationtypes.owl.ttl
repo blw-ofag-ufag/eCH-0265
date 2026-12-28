@@ -1377,7 +1377,7 @@ cultivationtype:223 a eCH-0265:CultivationType ;
         "Strawberry"@en,
         "Fraise"@fr,
         "Fragola"@it ;
-    rdfs:subClassOf [ owl:unionOf ( cultivationtype:470 cultivationtype:551 ) ] .
+    rdfs:subClassOf [ a owl:Class ; owl:unionOf ( cultivationtype:470 cultivationtype:551 ) ] .
 
 cultivationtype:224 a eCH-0265:CultivationType ;
     schema:name "Topinambur"@de,
