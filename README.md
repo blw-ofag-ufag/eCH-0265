@@ -16,19 +16,16 @@ The following tools must be installed:
 
 - Python 3.10 or newer
 - [Quarto](https://quarto.org/) (for the documentation)
-- [R](https://www.r-project.org/) (for the figures of the documentation)
 - curl (for the upload to LINDAS)
 - the font Nimbus Sans (for the PDF; package `fonts-urw-base35` on Debian and Ubuntu)
 
 Then run:
 
 ``` sh
-make setup   # create venv/ and install the Python and R packages
+make setup   # create venv/ and install the Python packages
 make check   # check the sources, in about a second
 make         # build the graph, test it and render the documentation
 ```
-
-The R packages of the documentation are listed in `src/r/DESCRIPTION`. `make setup` installs them with [pak](https://pak.r-lib.org/), together with the system libraries they need.
 
 ## Configuration
 
@@ -55,11 +52,11 @@ Only the credentials for LINDAS are kept elsewhere, see [Publication](#publicati
 
 | Target | What it does | Needs |
 | --- | --- | --- |
-| `make setup` | Creates the virtual environment `venv/` and installs the Python and R packages. | Python, R, network |
+| `make setup` | Creates the virtual environment `venv/` and installs the Python packages. | Python, network |
 | `make check` | Checks the sources: Turtle syntax, prefixes, the project configuration, translations, glossary and the inference rules of the taxonomy. Takes a few seconds. | |
 | `make build` | Builds the graph into `build/rdf/03-processed.ttl`. Takes about ten seconds. | network |
 | `make test` | Builds the graph, validates it with SHACL and runs the whole test suite. Takes about a minute. | network |
-| `make docs` | Generates the data model and glossary pages and renders the website and the PDF into `build/docs/`. | Quarto, R |
+| `make docs` | Generates the data model and glossary pages and renders the website and the PDF into `build/docs/`. | Quarto |
 | `make` | Runs `make test` and `make docs`. | |
 | `make publish` | Runs `make test`, then replaces the graph on LINDAS. | `.env` |
 | `make delete` | Deletes the graph on LINDAS. | `.env` |
@@ -76,10 +73,9 @@ Each folder has a README that says what belongs into it and which rules apply th
 | `project.yml` | The configuration of the project, see [Configuration](#configuration). |
 | [`src/rdf/`](src/rdf/README.md) | The RDF written by hand: prefixes, the ontology and the reference taxonomy of cultivation types (`ontology/`), SHACL shapes, the crop lists of the three source systems (`data/`, one file per system) and the glossary. |
 | [`src/python/`](src/python/README.md) | The tools of the build (`utils/`). Scripts that convert data from other sources to RDF would go to `pipeline/`; currently all data is curated by hand. |
-| `src/r/` | The list of R packages that the figures of the documentation need (`DESCRIPTION`). |
 | [`src/sparql/`](src/sparql/README.md) | Inference rules, SPARQL updates applied to the graph (e.g. the derivation of the SKOS mappings between the crop lists), and [example queries](src/sparql/queries/README.md). |
 | [`docs/`](docs/README.md) | The documentation: one folder per language and the Quarto configuration. |
-| [`docs/_extensions/ech/`](docs/_extensions/ech/README.md) | The eCH layout as a Quarto extension, with diagrams, tables from SPARQL queries, shortcodes and citations. |
+| [`docs/_extensions/ech/`](docs/_extensions/ech/README.md) | The eCH layout as a Quarto extension, with diagrams, tables from SPARQL queries, figures, shortcodes and citations. |
 | [`tests/`](tests/README.md) | The Pytest suite. |
 | `build/` | Everything generated: graphs, logs, test reports and the rendered documentation. Not in Git. |
 
@@ -137,9 +133,9 @@ make delete    # only delete the graph on LINDAS
 | [RDFLib](https://rdflib.readthedocs.io/) | Parses, serialises and manipulates RDF in Python. |
 | [PySHACL](https://github.com/RDFLib/pySHACL) | Validates the graph against the SHACL shapes. |
 | [Pytest](https://docs.pytest.org/) | Runs the test suite. |
-| [Quarto](https://quarto.org/) | Renders the documentation. |
+| [Quarto](https://quarto.org/) | Renders the documentation. It runs the Python code chunks with the virtual environment, so no other language runtime is needed. |
 | [PlantUML](https://plantuml.com/) | Draws the UML diagrams of the documentation. Its JavaScript build runs on the Deno runtime that ships with Quarto, so Java is not needed. |
-| [R](https://www.r-project.org/) with [ggplot2](https://ggplot2.tidyverse.org/) | Computes the key figures and draws the figures of the documentation. |
+| [Matplotlib](https://matplotlib.org/) | Draws the figures of the documentation. |
 
 The project relies on the W3C standards [RDF](https://www.w3.org/RDF/) (data model), [Turtle](https://www.w3.org/TR/turtle/) (serialisation of all RDF files), [OWL](https://www.w3.org/OWL/) (ontology), [SHACL](https://www.w3.org/TR/shacl/) (validation) and [SPARQL](https://www.w3.org/TR/sparql11-overview/) (queries and updates).
 

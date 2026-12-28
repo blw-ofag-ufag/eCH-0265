@@ -6,7 +6,6 @@
 BUILD_DIR        := build
 RDF_DIR          := $(BUILD_DIR)/rdf
 PYTHON_DIR       := src/python
-R_DIR            := src/r
 
 # Tools and binaries
 PYTHON           ?= $(shell command -v python3 || command -v python)
@@ -16,11 +15,6 @@ VENV_PYTHON      := $(VENV_BIN)/python
 VENV_PIP         := $(VENV_BIN)/pip
 PYSHACL          := $(VENV_BIN)/pyshacl
 PYTEST           := $(VENV_BIN)/pytest -p no:cacheprovider # suppress cache
-# R is only needed while the documentation has R code chunks: the packages are
-# listed in src/r/DESCRIPTION, and without this file nothing of R is installed.
-RSCRIPT          ?= Rscript
-R_DESCRIPTION    := $(wildcard $(R_DIR)/DESCRIPTION)
-R_STAMP          := $(if $(R_DESCRIPTION),$(VENV)/.r-packages-installed.stamp)
 
 # Inputs
 ONTO             := $(sort $(wildcard src/rdf/ontology/*.owl.ttl))
@@ -61,7 +55,7 @@ GREY             := \033[0;90m
 BOLD       := \033[1;37m
 NC               := \033[0m
 
-.PHONY: all help check test docs clean check-python venv install-dependencies install-r-packages setup build delete publish check-publication generate-shacl-docs generate-glossary-docs
+.PHONY: all help check test docs clean check-python venv install-dependencies setup build delete publish check-publication generate-shacl-docs generate-glossary-docs
 
 # A failed recipe must not leave a half-written target behind
 .DELETE_ON_ERROR:
@@ -105,19 +99,8 @@ $(VENV)/.requirements-installed.stamp: $(PYTHON_DIR)/requirements.txt | $(VENV_P
 
 install-dependencies: $(VENV)/.requirements-installed.stamp
 
-# 4. Install the R packages of src/r/DESCRIPTION and the system libraries they need
-#    with pak (the stamp is only defined if the DESCRIPTION file exists)
-$(VENV)/.r-packages-installed.stamp: $(R_DESCRIPTION) | $(VENV_PYTHON)
-	@command -v $(RSCRIPT) >/dev/null 2>&1 || \
-		(printf "$(RED)ERROR: R not found (Rscript). Install R or delete $(R_DIR)/ if the documentation does not use R.$(NC)\n"; exit 1)
-	@printf "$(BOLD)[*] Installing R packages...$(NC)\n"
-	@printf "$(GREY)"; $(RSCRIPT) -e 'if (!requireNamespace("pak", quietly = TRUE)) install.packages("pak", repos = "https://cloud.r-project.org"); pak::local_install_deps("$(R_DIR)")' || { printf "$(NC)"; exit 1; }; printf "$(NC)"
-	@touch $@
-
-install-r-packages: $(R_STAMP)
-
-# 5. Full setup
-setup: install-dependencies install-r-packages ## Create the virtual environment and install the Python and R dependencies
+# 4. Full setup
+setup: install-dependencies ## Create the virtual environment and install the Python dependencies
 	@printf "$(BOLD)[*] Setup complete.$(NC)\n"
 
 # ==============================================================================
@@ -208,7 +191,7 @@ $(QUARTO_METADATA): $(CONFIG) $(CONFIG_SCRIPT) $(DOCS_DIR)/_extensions/ech/ech_v
 	@$(VENV_PYTHON) $(CONFIG_SCRIPT) quarto -o $(QUARTO_METADATA)
 
 # Quarto runs the Python code chunks with the interpreter of the virtual environment
-docs: $(SHACL_REPORT) $(QUARTO_METADATA) generate-shacl-docs generate-glossary-docs $(R_STAMP) | $(VENV)/.requirements-installed.stamp ## Generate the data model and glossary pages and render the documentation (website, PDF)
+docs: $(SHACL_REPORT) $(QUARTO_METADATA) generate-shacl-docs generate-glossary-docs | $(VENV)/.requirements-installed.stamp ## Generate the data model and glossary pages and render the documentation (website, PDF)
 	@printf "$(BOLD)[*] Rendering documentation with Quarto...$(NC)\n"
 	@printf "$(GREY)"; \
 	QUARTO_PYTHON=$(abspath $(VENV_PYTHON)) quarto render docs > $(QUARTO_LOG) 2>&1 || { printf "$(NC)\n$(RED)ERROR: Quarto rendering failed. See log below:$(NC)\n$(GREY)"; cat $(QUARTO_LOG); printf "$(NC)\n"; exit 1; }; \
@@ -287,4 +270,4 @@ publish: check-publication test ## Test, then replace the graph on LINDAS with t
 clean: ## Remove all build artifacts, caches, the virtual environment and generated pages
 	@printf "$(BOLD)[*] Cleaning build artifacts...$(NC)\n"
 	@rm -rf $(BUILD_DIR) $(VENV) docs/*/codelists.md docs/*/entities.md docs/*/glossary.md docs/*/namespaces.md docs/*/index.html docs/*/index.md docs/*/index.docx $(QUARTO_METADATA) $(DOCS_DIR)/_extensions/ech/plantuml/cache $(DOCS_DIR)/_extensions/ech/sparql/cache
-	@find . -path ./.git -prune -o \( -name __pycache__ -o -name .pytest_cache -o -name .quarto -o -name '*_files' -o -name '*_cache' -o -name '*.quarto_ipynb' -o -name .Rhistory -o -name .RData \) -prune -exec rm -rf {} +
+	@find . -path ./.git -prune -o \( -name __pycache__ -o -name .pytest_cache -o -name .quarto -o -name '*_files' -o -name '*_cache' -o -name '*.quarto_ipynb' \) -prune -exec rm -rf {} +

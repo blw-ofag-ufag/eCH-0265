@@ -40,7 +40,6 @@ Always:
 - Change all language versions together: the documents in `docs/` on the same lines, and every text in the RDF files with a tag for each language.
 - Write German in Swiss spelling (ss, never ß).
 - Keep Python code compatible with Python 3.10, which the CI runs.
-- Write the code chunks of the documentation in R, as the existing ones (packages: `src/r/DESCRIPTION`). This differs from the template, which uses Python.
 - Write the description of a pull request with `.github/pull_request_template.md`. GitHub pre-fills it on the website only, not for `gh pr create --body`.
 
 ## Done

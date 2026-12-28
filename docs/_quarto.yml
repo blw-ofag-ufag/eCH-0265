@@ -14,11 +14,8 @@ website:
     logo-alt: eCH
 
 # Code chunks show only their output; use `#| echo: true` to show the code.
-# The start-up messages and warnings of the R packages are hidden as well.
 execute:
   echo: false
-  warning: false
-  message: false
 
 bibliography: references.yaml
 
