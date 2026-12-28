@@ -164,31 +164,33 @@ Die Unterkategorien sind den Kategorien nicht untergeordnet; vielmehr handelt es
 Die Kultivierungskategorie gruppiert nach Nutzungsbereich, die Kultivierungsunterkategorie nach Kulturtyp, und derselbe Kulturtyp kann in mehreren Nutzungsbereichen vorkommen (@tbl-nbbs-crosstab).
 So sind «Silomais» und «Futterrüben» Hackfrüchte der Grundfutterproduktion, «Zuckerrüben» hingegen Hackfrüchte der Ackerkulturen; «Getreide-Silage» ist Getreide der Grundfutterproduktion, «Winterweizen» Getreide der Ackerkulturen.
 
-```{r}
+```{.sparql}
 #| label: tbl-nbbs-crosstab
-#| tbl-cap: "Anzahl agronomischer Kulturkategorien im Nährstoffbilanz-Berechnungsservice je Kultivierungsunterkategorie (Zeilen) und Kultivierungskategorie (Spalten). Die Unterkategorien «Diverse Kulturen», «Getreide», «Hackfrüchte» und «übriger Ökoausgleich» kommen in mehr als einer Kategorie vor."
-library(rdflib)
-library(dplyr)
-graph <- rdf_parse("../../build/rdf/03-processed.ttl", format = "turtle")
-rdf_query(graph, "
-  PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
-  PREFIX schema: <http://schema.org/>
+#| endpoint: ../../build/rdf/03-processed.ttl
+#| tbl-cap: "Anzahl agronomischer Kulturkategorien im Nährstoffbilanz-Berechnungsservice je Kultivierungsunterkategorie (Zeilen) und Kultivierungskategorie (Spalten). Die Unterkategorien «Dauerkulturen», «Diverse Kulturen», «Getreide», «Hackfrüchte» und «übriger Ökoausgleich» kommen in mehr als einer Kategorie vor."
+#| align: lrrr
+PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+PREFIX schema: <http://schema.org/>
+SELECT ?Unterkategorie
+  (IF(?n1 > 0, ?n1, ?leer) AS ?Ackerkulturen)
+  (IF(?n2 > 0, ?n2, ?leer) AS ?Grundfutterproduktion)
+  (IF(?n3 > 0, ?n3, ?leer) AS ?Spezialkulturen)
+WHERE {
   SELECT ?Unterkategorie
-    (SUM(IF(?kategorie = 'Ackerkulturen'@de, 1, 0)) AS ?Ackerkulturen)
-    (SUM(IF(?kategorie = 'Grundfutterproduktion'@de, 1, 0)) AS ?Grundfutterproduktion)
-    (SUM(IF(?kategorie = 'Spezialkulturen'@de, 1, 0)) AS ?Spezialkulturen)
+    (SUM(IF(?kategorie = "Ackerkulturen"@de, 1, 0)) AS ?n1)
+    (SUM(IF(?kategorie = "Grundfutterproduktion"@de, 1, 0)) AS ?n2)
+    (SUM(IF(?kategorie = "Spezialkulturen"@de, 1, 0)) AS ?n3)
   WHERE {
     ?crop a eCH-0265:NutrientBalanceCrop ;
           eCH-0265:cultivationCategory ?category ;
           eCH-0265:cultivationSubCategory ?subcategory .
     ?category schema:name ?kategorie .
     ?subcategory schema:name ?Unterkategorie .
-    FILTER(LANG(?Unterkategorie)='de')
+    FILTER(LANG(?Unterkategorie) = "de")
   }
   GROUP BY ?Unterkategorie
-  ORDER BY ?Unterkategorie") |>
-  mutate(across(-Unterkategorie, ~ ifelse(.x == 0, "", format(.x)))) |>
-  knitr::kable(align = "lrrr")
+}
+ORDER BY ?Unterkategorie
 ```
 
 Während Kategorien und Unterkategorien rein der Strukturierung und Gruppierung dienen, weisen die agronomischen Kulturkategorien spezifische agronomische und regulatorische Eigenschaften auf.
