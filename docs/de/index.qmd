@@ -168,29 +168,29 @@ So sind «Silomais» und «Futterrüben» Hackfrüchte der Grundfutterproduktion
 #| label: tbl-nbbs-crosstab
 #| endpoint: ../../build/rdf/03-processed.ttl
 #| tbl-cap: "Anzahl agronomischer Kulturkategorien im Nährstoffbilanz-Berechnungsservice je Kultivierungsunterkategorie (Zeilen) und Kultivierungskategorie (Spalten). Die Unterkategorien «Dauerkulturen», «Diverse Kulturen», «Getreide», «Hackfrüchte» und «übriger Ökoausgleich» kommen in mehr als einer Kategorie vor."
+#| header: "Unterkategorie|Ackerkulturen|Grundfutterproduktion|Spezialkulturen"
 #| align: lrrr
 PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+PREFIX naebi: <https://agriculture.ld.admin.ch/crops/naebi/1/>
 PREFIX schema: <http://schema.org/>
-SELECT ?Unterkategorie
-  (IF(?n1 > 0, ?n1, ?leer) AS ?Ackerkulturen)
-  (IF(?n2 > 0, ?n2, ?leer) AS ?Grundfutterproduktion)
-  (IF(?n3 > 0, ?n3, ?leer) AS ?Spezialkulturen)
+SELECT ?subcategory
+  (IF(?arable > 0, ?arable, ?empty) AS ?arable_crops)
+  (IF(?fodder > 0, ?fodder, ?empty) AS ?fodder_crops)
+  (IF(?special > 0, ?special, ?empty) AS ?special_crops)
 WHERE {
-  SELECT ?Unterkategorie
-    (SUM(IF(?kategorie = "Ackerkulturen"@de, 1, 0)) AS ?n1)
-    (SUM(IF(?kategorie = "Grundfutterproduktion"@de, 1, 0)) AS ?n2)
-    (SUM(IF(?kategorie = "Spezialkulturen"@de, 1, 0)) AS ?n3)
+  SELECT ?subcategory
+    (SUM(IF(?category = naebi:ARABLE, 1, 0)) AS ?arable)
+    (SUM(IF(?category = naebi:FODDER, 1, 0)) AS ?fodder)
+    (SUM(IF(?category = naebi:SPECIAL, 1, 0)) AS ?special)
   WHERE {
     ?crop a eCH-0265:NutrientBalanceCrop ;
           eCH-0265:cultivationCategory ?category ;
-          eCH-0265:cultivationSubCategory ?subcategory .
-    ?category schema:name ?kategorie .
-    ?subcategory schema:name ?Unterkategorie .
-    FILTER(LANG(?Unterkategorie) = "de")
+          eCH-0265:cultivationSubCategory/schema:name ?subcategory .
+    FILTER(LANG(?subcategory) = "{{lang}}")
   }
-  GROUP BY ?Unterkategorie
+  GROUP BY ?subcategory
 }
-ORDER BY ?Unterkategorie
+ORDER BY ?subcategory
 ```
 
 Während Kategorien und Unterkategorien rein der Strukturierung und Gruppierung dienen, weisen die agronomischen Kulturkategorien spezifische agronomische und regulatorische Eigenschaften auf.
