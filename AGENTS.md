@@ -15,7 +15,7 @@ Instructions for AI agents that work in this repository. Everything else is docu
 - Run `make docs` as well if the change touches the shapes, the glossary or `docs/`.
 - If a step fails, read its log in `build/log/`. For a failing SHACL test, the reason is in `build/rdf/04-shacl-report.ttl`.
 - Some checks need the network: the link test, the comparison with the template repository, and `make docs`, which downloads files. If one of them fails on something the change did not touch, report it and do not work around it.
-- Warnings about naming conventions (the namespace `https://agriculture.ld.admin.ch/crops/` and the numeric names of the cultivation types are deliberate) and about files that differ from the template are expected.
+- `make test` runs without warnings. The crop lists and the cultivation types are in `https://agriculture.ld.admin.ch/crops/`, outside the project namespace, so the naming test does not check them; their numeric names are deliberate.
 
 ## Rules
 

@@ -4,7 +4,9 @@
 # ==============================================================================
 
 # Project-specific namespaces/qnames
-@prefix :                <https://agriculture.ld.admin.ch/crops/> .
+# The empty prefix marks the project namespace for the tools and tests of the
+# template. The files of this project write it as eCH-0265: instead.
+@prefix :                <https://agriculture.ld.admin.ch/eCH-0265/2/> .
 @prefix eCH-0265:        <https://agriculture.ld.admin.ch/eCH-0265/2/> .
 @prefix psm:             <https://agriculture.ld.admin.ch/crops/psm/1/> .
 @prefix agis:            <https://agriculture.ld.admin.ch/crops/agis/1/> .
