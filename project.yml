@@ -1,0 +1,55 @@
+date: 2026-10-05 # date of issue
+
+ech:
+  number: eCH-0265
+  category: auxiliary # standard | best-practice | auxiliary | white-paper | addendum
+  maturity: experimental # experimental | defined | established
+  version: 2.0.0
+  status: in-progress # in-progress | draft | proposal | approved | replaced | repealed | suspended
+  decision-date: null
+  replaces:
+    version: 1.1.0
+    change: major # minor | major | new
+  prerequisites: [] # e.g. [eCH-0200]
+  attachments: [] # e.g. [model.ttl, shapes.ttl]
+  languages:
+    original: de
+    translations: []
+  group: AgriFood
+
+project:
+  repository: blw-ofag-ufag/eCH-0265
+  homepage: https://blw-ofag-ufag.github.io/eCH-0265/
+  contact:
+    name: Bundesamt für Landwirtschaft BLW
+    email: agridata.ch@blw.admin.ch
+
+lindas:
+  graph: https://lindas.admin.ch/foag/ech/0265/2
+  graph-store: https://graphdb.lindas.admin.ch/repositories/lindas/rdf-graphs/service
+  sparql: https://agriculture.ld.admin.ch/query
+  yasgui: https://lindas.admin.ch/sparql/
+
+dataset:
+  title:
+    de: eCH-0265 Landwirtschaftliche Kulturen
+    en: eCH-0265 Agricultural crops
+    fr: eCH-0265 Cultures agricoles
+    it: eCH-0265 Colture agricole
+  description:
+    de: >-
+      Daten des Hilfsmittels eCH-0265: die Kulturlisten der Direktzahlungen, der Nährstoffbilanz und des Pflanzenschutzmittelverzeichnisses, die Referenztaxonomie der Nutzungstypen sowie die daraus abgeleiteten Beziehungen zwischen den Bereichen als Linked Data.
+    en: >-
+      Data of the eCH-0265 auxiliary document: the crop lists of direct payments, nutrient balance and the plant protection products register, the reference taxonomy of cultivation types and the derived relations between the domains as linked data.
+    fr: >-
+      Données du document auxiliaire eCH-0265: les listes de cultures des paiements directs, du bilan de fumure et de l'index des produits phytosanitaires, la taxonomie de référence des types d'utilisation ainsi que les relations dérivées entre les domaines sous forme de données liées.
+    it: >-
+      Dati del documento ausiliario eCH-0265: gli elenchi delle colture dei pagamenti diretti, del bilancio delle sostanze nutritive e dell'indice dei prodotti fitosanitari, la tassonomia di riferimento dei tipi di utilizzo e le relazioni derivate tra i settori come linked data.
+  keywords:
+    de: [ Linked Data, Landwirtschaft, Kulturen, Direktzahlungen, Nährstoffbilanz, Pflanzenschutz ]
+    en: [ Linked Data, Agriculture, Crops ]
+  created: 2026-10-05
+  publisher: bundesamt-fur-landwirtschaft-blw
+  themes: [ agriculture, administration ] # see https://register.ld.admin.ch/opendataswiss/category/
+  terms-of-use: Open-Use
+  frequency: ANNUAL

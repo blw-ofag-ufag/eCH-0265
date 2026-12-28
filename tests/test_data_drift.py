@@ -30,6 +30,9 @@ from pathlib import Path
 import pytest
 import requests
 
+# The sources are downloaded from the web; `make check` leaves these tests out.
+pytestmark = pytest.mark.network
+
 # ==============================================================================
 # SOURCES
 # ==============================================================================

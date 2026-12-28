@@ -8,110 +8,146 @@ This repository contains a data model for agricultural crops in Switzerland as w
 
 For detailed (but work-in-progress) documentation, visit <https://blw-ofag-ufag.github.io/eCH-0265>.
 
-This repository includes a full semantic web pipeline, including
- 
-1. manual data curation (Turtle files in `src/rdf/data`, one file per source system, plus the reference taxonomy in `src/rdf/ontology/cultivationtypes.owl.ttl`),
-2. optional automated data integration (any Python scripts placed in `src/python/pipeline/` are executed by `make` and their output is merged into the graph; the directory is currently empty, all data is curated manually),
-3. OWL-based inferencing (using the ontology in `src/rdf/ontology/model.owl.ttl`),
-4. SPARQL-based processing of the graph, e.g. the derivation of the SKOS mappings (using the update queries in `src/sparql/processing/`),
-5. SHACL-based graph data validation (using `src/rdf/shapes/model.shacl.ttl`),
-6. a Pytest test suite for syntax, SHACL reports, links, prefixes and queries,
-7. uploading of the final graph to LINDAS, and
-8. a documentation building pipeline using Quarto (`docs/`).
+The repository builds an RDF graph, validates it, uploads it to [LINDAS](https://lindas.admin.ch/) and renders the documentation as a website and a PDF in the eCH layout. It was created from the [semantic web project template](https://github.com/blw-ofag-ufag/semantic-web-template) and follows its structure.
 
-## Development tools
+## Getting started
 
-This repository uses a variety of tools to ensure robust data integration, reasoning, validation, and documentation.
+The following tools must be installed:
 
-- [HermiT](http://www.hermit-reasoner.com/): An OWL reasoner used for logical reasoning and inferring new knowledge from the ontology and data.
-- [Pytest](https://docs.pytest.org/): A testing framework used to run syntax checks and evaluate SHACL validation reports.
-- [PySHACL](https://github.com/RDFLib/pySHACL): A Python engine used to validate the generated RDF graphs against SHACL shape definitions.
-- [ROBOT](http://robot.obolibrary.org/): CLI tool used to merge, reason, and process RDF graphs.
-- [RDFLib](https://rdflib.readthedocs.io/): A Python library used to parse, serialize, and programmatically manipulate RDF data.
-- [Quarto](https://quarto.org/): An open-source publishing system used for rendering the documentation.
+- Python 3.10 or newer
+- [Quarto](https://quarto.org/) (for the documentation)
+- [R](https://www.r-project.org/) (for the figures of the documentation)
+- curl (for the upload to LINDAS)
+- the font Nimbus Sans (for the PDF; package `fonts-urw-base35` on Debian and Ubuntu)
 
-## Semantic web standards
+Then run:
 
-The project relies on core W3C Semantic Web standards to model, link, and validate data effectively.
+``` sh
+make setup   # create venv/ and install the Python and R packages
+make check   # check the sources, in about a second
+make         # build the graph, test it and render the documentation
+```
 
-- [RDF (Resource Description Framework)](https://www.w3.org/RDF/): The foundational data model used to represent information as a directed graph of triples.
-- [OWL (Web Ontology Language)](https://www.w3.org/OWL/): Used to define the formal semantics, classes, and properties of the ontology.
-- [SHACL (Shapes Constraint Language)](https://www.w3.org/TR/shacl/): Used to declare structural constraints and validate the integrity of the RDF data.
-- [SPARQL](https://www.w3.org/TR/sparql11-overview/): The standard query language used to extract, transform, and post-process the RDF graphs.
-- [Turtle](https://www.w3.org/TR/turtle/): The primary, human-readable serialization format used for all RDF files in this repository.
+The R packages of the documentation are listed in `src/r/DESCRIPTION`. `make setup` installs them with [pak](https://pak.r-lib.org/), together with the system libraries they need.
 
-## Build and deployment orchestration
+## Configuration
 
-To streamline the workflow, this project uses `make` as its primary orchestration tool, automating everything from setup to deployment. The `Makefile` defines a single entry point to sequentially execute data integration, logical reasoning, SPARQL updates, SHACL validation, testing, and documentation rendering. `make help` lists all available targets with a short description.
+[`project.yml`](project.yml) is the single place that states what the project is:
 
-1. Add variables to `.env` (for local execution)
+| Section | Content |
+| --- | --- |
+| `date`, `ech` | The eCH document: number, version, status, category, languages and the other entries of the title page. The values are codes; the file lists the allowed ones. |
+| `project` | The GitHub repository (`owner/name`) and the contact. Both appear on the website and in the description of the dataset. |
+| `lindas` | `graph` is the IRI of the named graph and of the dataset, `graph-store` the endpoint the graph is uploaded to, `sparql` the public SPARQL endpoint of the graph, and `yasgui` the query editor that the documentation links to. |
+| `dataset` | The description of the graph as a dataset, so that it can be found on LINDAS and opendata.swiss: titles, descriptions and keywords per language, publisher, themes, terms of use and update frequency. Title and description are required in every language of the documentation. |
 
-    ``` sh
-    USER=********
-    PASSWORD=********
-    GRAPH=********
-    ENDPOINT=********
-    ```
+Everything else is derived from this file, and `make check` validates it:
 
-2. Set up dependencies:
+- `make build` generates the description of the dataset (`build/rdf/metadata.ttl`).
+- `make docs` generates the metadata for Quarto (`docs/_project.yml`): the title page, the languages to render, the title of the website and its navigation.
+- As long as the status is `in-progress`, `draft` or `proposal`, the website shows a banner and the dataset is marked as a draft.
 
-    ``` sh
-    make setup
-    ```
+Only the credentials for LINDAS are kept elsewhere, see [Publication](#publication).
 
-3. Run the build process:
+## Make targets
 
-    ``` sh
-    make
-    ```
+`make` is the single entry point of the project. `make help` lists all targets.
 
-    The default target runs `make test` followed by `make docs`.
+| Target | What it does | Needs |
+| --- | --- | --- |
+| `make setup` | Creates the virtual environment `venv/` and installs the Python and R packages. | Python, R, network |
+| `make check` | Checks the sources: Turtle syntax, prefixes, the project configuration, translations, glossary and the inference rules of the taxonomy. Takes a few seconds. | |
+| `make build` | Builds the graph into `build/rdf/03-processed.ttl`. Takes about ten seconds. | network |
+| `make test` | Builds the graph, validates it with SHACL and runs the whole test suite. Takes about a minute. | network |
+| `make docs` | Generates the data model and glossary pages and renders the website and the PDF into `build/docs/`. | Quarto, R |
+| `make` | Runs `make test` and `make docs`. | |
+| `make publish` | Runs `make test`, then replaces the graph on LINDAS. | `.env` |
+| `make delete` | Deletes the graph on LINDAS. | `.env` |
+| `make clean` | Removes `build/`, `venv/`, caches and generated pages. | |
 
-    **Run tests**
+`make` reruns only the steps whose inputs changed. The Makefile hides the output of the tools; if a step fails, its log is in `build/log/`.
 
-    To build the graph (data integration, reasoning, SPARQL processing and SHACL validation) and run the Pytest suite, run:
+## Repository layout
 
-    ``` sh
-    make test
-    ```
+Each folder has a README that says what belongs into it and which rules apply there.
 
-    **Build documentation**
+| Path | Content |
+| --- | --- |
+| `project.yml` | The configuration of the project, see [Configuration](#configuration). |
+| [`src/rdf/`](src/rdf/README.md) | The RDF written by hand: prefixes, the ontology and the reference taxonomy of cultivation types (`ontology/`), SHACL shapes, the crop lists of the three source systems (`data/`, one file per system) and the glossary. |
+| [`src/python/`](src/python/README.md) | The tools of the build (`utils/`). Scripts that convert data from other sources to RDF would go to `pipeline/`; currently all data is curated by hand. |
+| `src/r/` | The list of R packages that the figures of the documentation need (`DESCRIPTION`). |
+| [`src/sparql/`](src/sparql/README.md) | Inference rules, SPARQL updates applied to the graph (e.g. the derivation of the SKOS mappings between the crop lists), and [example queries](src/sparql/queries/README.md). |
+| [`docs/`](docs/README.md) | The documentation: one folder per language and the Quarto configuration. |
+| [`docs/_extensions/ech/`](docs/_extensions/ech/README.md) | The eCH layout as a Quarto extension, with diagrams, tables from SPARQL queries, shortcodes and citations. |
+| [`tests/`](tests/README.md) | The Pytest suite. |
+| `build/` | Everything generated: graphs, logs, test reports and the rendered documentation. Not in Git. |
 
-    To generate the class and glossary reference from the SHACL shapes and the SKOS glossary, render the PlantUML diagrams in `docs/<lang>/assets/puml/` to SVG, and build the Quarto website into `build/docs/`:
-    
-    ``` sh
-    make docs
-    ```
-    
-    Note that this step requires [Quarto](https://quarto.org/) and [R](https://www.r-project.org/) to be installed. The R packages of the documentation are listed in `src/r/DESCRIPTION` and installed by `make setup` with [pak](https://pak.r-lib.org/), together with the system libraries they need.
+## How the graph is built
 
-4. Upload the final data to [LINDAS](https://lindas.admin.ch/), the linked data service by the federal archives:
+Each step writes one file to `build/rdf/`, so that the result of every step can be inspected:
 
-    **Automatic deployment**
+| File | Step |
+| --- | --- |
+| `00-integrated.ttl` | The scripts in `src/python/pipeline/` convert the source data to RDF (currently none, the file is empty). |
+| `metadata.ttl` | The description of the graph as a dataset is generated from `project.yml`. |
+| `01-merged.ttl` | Both are merged with the ontology, the shapes and the files in `src/rdf/data/`. |
+| `02-inferred.ttl` | The rules in `src/sparql/inference/` derive new statements from the ontology and the taxonomy. |
+| `03-processed.ttl` | The SPARQL updates in `src/sparql/processing/` are applied: the class hierarchy is reduced to its direct relations and the SKOS mappings between the crop lists are derived. Then the modification date of the dataset is set. This is the graph that is tested and published. |
+| `04-shacl-report.ttl` | pyshacl validates the graph against `model.shacl.ttl`. |
 
-    The deployment is automatically triggered via GitHub Actions whenever changes are pushed or merged to the `main` branch. 
-    To enable this, configure the environment variables listed in step 1 as **repository secrets** in your GitHub project settings (`Settings > Secrets and variables > Actions > New repository secret`):
+The graph is merged, inferred and updated in a single run, in memory (`src/python/utils/build_graph.py`). `01-merged.ttl` and `02-inferred.ttl` are written with one statement per line; only `03-processed.ttl` is formatted for readers.
 
-    **Manual deployment**
+The modification date is today's date if the graph differs from the one on LINDAS or if LINDAS cannot be reached, otherwise the date found there.
 
-    You can still upload the final data manually by running:
+### Inference
 
-    ``` sh
-    make publish
-    ```
+The build does not run an OWL reasoner. Two rule files, written as SPARQL updates, are applied until nothing new is derived:
 
-    By default, the publication process starts by deleting any pre-existing data in the provided named graph on LINDAS.
-    You can also *just* delete any published data by running:
+- `rdfs.rq` (from the template): sub-classes, sub-properties, domains and ranges.
+- `owl_class_expressions.rq` (of this project): the reference taxonomy defines some cultivation types as intersections or unions of others and states which ones are disjoint. The rules derive the sub-class relations that follow from these definitions; the mappings between the crop lists depend on them.
 
-    ``` sh
-    make delete
-    ```
+The rules cover the constructs that the taxonomy uses today. A new kind of class expression in `src/rdf/ontology/cultivationtypes.owl.ttl` needs a new rule; `tests/test_taxonomy.py` shows on a small example what the rules derive, and checks that no cultivation type is a sub-class of two disjoint classes.
 
-5. *If* you want to clean all written files:
+## Publication
 
-    ``` sh
-    make clean
-    ```
+The graph is uploaded to [LINDAS](https://lindas.admin.ch/), the linked data service of the Swiss Federal Archives. The upload replaces the content of the named graph in a single request; if it fails, the published graph stays as it was.
+
+The named graph and the endpoint come from the section `lindas` of `project.yml`. Only the credentials are kept outside the repository:
+
+``` dotenv
+LINDAS_USER=********
+LINDAS_PASSWORD=********
+```
+
+**Automatic deployment.** GitHub Actions tests every pull request. On every push or merge to the `main` branch, it also publishes the graph to LINDAS. The documentation is published to GitHub Pages when a release tag is created (a tag that starts with `v`, e.g. `v2.4.1`); on `main` it is only rendered, to show that it still builds. For the publication of the graph, add the two variables as repository secrets (`Settings > Secrets and variables > Actions > New repository secret`).
+
+**Manual deployment.** Write the two variables to a file `.env` in the root directory, without quotes. The file is ignored by Git. Then run:
+
+``` sh
+make publish   # run the tests and replace the graph on LINDAS
+make delete    # only delete the graph on LINDAS
+```
+
+## Tools and standards
+
+| Tool | Use |
+| --- | --- |
+| [Oxigraph](https://pyoxigraph.readthedocs.io/) | Merges the graph and runs the inference rules, the SPARQL updates and the queries of the documentation and the tests. |
+| [RDFLib](https://rdflib.readthedocs.io/) | Parses, serialises and manipulates RDF in Python. |
+| [PySHACL](https://github.com/RDFLib/pySHACL) | Validates the graph against the SHACL shapes. |
+| [Pytest](https://docs.pytest.org/) | Runs the test suite. |
+| [Quarto](https://quarto.org/) | Renders the documentation. |
+| [PlantUML](https://plantuml.com/) | Draws the UML diagrams of the documentation. Its JavaScript build runs on the Deno runtime that ships with Quarto, so Java is not needed. |
+| [R](https://www.r-project.org/) with [ggplot2](https://ggplot2.tidyverse.org/) | Computes the key figures and draws the figures of the documentation. |
+
+The project relies on the W3C standards [RDF](https://www.w3.org/RDF/) (data model), [Turtle](https://www.w3.org/TR/turtle/) (serialisation of all RDF files), [OWL](https://www.w3.org/OWL/) (ontology), [SHACL](https://www.w3.org/TR/shacl/) (validation) and [SPARQL](https://www.w3.org/TR/sparql11-overview/) (queries and updates).
+
+## Further documentation
+
+- The READMEs of the folders, see [Repository layout](#repository-layout).
+- [CONTRIBUTING.md](.github/CONTRIBUTING.md): Git workflow, conventions and releases.
+- [AGENTS.md](AGENTS.md): instructions for AI agents.
 
 ## Contact
 

@@ -270,7 +270,58 @@ Das Datenmodell beruht auf vier Prinzipien:
 3. **Eine gemeinsame Referenz.** Alle Kulturen der drei Bereiche verweisen auf eine gemeinsame Referenztaxonomie der Nutzungstypen. Sie ist das einzige Element, das die Bereiche direkt miteinander verbindet (@fig-conceptual-model). Die Elemente der Referenztaxonomie bekommen ausserdem eine eindeutige Bezeichnung.
 4. **Abgeleitete statt gepflegte Beziehungen.** Die Beziehungen zwischen den Kulturen zweier Bereiche werden nicht manuell gepflegt, sondern aus der Referenztaxonomie abgeleitet. Ändert sich die Taxonomie, ändern sich die Mapping-Tabellen automatisch mit.
 
-![Konzeptionelles Datenmodell von eCH-0265. Die Kulturlisten der drei Bereiche bleiben eigenständige Objekte mit ihrer jeweiligen internen Struktur. Jede Kultur verweist auf den Nutzungstyp der gemeinsamen Referenztaxonomie, dem sie entspricht; nur über diese Verweise sind die Bereiche miteinander verbunden.](assets/img/conceptual_model.svg){#fig-conceptual-model width="100%"}
+```{.plantuml #fig-conceptual-model fig-cap="Konzeptionelles Datenmodell von eCH-0265. Die Kulturlisten der drei Bereiche bleiben eigenständige Objekte mit ihrer jeweiligen internen Struktur. Jede Kultur verweist auf den Nutzungstyp der gemeinsamen Referenztaxonomie, dem sie entspricht; nur über diese Verweise sind die Bereiche miteinander verbunden." width="100%"}
+' Der Titel der Referenztaxonomie steht unten: dafür ist das Package unbenannt und der Titel ein rahmenloses Pseudo-Element <<label>>.
+!pragma layout smetana
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #F4F4F4
+skinparam classBorderColor<<label>> transparent
+skinparam classBackgroundColor<<label>> transparent
+skinparam classFontSize<<label>> 13
+hide <<label>> stereotype
+hide circle
+hide empty members
+
+package "Direktzahlungen (DZ)" as DZ {
+  class "Flächenkategorie" as DZC
+  class "Direktzahlungskultur" as DZK
+  DZK -up-> DZC : gehört zu
+}
+
+package "Nährstoffbilanz (NB)" as NB {
+  class "Kultivierungs-\nkategorie" as NBC
+  class "Kultivierungs-\nunterkategorie" as NBS
+  class "Agronomische\nKulturkategorie" as NBK
+  NBK -up-> NBC : Nutzungsbereich
+  NBK -up-> NBS : Kulturtyp
+}
+
+package "Pflanzenschutz (PS)" as PS {
+  class "PS-Kultur" as PSK
+  PSK --> PSK : übergeordnete\nKultur (0..2)
+}
+
+package " " as REF {
+  class "Nutzungstyp" as NT
+  class "<b>Referenztaxonomie</b>" as REFL <<label>>
+  NT --> NT : Oberbegriff
+  NT -[hidden]down- REFL
+}
+
+DZK --> NT : entspricht
+NBK --> NT : entspricht
+PSK --> NT : entspricht
+DZ -[hidden]right- NB
+NB -[hidden]right- PS
+```
 
 Die Daten werden als Linked Data nach den Grundsätzen von @eCH-0205:1.0.0 publiziert.
 Die Konzeptschemata folgen dem *Simple Knowledge Organization System* [@skos], die Referenztaxonomie der *Web Ontology Language* (OWL) [@owl2].
@@ -314,7 +365,37 @@ Verwendet werden die drei Mapping-Beziehungen von SKOS [@skos]:
 - `skos:broadMatch`: Der Nutzungstyp der Kultur im Quellsystem ist ein Unterbegriff des Nutzungstyps der Kultur im Zielsystem; die Kultur im Zielsystem ist allgemeiner.
 - `skos:narrowMatch`: Die Umkehrung von `skos:broadMatch`; die Kultur im Zielsystem ist spezifischer.
 
-![Ableitung der Beziehungen an einem Beispiel. Durchgezogene Pfeile sind fachlich gepflegte Beziehungen: die Verweise der Kulturen auf ihren Nutzungstyp und die Oberbegriffe der Referenztaxonomie. Gestrichelte Pfeile sind daraus automatisch abgeleitet. Die Direktzahlungskultur «Emmer, Einkorn» und die Nährstoffbilanz-Kultur «Emmer / Einkorn» verweisen auf denselben Nutzungstyp und sind deshalb exakt verknüpft. Die PS-Kultur «Getreide» verweist auf einen Oberbegriff dieses Nutzungstyps, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht.](assets/img/mapping_derivation.svg){#fig-mapping-derivation width="100%"}
+```{.plantuml #fig-mapping-derivation fig-cap="Ableitung der Beziehungen an einem Beispiel. Durchgezogene Pfeile sind fachlich gepflegte Beziehungen: die Verweise der Kulturen auf ihren Nutzungstyp und die Oberbegriffe der Referenztaxonomie. Gestrichelte Pfeile sind daraus automatisch abgeleitet. Die Direktzahlungskultur «Emmer, Einkorn» und die Nährstoffbilanz-Kultur «Emmer / Einkorn» verweisen auf denselben Nutzungstyp und sind deshalb exakt verknüpft. Die PS-Kultur «Getreide» verweist auf einen Oberbegriff dieses Nutzungstyps, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht." width="100%"}
+' Durchgezogen: fachlich gepflegte Beziehungen. Gestrichelt: automatisch abgeleitete Beziehungen.
+!pragma layout smetana
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontSize 11
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam rectangleBorderColor #444444
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor<<nt>> #999999
+skinparam rectangleBackgroundColor<<nt>> #F4F4F4
+hide stereotype
+
+' Obere Reihe: die drei Kulturen (DZ in der Mitte, damit beide abgeleiteten Beziehungen waagrecht verlaufen).
+' Untere Reihe: die Nutzungstypen der Referenztaxonomie, Oberbegriffe von links nach rechts.
+rectangle "NB-Kultur\n«Emmer / Einkorn»" as nb
+rectangle "DZ-Kultur\n«Emmer, Einkorn»" as dz
+rectangle "PS-Kultur\n«Getreide»" as ps
+rectangle "Nutzungstyp\n«Emmer und Einkorn»" <<nt>> as nt1
+rectangle "Nutzungstyp\n«Weizen»" <<nt>> as nt2
+rectangle "Nutzungstyp\n«Kleinkörniges Getreide»" <<nt>> as nt3
+
+dz -[#000000,dashed,thickness=2]left-> nb : exactMatch
+dz -[#000000,dashed,thickness=2]right-> ps : broadMatch
+nt1 -right-> nt2 : Oberbegriff
+nt2 -right-> nt3 : Oberbegriff
+nb -down-> nt1 : entspricht
+dz -down-> nt1 : entspricht
+ps -down-> nt3 : entspricht
+```
 
 Die Beziehungen werden je Zielsystem nach einer festen Rangfolge abgeleitet.[^note_rule]
 Allgemeinere Beziehungen (`skos:broadMatch`) entstehen nur, wenn im Zielsystem keine exakte Entsprechung existiert, und spezifischere Beziehungen (`skos:narrowMatch`) nur, wenn weder eine exakte noch eine allgemeinere Beziehung besteht.
@@ -653,7 +734,90 @@ Dieses Kapitel dokumentiert die technische Umsetzung des in @sec-data-model besc
 Die anschliessende Referenz ist automatisch aus den SHACL-Shapes (*Shapes Constraint Language*) generiert, mit denen der publizierte Graph validiert wird [@shacl].
 Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kardinalität auf.
 
-![UML-Klassendiagramm des Datenmodells von eCH-0265, abgeleitet aus den SHACL-Shapes. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache höchstens ein Wert zulässig ist. Alle Kulturen und Gruppen der drei Bereiche verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie. `eCH-0265:exactMatch` ist eine Untereigenschaft (`rdfs:subPropertyOf`) von `skos:exactMatch` die sich nur auf den Nutzungstyp bezieht.](assets/img/data_model.svg){#fig-uml width="100%"}
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265, abgeleitet aus den SHACL-Shapes. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache höchstens ein Wert zulässig ist. Alle Kulturen und Gruppen der drei Bereiche verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie. `eCH-0265:exactMatch` ist eine Untereigenschaft (`rdfs:subPropertyOf`) von `skos:exactMatch` die sich nur auf den Nutzungstyp bezieht." width="100%"}
+' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
+' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
+!pragma layout smetana
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam packageStyle rectangle
+skinparam defaultFontSize 11
+skinparam classFontSize 12
+skinparam ArrowColor #444444
+skinparam ArrowThickness 1.2
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam classAttributeFontSize 10
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #F4F4F4
+hide circle
+hide empty members
+
+package "Direktzahlungen (DZ)" as DZ {
+  class "eCH-0265:DirectPaymentAreaCategory" as DZC {
+    schema:name : rdf:langString [1..*]
+    skos:inScheme = agis:ConceptScheme [1..1]
+    skos:topConceptOf = agis:ConceptScheme [1..1]
+  }
+  class "eCH-0265:DirectPaymentCrop" as DZK {
+    schema:identifier : xsd:string [1..1]
+    schema:name : rdf:langString [1..*]
+    schema:validFrom : xsd:integer [0..1]
+    schema:validThrough : xsd:integer [0..1]
+    skos:inScheme = agis:ConceptScheme [1..1]
+  }
+  DZK -up-> DZC : skos:broader [0..1]
+}
+
+package "Nährstoffbilanz (NB)" as NB {
+  class "eCH-0265:NutrientBalanceCropCategory" as NBC {
+    schema:identifier : xsd:string [1..1]
+    schema:name : rdf:langString [1..*]
+    skos:inScheme = naebi:ConceptScheme [1..*]
+    skos:topConceptOf = naebi:ConceptScheme [1..1]
+  }
+  class "eCH-0265:NutrientBalanceCropSubCategory" as NBS {
+    schema:identifier : xsd:string [1..1]
+    schema:name : rdf:langString [1..*]
+    skos:inScheme = naebi:ConceptScheme [1..*]
+  }
+  class "eCH-0265:NutrientBalanceCrop" as NBK {
+    schema:identifier : xsd:string [1..1]
+    schema:name : rdf:langString [1..*]
+    skos:inScheme = naebi:ConceptScheme [1..*]
+  }
+  NBK --> NBC : eCH-0265:cultivationCategory [1..1]
+  NBK --> NBS : eCH-0265:cultivationSubCategory [1..1]
+}
+
+package "Pflanzenschutz (PS)" as PS {
+  class "eCH-0265:PlantProtectionCrop" as PSK {
+    schema:identifier : xsd:string [1..1]
+    schema:name : rdf:langString [2..4] uniqueLang
+    schema:version : xsd:integer [1..1]
+    skos:inScheme = psm:ConceptScheme [1..1]
+  }
+  PSK --> PSK : skos:broader [0..2]
+}
+
+package "Referenztaxonomie" as REF {
+  class "eCH-0265:CultivationType" as CT {
+    schema:name : rdf:langString [4..*] uniqueLang
+    schema:alternateName : rdf:langString [0..*]
+    schema:description : rdf:langString [0..*] uniqueLang
+  }
+  CT --> CT : rdfs:subClassOf\n[0..*]
+  CT --> CT : owl:disjointWith\n[0..*]
+}
+
+DZC --> CT : eCH-0265:\nexactMatch [0..1]
+DZK --> CT : eCH-0265:\nexactMatch [0..1]
+NBC -up-> CT : eCH-0265:\nexactMatch [0..1]
+NBS -up-> CT : eCH-0265:\nexactMatch [0..1]
+NBK -up-> CT : eCH-0265:\nexactMatch [0..1]
+PSK --> CT : eCH-0265:\nexactMatch [0..1]
+DZ -[hidden]right- PS
+```
 
 ## Namespaces {#sec-namespaces}
 
