@@ -11,16 +11,12 @@
 @prefix skos:            <http://www.w3.org/2004/02/skos/core#> .
 
 # ==============================================================================
-# GLOSSARY METADATA
+# GLOSSARY
 # ==============================================================================
 
 eCH-0265:glossary a skos:ConceptScheme ;
     schema:name "Glossar des Standards eCH-0265"@de ;
     schema:description "Diese Glossar soll sämtliche verwendeten Fachbegriffe inklusive Abkürzungen des Standards eCH-0265 enthalten."@de .
-
-# ==============================================================================
-# GLOSSARY TERMS
-# ==============================================================================
 
 term:agis a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
@@ -76,16 +72,6 @@ term:suibi a skos:Concept ;
     schema:name "Suisse-Bilanz"@de ;
     schema:description "Zentrales Berechnungsinstrument, das den Nährstoffanfall und -bedarf auf Betriebsebene systematisch gegenüberstellt, um eine ausgeglichene Nährstoffbilanz auszuweisen."@de .
 
-term:triple a skos:Concept ;
-    skos:inScheme eCH-0265:glossary ;
-    skos:broader term:rdf ;
-    schema:name "Tripel"@de ;
-    schema:description "Die Grundstruktur einer Aussage in RDF, bestehend aus Subjekt, Prädikat und Objekt."@de .
-
-# ==============================================================================
-# FACHBEREICHE UND ORGANISATIONEN
-# ==============================================================================
-
 term:dz a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
     skos:topConceptOf eCH-0265:glossary ;
@@ -128,13 +114,6 @@ term:blv a skos:Concept ;
     schema:alternateName "BLV"@de ;
     schema:description "Zuständige Bundesstelle für das Pflanzenschutzmittelverzeichnis."@de .
 
-term:ech a skos:Concept ;
-    skos:inScheme eCH-0265:glossary ;
-    skos:topConceptOf eCH-0265:glossary ;
-    schema:name "Verein eCH"@de ;
-    schema:alternateName "eCH"@de ;
-    schema:description "Verein zur Förderung von E-Government-Standards in der Schweiz. Er publiziert Standards und Hilfsmittel wie das vorliegende Dokument."@de .
-
 term:eppo a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
     skos:topConceptOf eCH-0265:glossary ;
@@ -148,10 +127,6 @@ term:w3c a skos:Concept ;
     schema:name "World Wide Web Consortium"@de ;
     schema:alternateName "W3C"@de ;
     schema:description "Standardisierungsgremium für das World Wide Web, das unter anderem RDF, SKOS, OWL, SHACL und SPARQL spezifiziert."@de .
-
-# ==============================================================================
-# FACHBEGRIFFE DER LANDWIRTSCHAFT
-# ==============================================================================
 
 term:lbv a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
@@ -181,16 +156,6 @@ term:grud a skos:Concept ;
     schema:alternateName "GRUD"@de ;
     schema:description "Fachliche Empfehlungen zum Nährstoffbedarf der Kulturen, auf die sich die Suisse-Bilanz stützt."@de .
 
-term:hilfsmittel a skos:Concept ;
-    skos:inScheme eCH-0265:glossary ;
-    skos:topConceptOf eCH-0265:glossary ;
-    schema:name "Hilfsmittel"@de ;
-    schema:description "Dokumenttyp von eCH ohne normative Kraft, der die Anwendung von Standards unterstützt. Das vorliegende Dokument ist ein Hilfsmittel."@de .
-
-# ==============================================================================
-# BEGRIFFE DES DATENMODELLS
-# ==============================================================================
-
 term:cultivationtype a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
     skos:topConceptOf eCH-0265:glossary ;
@@ -203,27 +168,17 @@ term:referencetaxonomy a skos:Concept ;
     schema:name "Referenztaxonomie"@de ;
     schema:description "Die hierarchisch geordnete Gesamtheit der Nutzungstypen. Sie verbindet die Kulturlisten der Bereiche miteinander, trägt selbst aber keine fachlichen oder rechtlichen Eigenschaften."@de .
 
-term:conceptscheme a skos:Concept ;
-    skos:inScheme eCH-0265:glossary ;
-    skos:topConceptOf eCH-0265:glossary ;
-    schema:name "Konzeptschema"@de ;
-    schema:description "Eine in sich geschlossene Sammlung von Begriffen (Konzepten) nach SKOS. Jede Kulturliste eines Bereichs bildet ein eigenes Konzeptschema."@de .
-
 term:mapping a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
     skos:topConceptOf eCH-0265:glossary ;
     schema:name "Mapping-Tabelle"@de ;
-    schema:description "Tabelle der abgeleiteten Beziehungen zwischen den Kulturen zweier Bereiche, ausgedrückt als exakte, allgemeinere oder spezifischere Entsprechung."@de .
+    schema:description "Tabelle der abgeleiteten Beziehungen zwischen den Kulturen zweier Bereiche."@de .
 
 term:linkeddata a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
     skos:topConceptOf eCH-0265:glossary ;
     schema:name "Linked Data"@de ;
     schema:description "Publikationsform strukturierter Daten im Web, bei der jede Ressource über eine eindeutige Webadresse identifiziert und mit anderen Ressourcen verknüpft ist."@de .
-
-# ==============================================================================
-# TECHNISCHE STANDARDS
-# ==============================================================================
 
 term:iri a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
@@ -252,13 +207,6 @@ term:sparql a skos:Concept ;
     schema:name "SPARQL Protocol and RDF Query Language"@de ;
     schema:alternateName "SPARQL"@de ;
     schema:description "Abfragesprache des W3C für RDF-Daten, mit der die Daten von LINDAS bezogen werden."@de .
-
-term:api a skos:Concept ;
-    skos:inScheme eCH-0265:glossary ;
-    skos:topConceptOf eCH-0265:glossary ;
-    schema:name "Application Programming Interface"@de ;
-    schema:alternateName "API"@de ;
-    schema:description "Programmierschnittstelle, über die ein System Daten oder Funktionen für andere Systeme bereitstellt."@de .
 
 term:uml a skos:Concept ;
     skos:inScheme eCH-0265:glossary ;
