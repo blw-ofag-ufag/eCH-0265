@@ -46,8 +46,8 @@ Dieses Hilfsmittel richtet sich an Fachpersonen und Entwickelnde, die Daten zu l
 Es umfasst:
 
 - die Kulturlisten der drei Bereiche mit ihren Identifikatoren, Bezeichnungen und bereichsinternen Strukturen,
-- eine bereichsübergreifende Referenztaxonomie der Nutzungstypen,
-- die daraus abgeleiteten Mapping-Tabellen zwischen den Bereichen sowie
+- eine bereichsübergreifende Referenztaxonomie der Nutzungstypen sowie
+- die daraus abgeleiteten Mapping-Tabellen zwischen den Bereichen.
 
 Sämtliche Referenzdaten sind dabei als _Linked Data_ maschinenlesbar verfügbar.
 
