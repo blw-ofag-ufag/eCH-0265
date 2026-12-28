@@ -1,33 +1,34 @@
-# OWL class expressions of the reference taxonomy, as SPARQL updates. The
-# build applies them together with the RDFS rules (rdfs.rq) until no new
+# OWL rules for the reference taxonomy, as SPARQL updates. The build applies
+# them together with the RDFS rules (rdfs.rq), again and again, until no new
 # triple is derived.
 #
-# The cultivation types (src/rdf/ontology/cultivationtypes.owl.ttl) are OWL
-# classes, and some of them are defined by other classes:
+# Some cultivation types (src/rdf/ontology/cultivationtypes.owl.ttl) are
+# defined by other classes, as an intersection (⊓) or a union (⊔):
 #
 #     cultivationtype:1007 owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) .
 #     cultivationtype:4    owl:unionOf        ( cultivationtype:701 cultivationtype:735 ) .
 #
-# The rules below derive the sub-class relations that follow from these
-# definitions. Without them, the mappings between the crop lists
-# (src/sparql/processing/) would miss every relation that runs through a
-# defined class.
+# The six rules derive the sub-class relations (⊑) that follow from these
+# definitions and from the disjointness statements. The mappings between the
+# crop lists (src/sparql/processing/) follow the sub-class relations, so
+# without the rules every mapping that runs through a defined class is lost.
 #
-# The rules cover the constructs that the taxonomy uses: named classes,
-# intersections and unions of named classes, and disjointness. They do not
-# replace an OWL reasoner: a new kind of class expression needs a new rule,
-# and tests/test_taxonomy.py shows what the rules are expected to derive.
-#
-# The first rule makes the sub-class relation transitive, so that the other
-# rules find all super-classes of a class with a single triple pattern. The
-# relations that are not direct are removed again after inference
-# (src/sparql/processing/01_direct_subclasses.rq).
+# This is not an OWL reasoner. The rules cover what the taxonomy uses: named
+# classes, intersections and unions of named classes, and disjointness. Any
+# other class expression needs a new rule; tests/test_taxonomy.py shows on a
+# small example what is derived and what is not.
 
 PREFIX owl:  <http://www.w3.org/2002/07/owl#>
 PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-# A sub-class of a class is a sub-class of its super-classes.
+# 1. Transitivity
+#
+#     A ⊑ B, B ⊑ C   →   A ⊑ C
+#
+# Afterwards every super-class of a class is stated directly, however far up,
+# so the other rules need no property paths. The indirect relations are
+# removed again after inference (processing/01_direct_subclasses.rq).
 INSERT { ?sub rdfs:subClassOf ?super }
 WHERE  {
   ?sub rdfs:subClassOf ?class .
@@ -36,22 +37,29 @@ WHERE  {
   FILTER(?sub != ?class && ?class != ?super && ?sub != ?super)
 } ;
 
-# An intersection is a sub-class of each of its operands.
+# 2. An intersection is a sub-class of each operand
+#
+#     X = A ⊓ B   →   X ⊑ A, X ⊑ B
 INSERT { ?class rdfs:subClassOf ?operand }
 WHERE  {
   ?class owl:intersectionOf/rdf:rest*/rdf:first ?operand .
   FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
 } ;
 
-# Each operand of a union is a sub-class of the union.
+# 3. Each operand of a union is a sub-class of the union
+#
+#     X = A ⊔ B   →   A ⊑ X, B ⊑ X
 INSERT { ?operand rdfs:subClassOf ?class }
 WHERE  {
   ?class owl:unionOf/rdf:rest*/rdf:first ?operand .
   FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
 } ;
 
-# A class that is a sub-class of every operand of an intersection is a
-# sub-class of the intersection.
+# 4. A class below every operand of an intersection is below the intersection
+#
+#     X = A ⊓ B, S ⊑ A, S ⊑ B   →   S ⊑ X
+#
+# "No operand that ?sub is not a sub-class of" is the double FILTER NOT EXISTS.
 INSERT { ?sub rdfs:subClassOf ?class }
 WHERE  {
   ?class owl:intersectionOf ?operands .
@@ -64,8 +72,11 @@ WHERE  {
   }
 } ;
 
-# A class that is a union, or a sub-class of a union, is a sub-class of every
-# class that all operands of the union are sub-classes of.
+# 5. What holds for every operand of a union holds for the union
+#
+#     X ⊑ A ⊔ B, A ⊑ C, B ⊑ C   →   X ⊑ C
+#
+# X is the union itself or one of its sub-classes; the union may be anonymous.
 INSERT { ?class rdfs:subClassOf ?super }
 WHERE  {
   ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
@@ -78,16 +89,25 @@ WHERE  {
   }
 } ;
 
-# A class that is a union, or a sub-class of a union, and that is disjoint
-# with all operands of the union but one, is a sub-class of this operand.
-# Two classes are disjoint if they, or one of their super-classes each, are
-# stated to be disjoint (owl:disjointWith or owl:AllDisjointClasses).
+# 6. Exclusion: the only operand of a union that is not ruled out
 #
-# The sub-query lists, per class and union, the operands that are left
-# (?open) after those that the class is disjoint with are taken away. If
-# exactly one operand is left, the class is a sub-class of it. The innermost
-# sub-query collects the stated pairs of disjoint classes once, which keeps
-# the rule fast.
+#     X ⊑ A ⊔ B ⊔ C, X disjoint with B and with C   →   X ⊑ A
+#
+# Example: 'Spargel' is 'Gemüsebau', which is a union of 'Freilandgemüse', 'Gemüse
+# in geschütztem Anbau' and others. 'Spargel' is also a Dauerkultur, and
+# 'Dauerkulturen' are disjoint with 'geschützter Anbau'. Once every other operand
+# is ruled out like this, 'Spargel' must be 'Freilandgemüse'.
+#
+# The query, from the outside in:
+#   - take each class X below a union and each operand of it as a candidate;
+#   - MINUS: drop the candidates that X is disjoint with. Disjointness is
+#     inherited: it is enough that a super-class of X and a super-class of
+#     the candidate are stated as disjoint;
+#   - HAVING: go on only if exactly one candidate is left (SAMPLE picks it);
+#   - innermost SELECT: all stated pairs of disjoint classes, from
+#     owl:disjointWith and owl:AllDisjointClasses.
+#
+# With two or more candidates left, nothing is derived.
 INSERT { ?class rdfs:subClassOf ?operand }
 WHERE  {
   {
