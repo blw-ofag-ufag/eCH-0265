@@ -53,11 +53,11 @@ WHERE {
   FILTER(?s_scheme != ?t_scheme)
   ?s eCH-0265:exactMatch / ^rdfs:subClassOf+ / ^eCH-0265:exactMatch ?t .
   FILTER NOT EXISTS {
-    ?s eCH-0265:exactMatch / ^eCH-0265:exactMatch ?exact .
+    ?s skos:exactMatch ?exact .
     ?exact skos:inScheme ?t_scheme .
   }
   FILTER NOT EXISTS {
-    ?s eCH-0265:exactMatch / rdfs:subClassOf+ / ^eCH-0265:exactMatch ?broad .
+    ?s skos:broadMatch ?broad .
     ?broad skos:inScheme ?t_scheme .
   }
 }

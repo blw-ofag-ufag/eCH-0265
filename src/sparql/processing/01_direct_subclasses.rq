@@ -1,0 +1,24 @@
+# This SPARQL update keeps only the direct sub-class relations: a relation
+# that also follows from two other sub-class relations is removed.
+#
+#     A ⊑ B, B ⊑ C, A ⊑ C   →   A ⊑ C is removed
+#
+# Inference states every super-class of a class, however far up the hierarchy
+# (src/sparql/inference/owl_class_expressions.rq). The published hierarchy
+# holds the direct relations only, so that it can be shown and walked level
+# by level; all super-classes of a class are still found with the property
+# path rdfs:subClassOf+. Classes that are sub-classes of each other
+# (equivalent classes) keep their relations.
+
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+DELETE { ?sub rdfs:subClassOf ?super }
+WHERE  {
+  ?sub rdfs:subClassOf ?between .
+  ?between rdfs:subClassOf ?super .
+  ?sub rdfs:subClassOf ?super .
+  FILTER(isIRI(?sub) && isIRI(?between) && isIRI(?super))
+  FILTER(?sub != ?between && ?between != ?super && ?sub != ?super)
+  FILTER NOT EXISTS { ?between rdfs:subClassOf ?sub }
+  FILTER NOT EXISTS { ?super rdfs:subClassOf ?between }
+}

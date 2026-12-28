@@ -1,0 +1,119 @@
+# OWL class expressions of the reference taxonomy, as SPARQL updates. The
+# build applies them together with the RDFS rules (rdfs.rq) until no new
+# triple is derived.
+#
+# The cultivation types (src/rdf/ontology/cultivationtypes.owl.ttl) are OWL
+# classes, and some of them are defined by other classes:
+#
+#     cultivationtype:1007 owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) .
+#     cultivationtype:4    owl:unionOf        ( cultivationtype:701 cultivationtype:735 ) .
+#
+# The rules below derive the sub-class relations that follow from these
+# definitions. Without them, the mappings between the crop lists
+# (src/sparql/processing/) would miss every relation that runs through a
+# defined class.
+#
+# The rules cover the constructs that the taxonomy uses: named classes,
+# intersections and unions of named classes, and disjointness. They do not
+# replace an OWL reasoner: a new kind of class expression needs a new rule,
+# and tests/test_taxonomy.py shows what the rules are expected to derive.
+#
+# The first rule makes the sub-class relation transitive, so that the other
+# rules find all super-classes of a class with a single triple pattern. The
+# relations that are not direct are removed again after inference
+# (src/sparql/processing/01_direct_subclasses.rq).
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# A sub-class of a class is a sub-class of its super-classes.
+INSERT { ?sub rdfs:subClassOf ?super }
+WHERE  {
+  ?sub rdfs:subClassOf ?class .
+  ?class rdfs:subClassOf ?super .
+  FILTER(isIRI(?sub) && isIRI(?class) && isIRI(?super))
+  FILTER(?sub != ?class && ?class != ?super && ?sub != ?super)
+} ;
+
+# An intersection is a sub-class of each of its operands.
+INSERT { ?class rdfs:subClassOf ?operand }
+WHERE  {
+  ?class owl:intersectionOf/rdf:rest*/rdf:first ?operand .
+  FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
+} ;
+
+# Each operand of a union is a sub-class of the union.
+INSERT { ?operand rdfs:subClassOf ?class }
+WHERE  {
+  ?class owl:unionOf/rdf:rest*/rdf:first ?operand .
+  FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
+} ;
+
+# A class that is a sub-class of every operand of an intersection is a
+# sub-class of the intersection.
+INSERT { ?sub rdfs:subClassOf ?class }
+WHERE  {
+  ?class owl:intersectionOf ?operands .
+  ?operands rdf:first ?first .
+  ?sub rdfs:subClassOf? ?first .
+  FILTER(isIRI(?class) && isIRI(?sub) && ?sub != ?class)
+  FILTER NOT EXISTS {
+    ?operands rdf:rest*/rdf:first ?operand .
+    FILTER NOT EXISTS { ?sub rdfs:subClassOf? ?operand }
+  }
+} ;
+
+# A class that is a union, or a sub-class of a union, is a sub-class of every
+# class that all operands of the union are sub-classes of.
+INSERT { ?class rdfs:subClassOf ?super }
+WHERE  {
+  ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+  ?operands rdf:first ?first .
+  ?first rdfs:subClassOf ?super .
+  FILTER(isIRI(?class) && isIRI(?super) && ?super != ?class)
+  FILTER NOT EXISTS {
+    ?operands rdf:rest*/rdf:first ?operand .
+    FILTER NOT EXISTS { ?operand rdfs:subClassOf? ?super }
+  }
+} ;
+
+# A class that is a union, or a sub-class of a union, and that is disjoint
+# with all operands of the union but one, is a sub-class of this operand.
+# Two classes are disjoint if they, or one of their super-classes each, are
+# stated to be disjoint (owl:disjointWith or owl:AllDisjointClasses).
+#
+# The sub-query lists, per class and union, the operands that are left
+# (?open) after those that the class is disjoint with are taken away. If
+# exactly one operand is left, the class is a sub-class of it. The innermost
+# sub-query collects the stated pairs of disjoint classes once, which keeps
+# the rule fast.
+INSERT { ?class rdfs:subClassOf ?operand }
+WHERE  {
+  {
+    SELECT ?class ?operands (SAMPLE(?open) AS ?operand)
+    WHERE {
+      ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+      ?operands rdf:rest*/rdf:first ?open .
+      MINUS {
+        ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+        ?operands rdf:rest*/rdf:first ?open .
+        ?class rdfs:subClassOf? ?a .
+        ?open rdfs:subClassOf? ?b .
+        {
+          SELECT DISTINCT ?a ?b
+          WHERE {
+            { ?a owl:disjointWith|^owl:disjointWith ?b }
+            UNION
+            { ?group owl:members ?members .
+              ?members rdf:rest*/rdf:first ?a ; rdf:rest*/rdf:first ?b .
+              FILTER(?a != ?b) }
+          }
+        }
+      }
+    }
+    GROUP BY ?class ?operands
+    HAVING(COUNT(?open) = 1)
+  }
+  FILTER(isIRI(?class) && isIRI(?operand) && ?operand != ?class)
+}
