@@ -623,8 +623,8 @@ plt.show()
 
 Am höchsten ist die deterministische Abbildbarkeit für NB/DZ hin zum PSM-V.
 Sie beruht überwiegend auf Aggregationen in sehr allgemeine PS-Kulturen wie «Offene Ackerfläche» oder «Grünfläche» und ist damit nur ein grober Indikator.
-In der Gegenrichtung ist eine solche PS-Kultur nur als Aggregat erreichbar (dunkelgrau) und lässt sich nicht eindeutig auf eine NB- oder DZ-Kultur auflösen.
-Hellgrau markierte Kulturen bleiben in beiden Richtungen unerreicht, etwa Heil- und Gewürzpflanzen wie «Süssdolde» oder «Wolliger Fingerhut» im PSM-V oder Bilanzpositionen wie «Zwischenfutter» in der NB.
+In der Gegenrichtung ist eine solche PS-Kultur nur als Aggregat erreichbar und lässt sich nicht eindeutig auf eine NB- oder DZ-Kultur auflösen.
+Nicht verknüpfte Kulturen bleiben in beiden Richtungen unerreicht, etwa Heil- und Gewürzpflanzen wie «Süssdolde» oder «Wolliger Fingerhut» im PSM-V oder Bilanzpositionen wie «Zwischenfutter» in der NB.
 Die _Abdeckung_, der Anteil der Kulturen eines Zielsystems, die von einem Quellsystem aus exakt oder als Aggregat erreicht werden, reicht von `{python} coverage(min)` bis `{python} coverage(max)`.
 
 Die Abbildbarkeit in DZ ist in beiden Richtungen gering, weil DZ auch Landnutzungen wie Biodiversitätsförderflächen, Sömmerungsflächen oder Einzelelemente typisiert, die in den anderen Systemen kein Gegenstück haben.
@@ -708,7 +708,7 @@ Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kard
 #show figure.where(kind: "quarto-float-fig"): set figure(placement: none)
 ```
 
-```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben. Nicht dargestellt ist die Zuordnung der Kulturen zu ihrem Begriffsschema (`skos:inScheme`). Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie; eine Nutzung ist eine Instanz eines Nutzungstyps auf einer oder mehreren Flächen." width="100%"}
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben. Nicht dargestellt ist die Zuordnung der Kulturen zu ihrem Konzeptschema (`skos:inScheme`). Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie; eine Nutzung ist eine Instanz eines Nutzungstyps auf einer oder mehreren Flächen." width="100%"}
 ' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
 ' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
 !pragma layout smetana
