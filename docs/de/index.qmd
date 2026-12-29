@@ -117,7 +117,7 @@ Eine Mehrheit dieser Kategorien wird explizit in der landwirtschaftlichen Begrif
 | 5  | Flächen im Sömmerungsgebiet | [Art. 24 LBV](https://www.fedlex.admin.ch/eli/cc/1999/13/de#art_24) | «Sömmerungsweiden», «Artenreiche Grün- und Streueflächen im Sömmerungsgebiet» |
 | 9  | Andere Elemente | | «Hochstammfeldobstbäume», «Nussbäume», «Einheimische standortgerechte Einzelbäume und Alleen» |
 
-: Anzahl Direktzahlungskulturen (N) je Kulturkategorie (Kategorie) mit Referenzen auf die geltende Definition in der landwirtschaftlichen Begriffsverordnung (LBV), wo möglich. {#tbl-directpaymentcrops-categories tbl-colwidths="[5,35,20,40]"}
+: Übersicht zu den Direktzahlungskulturen. Aufgeführt ist deren Anzahl (N) je Kulturkategorie (Kategorie) mit Referenzen auf die geltende Definition in der landwirtschaftlichen Begriffsverordnung (LBV), wo möglich. {#tbl-directpaymentcrops-categories tbl-colwidths="[5,35,20,40]"}
 
 ## Nährstoffbilanz {#sec-nutrient-balance}
 
@@ -145,7 +145,7 @@ So sind «Silomais» und «Futterrüben» Hackfrüchte der Grundfutterproduktion
 ```{.sparql}
 #| label: tbl-nbbs-crosstab
 #| endpoint: ../../build/rdf/03-processed.ttl
-#| tbl-cap: "Anzahl agronomischer Kulturkategorien im Nährstoffbilanz-Berechnungsservice je Kultivierungsunterkategorie (Zeilen) und Kultivierungskategorie (Spalten). Die Unterkategorien «Dauerkulturen», «Diverse Kulturen», «Getreide», «Hackfrüchte» und «übriger Ökoausgleich» kommen in mehr als einer Kategorie vor."
+#| tbl-cap: "Anzahl agronomischer Kulturkategorien im Nährstoffbilanz-Berechnungsservice. Aufgespalten nach Kultivierungsunterkategorie (Zeilen) und Kultivierungskategorie (Spalten). Die Unterkategorien «Dauerkulturen», «Diverse Kulturen», «Getreide», «Hackfrüchte» und «übriger Ökoausgleich» kommen in mehr als einer Kategorie vor."
 #| header: "Unterkategorie|Ackerkulturen|Grundfutterproduktion|Spezialkulturen"
 #| align: lrrr
 PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
@@ -252,7 +252,7 @@ def coverage(extreme):
 
 ```{python}
 #| label: fig-psm-hierarchy
-#| fig-cap: "Ausschnitt aus der Hierarchie der Kulturen im Pflanzenschutzmittelverzeichnis: die oberste Gruppe «Feldbau allg.» mit allen Untergruppen und Kulturen, eine von mehr als 20 obersten Gruppen. Grau gefüllte Knoten sind unterste Kulturen, umrandete Knoten übergeordnete Gruppen. Kulturen mit zwei Übergruppen, etwa «Winterroggen» unter «Roggen» und «Wintergetreide», sind mit beiden verbunden."
+#| fig-cap: "Ausschnitt aus der Hierarchie der Kulturen im Pflanzenschutzmittelverzeichnis. Die oberste Gruppe «Feldbau allg.» mit allen Untergruppen und Kulturen, eine von mehr als 20 obersten Gruppen. Grau gefüllte Knoten sind unterste Kulturen, umrandete Knoten übergeordnete Gruppen. Kulturen mit zwei Übergruppen, etwa «Winterroggen» unter «Roggen» und «Wintergetreide», sind mit beiden verbunden."
 import re
 import textwrap
 import matplotlib.pyplot as plt
@@ -555,7 +555,7 @@ Die _deterministische Abbildbarkeit_ ist der Anteil der deterministisch abbildba
 
 ```{python}
 #| label: fig-mappability
-#| fig-cap: "Beziehung der geltenden Kulturen eines Quellsystems (N) zu den Kulturen eines Zielsystems für die drei Paare zwischen Direktzahlungen (DZ), Nährstoffbilanz (NB) und Pflanzenschutz (PS): exakt verknüpft (`skos:exactMatch`), deterministisch aggregierbar (`skos:broadMatch` zum Zielsystem), nur als Aggregat erreichbar (`skos:broadMatch` vom Zielsystem her) oder nicht verknüpft. Zahlen sind Anteile in Prozent mit der Anzahl Kulturen in Klammern; die schwarze Markierung ist die deterministische Abbildbarkeit."
+#| fig-cap: "Quantifizierung der Interoperabilität zwischen den Bereichen. Jeder Balken teilt die geltenden Kulturen eines Quellsystems (N) danach ein, wie sie mit den Kulturen des Zielsystems verknüpft sind: exakt (`skos:exactMatch`), deterministisch aggregierbar (`skos:broadMatch` zum Zielsystem), nur als Aggregat erreichbar (`skos:broadMatch` vom Zielsystem her) oder gar nicht. Angegeben sind die Anteile in Prozent und in Klammern die Anzahl Kulturen; die schwarze Markierung zeigt die deterministische Abbildbarkeit."
 import matplotlib.pyplot as plt
 
 plt.style.use("../_extensions/ech/ech.mplstyle")
@@ -672,7 +672,7 @@ Dieses Kapitel dokumentiert die technische Umsetzung des in @sec-data-model besc
 Die anschliessende Referenz ist automatisch aus den SHACL-Shapes (*Shapes Constraint Language*) generiert, mit denen der publizierte Graph validiert wird [@shacl].
 Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kardinalität auf.
 
-```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265, abgeleitet aus den SHACL-Shapes. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache höchstens ein Wert zulässig ist. Alle Kulturen und Gruppen der drei Bereiche verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie. `eCH-0265:exactMatch` ist eine Untereigenschaft (`rdfs:subPropertyOf`) von `skos:exactMatch` die sich nur auf den Nutzungstyp bezieht." width="100%"}
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache höchstens ein Wert zulässig ist. Alle Kulturen und Gruppen der drei Bereiche verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie. `eCH-0265:exactMatch` ist eine Untereigenschaft (`rdfs:subPropertyOf`) von `skos:exactMatch` die sich nur auf den Nutzungstyp bezieht." width="100%"}
 ' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
 ' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
 !pragma layout smetana
@@ -830,7 +830,7 @@ Die Standards enthalten die entsprechenden Hinweise auf Rechte Dritter.
 | Andreas Weber                  | Modan Software AG                                              |
 | Christian Wilda                | Bundesamt für Landwirtschaft                                   |
 
-: Liste der Personen, welche an diesem Hilfsmittel und in der Arbeitsgruppe mitgewirkt haben. {#tbl-authors tbl-colwidths="[50,50]"}
+: Personen, welche an diesem Hilfsmittel und in der Arbeitsgruppe mitgewirkt haben. {#tbl-authors tbl-colwidths="[30,70]"}
 
 # Anhang C – Abkürzungen und Glossar {#sec-appendix-c .appendix .unnumbered}
 
