@@ -5231,7 +5231,7 @@ cultivationtype:1177 a eCH-0265:CultivationType ;
         "Brussels sprouts stalks removed"@en,
         "Chou de Bruxelles troncs exportés"@fr,
         "Cavoli di Bruxelles fusto principale asportato"@it ;
-    schema:description "Rosenkohl, bei dem die Strünke mit der Ernte vom Feld abgeführt werden und nicht als Ernterückstand zurückbleiben. Die Suisse-Bilanz kennt Rosenkohl nur in dieser Form. Der Nutzungstyp ist deshalb ein Unterbegriff von Rosenkohl und nicht dasselbe: Rosenkohl, dessen Strünke auf dem Feld bleiben, fällt nicht darunter."@de ;
+    schema:description "Rosenkohl, bei dem die Strünke mit der Ernte vom Feld abgeführt werden und nicht als Ernterückstand zurückbleiben."@de ;
     rdfs:subClassOf cultivationtype:473 .
 
 cultivationtype:1180 a eCH-0265:CultivationType ;
