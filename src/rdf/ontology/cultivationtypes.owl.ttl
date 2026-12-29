@@ -1277,7 +1277,7 @@ cultivationtype:206 a eCH-0265:CultivationType ;
         "Ribwort plantain"@en,
         "Plantain lancéolé"@fr,
         "Piantaggine lanciuola"@it ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:553 .
 
 cultivationtype:207 a eCH-0265:CultivationType ;
     schema:name "Einlegegurken"@de,
@@ -4375,7 +4375,7 @@ cultivationtype:1061 a eCH-0265:CultivationType ;
         "Marshmallow"@en,
         "Guimauve"@fr, 
         "Altea"@it ;
-    rdfs:subClassOf cultivationtype:35 .
+    rdfs:subClassOf cultivationtype:553 .
 
 cultivationtype:1062 a eCH-0265:CultivationType ;
     schema:name "Eisenkraut"@de, 
@@ -4430,7 +4430,7 @@ cultivationtype:1068 a eCH-0265:CultivationType ;
         "Menthe orange"@fr, 
         "Menta arancio"@it ;
     schema:alternateName "Bergamottminze"@de ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:706, cultivationtype:299 .
 
 cultivationtype:1070 a eCH-0265:CultivationType ;
     schema:name "Viola"@de, 
@@ -4590,7 +4590,7 @@ cultivationtype:1091 a eCH-0265:CultivationType ;
         "Peppermint"@en,
         "Menthe poivrée"@fr,
         "Menta piperita"@it ;
-    rdfs:subClassOf cultivationtype:299 .
+    rdfs:subClassOf cultivationtype:299, cultivationtype:706 .
 
 cultivationtype:1092 a eCH-0265:CultivationType ;
     schema:name "Petersilie geschützter Anbau"@de,
@@ -4649,7 +4649,7 @@ cultivationtype:1098 a eCH-0265:CultivationType ;
         "Common mallow"@en,
         "Grande mauve"@fr,
         "Malva selvatica"@it ;
-    rdfs:subClassOf cultivationtype:35 .
+    rdfs:subClassOf cultivationtype:553 .
 
 cultivationtype:1099 a eCH-0265:CultivationType ;
     schema:name "Rucola 1 Schnitt geschützter Anbau"@de,
@@ -4953,7 +4953,7 @@ cultivationtype:1139 a eCH-0265:CultivationType ;
         "Ortie"@fr,
         "Ortica"@it ;
     schema:alternateName "Brennessel"@de ;
-    rdfs:subClassOf cultivationtype:35 .
+    rdfs:subClassOf cultivationtype:706 .
 
 cultivationtype:1140 a eCH-0265:CultivationType ;
     schema:name "Tafeltrauben ohne Ertragsspezifizierung"@de,
@@ -5019,7 +5019,7 @@ cultivationtype:1149 a eCH-0265:CultivationType ;
         "Pimprenelle"@fr,
         "Pimpinella"@it ;
     schema:alternateName "Pimpinelle"@de ;
-    rdfs:subClassOf cultivationtype:706 .
+    rdfs:subClassOf cultivationtype:553 .
 
 cultivationtype:1150 a eCH-0265:CultivationType ;
     schema:name "Ehrenpreis"@de,
@@ -5528,7 +5528,8 @@ cultivationtype:1240 a eCH-0265:CultivationType ;
         "Chamomile"@en,
         "Camomille"@fr,
         "Camomilla"@it ;
-    rdfs:subClassOf cultivationtype:67 .
+    schema:description "Echte Kamille als Medizinalpflanze. Der Nährstoffbilanz-Berechnungsservice führt sie unter den Dauerkulturen, obwohl die Pflanze einjährig ist; die Einordnung folgt dieser Quelle."@de ;
+    rdfs:subClassOf cultivationtype:83, cultivationtype:706 .
 
 cultivationtype:1242 a eCH-0265:CultivationType ;
     schema:name "Schnittlauch Kultur geschützter Anbau"@de,
@@ -5621,7 +5622,7 @@ cultivationtype:1256 a eCH-0265:CultivationType ;
         "Edelweiss"@en,
         "Edelweiss"@fr,
         "Stella alpina"@it ;
-    rdfs:subClassOf cultivationtype:35 .
+    rdfs:subClassOf cultivationtype:706 .
 
 cultivationtype:1257 a eCH-0265:CultivationType ;
     schema:name "Rucola 1 Schnitt"@de,
@@ -5759,14 +5760,14 @@ cultivationtype:1286 a eCH-0265:CultivationType ;
         "Annual herbs"@en,
         "Herbes annuelles"@fr,
         "Erbe annuali"@it ;
-    rdfs:subClassOf cultivationtype:55 .
+    rdfs:subClassOf cultivationtype:55, cultivationtype:553 .
 
 cultivationtype:1287 a eCH-0265:CultivationType ;
     schema:name "Mehrjährige Kräuter"@de,
         "Perennial herbs"@en,
         "Herbes pluriannuelles"@fr,
         "Erbe pluriennali"@it ;
-    rdfs:subClassOf cultivationtype:55 .
+    rdfs:subClassOf cultivationtype:55, cultivationtype:706 .
 
 cultivationtype:1288 a eCH-0265:CultivationType ;
     schema:name "Kleine Anlagen < 20 Aren mit verschiedenen Dauerkulturen"@de,
