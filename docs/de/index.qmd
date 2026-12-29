@@ -51,7 +51,8 @@ Es umfasst:
 
 Sämtliche Referenzdaten sind dabei als _Linked Data_ maschinenlesbar verfügbar.
 
-Nicht Gegenstand sind Flächen und Geometrien[^geodata], Sorten sowie Direktzahlungsprogramme.[^later]
+Flächen und Nutzungen sind konzeptionell beschrieben (@sec-areas-and-cultivations), Daten dazu werden keine publiziert.[^geodata]
+Nicht Gegenstand sind Sorten sowie Direktzahlungsprogramme.[^later]
 Die fachlichen und rechtlichen Grundlagen der einzelnen Bereiche bleiben massgeblich; das Hilfsmittel bildet sie ab, ersetzt sie aber nicht.
 
 [^geodata]: Die Erhebung von landwirtschaftlichen Nutzflächen wird bereits mit dem minimalen Geodatenmodell «Landwirtschaftliche Kulturflächen» (Identifikator 153) spezifiziert: <https://www.blw.admin.ch/de/landwirtschaftliche-kulturflaechen>
@@ -394,61 +395,73 @@ Das Datenmodell beruht auf vier Prinzipien:
 3. **Eine gemeinsame Referenz.** Alle Kulturen der drei Bereiche verweisen auf eine gemeinsame Referenztaxonomie der Nutzungstypen. Sie ist das einzige Element, das die Bereiche direkt miteinander verbindet (@fig-conceptual-model). Die Elemente der Referenztaxonomie bekommen ausserdem eine eindeutige Bezeichnung.
 4. **Abgeleitete statt gepflegte Beziehungen.** Die Beziehungen zwischen den Kulturen zweier Bereiche werden nicht manuell gepflegt, sondern aus der Referenztaxonomie abgeleitet. Ändert sich die Taxonomie, ändern sich die Mapping-Tabellen automatisch mit.
 
-```{.plantuml #fig-conceptual-model fig-cap="Konzeptionelles Datenmodell von eCH-0265. Die Kulturlisten der drei Bereiche bleiben eigenständig; jede Kultur verweist auf den Nutzungstyp der gemeinsamen Referenztaxonomie, dem sie entspricht." width="100%"}
-' Der Titel der Referenztaxonomie steht unten: dafür ist das Package unbenannt und der Titel ein rahmenloses Pseudo-Element <<label>>.
+```{.plantuml #fig-conceptual-model fig-cap="Konzeptionelles Datenmodell von eCH-0265 in drei Teilen. **A:** Die Konzeptschemata der drei Bereiche sind in den Quellsystemen definiert und bleiben eigenständig. **B:** Die Referenztaxonomie ist in diesem Hilfsmittel definiert; jede Kultur verweist auf den Nutzungstyp, dem sie entspricht. **C:** Nutzungen und Flächen sind Transaktionsdaten und nur konzeptionell beschrieben." width="100%"}
 !pragma layout smetana
 skinparam shadowing false
-skinparam roundCorner 10
+skinparam roundCorner 8
 skinparam packageStyle rectangle
-skinparam defaultFontSize 12
-skinparam ArrowColor #444444
+skinparam defaultFontSize 14
+skinparam classFontSize 14
 skinparam ArrowThickness 1.2
-skinparam classBorderColor #444444
 skinparam classBackgroundColor #FFFFFF
-skinparam packageBorderColor #999999
-skinparam packageBackgroundColor #F4F4F4
-skinparam classBorderColor<<label>> transparent
-skinparam classBackgroundColor<<label>> transparent
-skinparam classFontSize<<label>> 13
-hide <<label>> stereotype
+skinparam packageBorderThickness 1
+skinparam packageBackgroundColor transparent
+skinparam packageFontStyle plain
+<style>
+package {
+  HorizontalAlignment left
+  LineStyle 3-3
+}
+</style>
 hide circle
 hide empty members
-
-package "Direktzahlungen (DZ)" as DZ {
-  class "Flächenkategorie" as DZC
-  class "Direktzahlungskultur" as DZK
-  DZK -up-> DZC : gehört zu
+left to right direction
+package "<size:20><b>A</b></size>" as P1 {
+  package "<b>Direktzahlungen (DZ)</b>" as DZ #F2F2F2;line:F2F2F2 {
+    class "Flächenkategorie" as DZC
+    class "Direktzahlungskultur" as DZK
+    DZC <-- DZK : gehört zu
+  }
+  package "<b>Nährstoffbilanz (NB)</b>" as NB #F2F2F2;line:F2F2F2 {
+    class "Kultivierungs-\nkategorie" as NBC
+    class "Kultivierungs-\nunterkategorie" as NBS
+    class "Agronomische\nKulturkategorie" as NBK
+    NBC <-- NBK : gehört zu
+    NBS <-- NBK : gehört zu
+  }
+  package "<b>Pflanzenschutz (PS)</b>" as PS #F2F2F2;line:F2F2F2 {
+    class "PS-Kultur" as PSK
+    PSK <-- PSK : ist Teil von
+  }
 }
-
-package "Nährstoffbilanz (NB)" as NB {
-  class "Kultivierungs-\nkategorie" as NBC
-  class "Kultivierungs-\nunterkategorie" as NBS
-  class "Agronomische\nKulturkategorie" as NBK
-  NBK -up-> NBC : Nutzungsbereich
-  NBK -up-> NBS : Kulturtyp
-}
-
-package "Pflanzenschutz (PS)" as PS {
-  class "PS-Kultur" as PSK
-  PSK --> PSK : übergeordnete\nKultur (0..2)
-}
-
-package " " as REF {
+package "<size:20><b>B</b></size>" as P2 {
   class "Nutzungstyp" as NT
-  class "<b>Referenztaxonomie</b>" as REFL <<label>>
   NT --> NT : Oberbegriff
-  NT -[hidden]down- REFL
 }
-
+package "<size:20><b>C</b></size>" as P3 {
+  class "Nutzung" as NU
+  class "Fläche" as FL
+  NU -right-> FL : belegt
+}
 DZK --> NT : entspricht
 NBK --> NT : entspricht
 PSK --> NT : entspricht
-DZ -[hidden]right- NB
-NB -[hidden]right- PS
+NT <-- NU : ist ein
+' Unsichtbare Kante: stellt die PS-Kultur in dieselbe Spalte wie die Kulturen der anderen Bereiche.
+NBC -[hidden]-> PSK
 ```
 
 Die Daten werden als Linked Data nach den Grundsätzen von @eCH-0205:1.0.0 publiziert.
 Die Konzeptschemata folgen dem *Simple Knowledge Organization System* [@skos], die Referenztaxonomie der *Web Ontology Language* (OWL) [@owl2].
+
+## Bereichsspezifische Konzeptschemata {#sec-concept-schemes}
+
+Jeder Bereich bildet ein eigenes Konzeptschema mit den Kulturen, ihren Identifikatoren und Bezeichnungen sowie der bereichsinternen Struktur des Quellsystems (@fig-conceptual-model): den Flächenkategorien der Direktzahlungen (@sec-direct-payments), den zwei unabhängigen Gruppierungen der Nährstoffbilanz (@sec-nutrient-balance) und der Polyhierarchie des Pflanzenschutzmittelverzeichnisses (@sec-plant-protection).
+Direktzahlungskulturen tragen zudem ihren zeitlichen Gültigkeitsbereich; aufgehobene Kulturen bleiben im Schema erhalten, damit historische Daten interpretierbar bleiben.
+
+Jede Kultur und jede Gruppe eines Konzeptschemas verweist auf höchstens einen Nutzungstyp der Referenztaxonomie, dem sie inhaltlich entspricht (@sec-cultivation-type).
+Dieser Verweis ist die einzige Information, die bei der Aufnahme einer Kultur manuell gepflegt wird.
+Einzelne Kulturen ohne entsprechenden Nutzungstyp, etwa reine Bilanzpositionen der Nährstoffbilanz wie «Vom Betrieb weggeführtes Stroh», bleiben ohne Verweis und damit ohne Beziehung zu den anderen Bereichen.
 
 ## Der Nutzungstyp als Referenztaxonomie {#sec-cultivation-type}
 
@@ -466,14 +479,14 @@ Die Referenztaxonomie ist bewusst kein weiteres fachliches Kategorisierungssyste
 Ihre einzige Aufgabe ist es, festzuhalten, welche Nutzungsformen fachübergreifend dasselbe bedeuten und wie sie sich zueinander verhalten.
 Fehlt für eine Kultur eines Bereichs ein passender Nutzungstyp, wird die Taxonomie ergänzt.
 
-## Bereichsspezifische Konzeptschemata {#sec-concept-schemes}
+## Flächen und Nutzungen {#sec-areas-and-cultivations}
 
-Jeder Bereich bildet ein eigenes Konzeptschema mit den Kulturen, ihren Identifikatoren und Bezeichnungen sowie der bereichsinternen Struktur des Quellsystems (@fig-conceptual-model): den Flächenkategorien der Direktzahlungen (@sec-direct-payments), den zwei unabhängigen Gruppierungen der Nährstoffbilanz (@sec-nutrient-balance) und der Polyhierarchie des Pflanzenschutzmittelverzeichnisses (@sec-plant-protection).
-Direktzahlungskulturen tragen zudem ihren zeitlichen Gültigkeitsbereich; aufgehobene Kulturen bleiben im Schema erhalten, damit historische Daten interpretierbar bleiben.
-
-Jede Kultur und jede Gruppe eines Konzeptschemas verweist auf höchstens einen Nutzungstyp der Referenztaxonomie, dem sie inhaltlich entspricht.
-Dieser Verweis ist die einzige Information, die bei der Aufnahme einer Kultur manuell gepflegt wird.
-Einzelne Kulturen ohne entsprechenden Nutzungstyp, etwa reine Bilanzpositionen der Nährstoffbilanz wie «Vom Betrieb weggeführtes Stroh», bleiben ohne Verweis und damit ohne Beziehung zu den anderen Bereichen.
+Die Referenzdaten beschreiben, welche Kulturen es gibt, nicht aber, wo und wann sie angebaut werden.
+Dazu dienen zwei Klassen der Vorversion [@eCH-0265:1.0.0] (@fig-conceptual-model):
+Eine *Nutzung* ist eine Instanz eines Nutzungstyps auf einer Fläche, mit Beginn und Ende.
+Eine *Fläche* ist ein Stück Land mit einer Geometrie nach GeoSPARQL [@geosparql].
+Beide zeigen, wie die Kulturen mit dem Land zusammenhängen (@sec-class-reference).
+Die Daten dazu sind Transaktionsdaten der Betriebe und Kantone; als Geodaten erfassen die Kantone sie nach dem minimalen Geodatenmodell «Nutzungsflächen» (@sec-direct-payments).
 
 ## Ableitung der Beziehungen zwischen den Bereichen {#sec-mapping-derivation}
 
@@ -484,31 +497,48 @@ Verwendet werden drei Mapping-Beziehungen nach @skos:
 - `skos:broadMatch`: Der Nutzungstyp der Kultur im Quellsystem ist ein Unterbegriff des Nutzungstyps der Kultur im Zielsystem; die Kultur im Zielsystem ist allgemeiner.
 - `skos:narrowMatch`: Die Umkehrung von `skos:broadMatch`; die Kultur im Zielsystem ist spezifischer, etwa «Obstanlagen (Äpfel)» (DZ) gegenüber «Kernobst» (PS).
 
-```{.plantuml #fig-mapping-derivation fig-cap="Ableitung der Beziehungen an einem Beispiel. Durchgezogene Pfeile sind fachlich gepflegt, gestrichelte Pfeile daraus abgeleitet: «Emmer, Einkorn» (DZ) und «Emmer / Einkorn» (NB) verweisen auf denselben Nutzungstyp und sind exakt verknüpft; «Getreide» (PS) verweist auf einen Oberbegriff, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht." width="100%"}
+```{.plantuml #fig-mapping-derivation fig-cap="Ableitung der Beziehungen an einem Beispiel, mit den Teilen A und B aus @fig-conceptual-model. Durchgezogene Pfeile sind fachlich gepflegt, gestrichelte Pfeile daraus abgeleitet: «Emmer, Einkorn» (DZ) und «Emmer / Einkorn» (NB) verweisen auf denselben Nutzungstyp und stehen in einer exakten Beziehung; «Getreide» (PS) verweist auf einen Oberbegriff, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht." width="100%"}
 ' Durchgezogen: fachlich gepflegte Beziehungen. Gestrichelt: automatisch abgeleitete Beziehungen.
 !pragma layout smetana
 skinparam shadowing false
-skinparam roundCorner 10
-skinparam defaultFontSize 11
-skinparam ArrowColor #444444
+skinparam roundCorner 8
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam classFontSize 13
 skinparam ArrowThickness 1.2
-skinparam rectangleBorderColor #444444
-skinparam rectangleBackgroundColor #FFFFFF
-skinparam rectangleBorderColor<<nt>> #999999
-skinparam rectangleBackgroundColor<<nt>> #F4F4F4
-hide stereotype
-
+skinparam nodesep 110
+skinparam classBackgroundColor #FFFFFF
+skinparam packageBorderThickness 1
+skinparam packageBackgroundColor transparent
+skinparam packageFontStyle plain
+<style>
+package {
+  HorizontalAlignment left
+  LineStyle 3-3
+}
+</style>
+hide circle
+hide empty members
 ' Obere Reihe: die drei Kulturen (DZ in der Mitte, damit beide abgeleiteten Beziehungen waagrecht verlaufen).
 ' Untere Reihe: die Nutzungstypen der Referenztaxonomie, Oberbegriffe von links nach rechts.
-rectangle "NB-Kultur\n«Emmer / Einkorn»" as nb
-rectangle "DZ-Kultur\n«Emmer, Einkorn»" as dz
-rectangle "PS-Kultur\n«Getreide»" as ps
-rectangle "Nutzungstyp\n«Emmer und Einkorn»" <<nt>> as nt1
-rectangle "Nutzungstyp\n«Weizen»" <<nt>> as nt2
-rectangle "Nutzungstyp\n«Kleinkörniges Getreide»" <<nt>> as nt3
-
-dz -[#000000,dashed,thickness=2]left-> nb : exactMatch
-dz -[#000000,dashed,thickness=2]right-> ps : broadMatch
+package "<size:20><b>A</b></size>" as P1 {
+  package "<b>Nährstoffbilanz (NB)</b>" as NB #F2F2F2;line:F2F2F2 {
+    class "Emmer / Einkorn" as nb
+  }
+  package "<b>Direktzahlungen (DZ)</b>" as DZ #F2F2F2;line:F2F2F2 {
+    class "Emmer, Einkorn" as dz
+  }
+  package "<b>Pflanzenschutz (PS)</b>" as PS #F2F2F2;line:F2F2F2 {
+    class "Getreide" as ps
+  }
+}
+package "<size:20><b>B</b></size>" as P2 {
+  class "Emmer und Einkorn" as nt1
+  class "Weizen" as nt2
+  class "Kleinkörniges Getreide" as nt3
+}
+dz .left.> nb : exakte Beziehung
+dz .right.> ps : allgemeinere Beziehung
 nt1 -right-> nt2 : Oberbegriff
 nt2 -right-> nt3 : Oberbegriff
 nb -down-> nt1 : entspricht
@@ -672,58 +702,61 @@ Dieses Kapitel dokumentiert die technische Umsetzung des in @sec-data-model besc
 Die anschliessende Referenz ist automatisch aus den SHACL-Shapes (*Shapes Constraint Language*) generiert, mit denen der publizierte Graph validiert wird [@shacl].
 Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kardinalität auf.
 
-```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache nur ein Wert zulässig ist. Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie." width="100%"}
+```{=typst}
+// Die folgende Abbildung steht an ihrer Stelle im Text und nicht am Seitenanfang über der Kapitelüberschrift.
+#show figure.where(kind: "quarto-float-fig"): set figure(placement: none)
+```
+
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben. Nicht dargestellt ist die Zuordnung der Kulturen zu ihrem Begriffsschema (`skos:inScheme`). Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie; eine Nutzung ist eine Instanz eines Nutzungstyps auf einer oder mehreren Flächen." width="100%"}
 ' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
 ' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
 !pragma layout smetana
 skinparam shadowing false
 skinparam roundCorner 8
-skinparam defaultFontSize 11
-skinparam classFontSize 12
+skinparam defaultFontSize 14
+skinparam classFontSize 14
 skinparam ArrowThickness 1.2
-skinparam classBackgroundColor #FFFFFF
-skinparam classAttributeFontSize 11
+skinparam classAttributeFontSize 14
 hide circle
 hide empty members
 
 class "eCH-0265:DirectPaymentAreaCategory" as DZC {
   schema:name : rdf:langString [1..*]
-  skos:inScheme = agis:ConceptScheme [1..1]
-  skos:topConceptOf = agis:ConceptScheme [1..1]
 }
 class "eCH-0265:DirectPaymentCrop" as DZK {
   schema:identifier : xsd:string [1..1]
   schema:name : rdf:langString [1..*]
   schema:validFrom : xsd:integer [0..1]
   schema:validThrough : xsd:integer [0..1]
-  skos:inScheme = agis:ConceptScheme [1..1]
 }
 class "eCH-0265:NutrientBalanceCropCategory" as NBC {
   schema:identifier : xsd:string [1..1]
   schema:name : rdf:langString [1..*]
-  skos:inScheme = naebi:ConceptScheme [1..*]
-  skos:topConceptOf = naebi:ConceptScheme [1..1]
 }
 class "eCH-0265:NutrientBalanceCropSubCategory" as NBS {
   schema:identifier : xsd:string [1..1]
   schema:name : rdf:langString [1..*]
-  skos:inScheme = naebi:ConceptScheme [1..*]
 }
 class "eCH-0265:NutrientBalanceCrop" as NBK {
   schema:identifier : xsd:string [1..1]
   schema:name : rdf:langString [1..*]
-  skos:inScheme = naebi:ConceptScheme [1..*]
 }
 class "eCH-0265:PlantProtectionCrop" as PSK {
   schema:identifier : xsd:string [1..1]
-  schema:name : rdf:langString [2..4] uniqueLang
+  schema:name : rdf:langString [2..4]
   schema:version : xsd:integer [1..1]
-  skos:inScheme = psm:ConceptScheme [1..1]
+}
+class "eCH-0265:Cultivation" as NU {
+  schema:startDate : xsd:date [1..1]
+  schema:endDate : xsd:date [0..1]
+}
+class "eCH-0265:Area" as FL {
+  geo:hasGeometry : geo:Geometry [1..*]
 }
 class "eCH-0265:CultivationType" as CT {
-  schema:name : rdf:langString [4..*] uniqueLang
+  schema:name : rdf:langString [4..*]
   schema:alternateName : rdf:langString [0..*]
-  schema:description : rdf:langString [0..*] uniqueLang
+  schema:description : rdf:langString [0..*]
 }
 
 DZK --> DZC : skos:broader [0..1]
@@ -737,7 +770,11 @@ NBK --> NBC : eCH-0265:\ncultivationCategory [1..1]
 NBK --> NBS : eCH-0265:\ncultivationSubCategory [1..1]
 NBC -up-> CT : eCH-0265:\nexactMatch [0..1]
 NBS -up-> CT : eCH-0265:\nexactMatch [0..1]
+NU --> CT : rdf:type\n[1..*]
+NU -up-> FL : eCH-0265:area\n[1..*]
 ```
+
+{{< pagebreak >}}
 
 ## Namespaces {#sec-namespaces}
 
@@ -825,7 +862,8 @@ Dieses Glossar ist als SKOS-Glossar [@skos] auch maschinenlesbar verfügbar, auf
 Das vorliegende Dokument ist ein Hilfsmittel zur harmonisierten, systemübergreifenden Nutzung von landwirtschaftlichen Kulturdaten in der Schweiz.
 Gegenüber der Version 1.1.0 (eCH-0265 Datenstandard Agrardaten – Flächen und Kulturen) wurde das Dokument von einem unverbindlichen Standard zu einem Hilfsmittel umgewandelt.
 Gleichzeitig wurde der inhaltliche Fokus geschärft:
-Klassen rund um Geometrien und Flächen, Sorten sowie Direktzahlungsprogramme sind nicht mehr Teil dieses Dokuments (@sec-scope).
+Sorten und Direktzahlungsprogramme sind nicht mehr Teil dieses Dokuments (@sec-scope).
+Nutzungen und Flächen sind weiterhin als Klassen beschrieben, neu mit Geometrien nach GeoSPARQL und ohne Angaben zu Saat, Ernte, Ertrag, Hauptkultur und verantwortlichem Betrieb (@sec-areas-and-cultivations).
 Neu enthalten sind dafür die Kulturen aus dem Pflanzenschutzmittelverzeichnis.
 
 Eine vollständige Übersicht der Veränderungen wird auf GitHub geführt: <https://github.com/blw-ofag-ufag/eCH-0265/releases>.
