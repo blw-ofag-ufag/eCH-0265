@@ -10,6 +10,7 @@
 
 # Globally used namespaces/qnames
 @prefix dcterms:         <http://purl.org/dc/terms/> .
+@prefix geo:             <http://www.opengis.net/ont/geosparql#> .
 @prefix owl:             <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:             <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#> .
@@ -117,6 +118,81 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         sh:nodeKind sh:IRI ;
         sh:class eCH-0265:CultivationType ;
     ] .
+
+# ==============================================================================
+# Cultivation and area (transaction data)
+# ------------------------------------------------------------------------------
+# These two classes describe how a cultivation type is applied to a piece of
+# land. The published graph holds no instances of them: the shapes document the
+# classes and validate data of systems that use them.
+# ==============================================================================
+
+eCH-0265:Cultivation a sh:NodeShape, rdfs:Class ;
+    sh:targetClass eCH-0265:Cultivation ;
+    rdfs:label "Nutzung"@de,
+        "Cultivation"@en ;
+    rdfs:comment "Nutzung eines bestimmtes Stück Lands während eines zusammenhängenden Zeitraums für die Primärproduktion. Sie beginnt, sobald das Land für die Kultur beansprucht wird, und endet, sobald es für die nächste frei ist."@de ;
+    sh:property
+        [
+            sh:order 1 ;
+            sh:name "Nutzungstyp"@de,
+                "Cultivation type"@en ;
+            sh:description "Der Nutzungstyp, dessen Instanz die Nutzung ist."@de,
+                "The cultivation type that the cultivation is an instance of."@en ;
+            sh:path rdf:type ;
+            sh:nodeKind sh:IRI ;
+            sh:minCount 1 ;
+        ],
+        [
+            sh:order 2 ;
+            sh:name "Fläche"@de,
+                "Area"@en ;
+            sh:path eCH-0265:area ;
+            sh:class eCH-0265:Area ;
+            sh:nodeKind sh:IRI ;
+            sh:minCount 1 ;
+        ],
+        [
+            sh:order 3 ;
+            sh:name "Beginn"@de,
+                "Start"@en ;
+            sh:description "Beginn der Allokation der Fläche, einschliesslich vorbereitender Arbeiten."@de,
+                "Start of the allocation of the area, including preparatory work."@en ;
+            sh:path schema:startDate ;
+            sh:nodeKind sh:Literal ;
+            sh:datatype xsd:date ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+        ],
+        [
+            sh:order 4 ;
+            sh:name "Ende"@de,
+                "End"@en ;
+            sh:description "Ende der Allokation der Fläche, einschliesslich Arbeiten nach der Ernte."@de,
+                "End of the allocation of the area, including work after the harvest."@en ;
+            sh:path schema:endDate ;
+            sh:nodeKind sh:Literal ;
+            sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+        ] .
+
+eCH-0265:Area a sh:NodeShape, rdfs:Class ;
+    sh:targetClass eCH-0265:Area ;
+    rdfs:label "Fläche"@de,
+        "Area"@en ;
+    rdfs:comment "Ein räumlich abgegrenztes Stück Land mit seiner Geometrie, dem eine oder mehrere Nutzungen zugeordnet werden. Die Fläche ist ein `geo:Feature` nach GeoSPARQL."@de,
+        "A spatially delimited piece of land with its geometry, to which one or more cultivations are assigned. The area is a `geo:Feature` as defined by GeoSPARQL."@en ;
+    sh:property
+        [
+            sh:order 1 ;
+            sh:name "Geometrie"@de,
+                "Geometry"@en ;
+            sh:description "Polygon oder, für Einzelelemente wie Bäume, Punkt."@de,
+                "Polygon or, for single elements such as trees, point."@en ;
+            sh:path geo:hasGeometry ;
+            sh:class geo:Geometry ;
+            sh:minCount 1 ;
+        ] .
 
 # ==============================================================================
 # Direct payment crop (AGIS)
