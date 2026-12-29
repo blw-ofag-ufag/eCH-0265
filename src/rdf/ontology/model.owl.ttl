@@ -17,6 +17,7 @@
 
 # Globally used namespaces/qnames
 @prefix dcterms:         <http://purl.org/dc/terms/> .
+@prefix geo:             <http://www.opengis.net/ont/geosparql#> .
 @prefix owl:             <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema:          <http://schema.org/> .
@@ -36,6 +37,9 @@ eCH-0265: a owl:Ontology .
 # ==============================================================================
 
 eCH-0265:Cultivation a owl:Class .
+
+eCH-0265:Area a owl:Class ;
+    rdfs:subClassOf geo:Feature .
 
 eCH-0265:CultivationType a owl:Class ;
     rdfs:subClassOf owl:Class .
@@ -90,6 +94,10 @@ eCH-0265:managementIntensity a owl:ObjectProperty ;
     schema:name "Cultivation intensity"@en ;
     rdfs:domain eCH-0265:CultivationType ;
     rdfs:range [ owl:oneOf ( intensity:Extensive intensity:Low intensity:Medium intensity:Intensive ) ] .
+
+eCH-0265:area a owl:ObjectProperty ;
+    rdfs:domain eCH-0265:Cultivation ;
+    rdfs:range eCH-0265:Area .
 
 eCH-0265:cultivationType a owl:ObjectProperty ;
     rdfs:domain cube:Observation ;
