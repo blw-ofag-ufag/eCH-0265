@@ -15,6 +15,7 @@
 @prefix dcat:            <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:         <http://purl.org/dc/terms/> .
 @prefix frequency:       <https://publications.europa.eu/resource/authority/frequency/> .
+@prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema:          <http://schema.org/> .
 @prefix skos:            <http://www.w3.org/2004/02/skos/core#> .
 @prefix vcard:           <http://www.w3.org/2006/vcard/ns#> .
@@ -41,7 +42,9 @@ dp: a eCH-0265:DirectPaymentCropScheme ;
             vcard:hasEmail "info@blw.admin.ch"
         ] ;
     dcat:theme theme:administration,
-        theme:agriculture .
+        theme:agriculture ;
+    rdfs:seeAlso <https://www.blw.admin.ch/dam/fr/sd-web/QYLa6wGfdK8G/2026%20Merkblatt%20Nr.%206.2%20Fl%C3%A4chenkatalog%20und%20Beitragsberechtigung.pdf>,
+        <https://www.blw.admin.ch/dam/fr/sd-web/I0HgxMlJ71oY/2027%20Merkblatt%20Nr.%206.2%20Fl%C3%A4chenkatalog%20und%20Beitragsberechtigung.pdf> .
 
 # ==============================================================================
 # Flächenkategorie Direktzahlung
