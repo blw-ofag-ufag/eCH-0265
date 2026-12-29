@@ -30,7 +30,7 @@ docs/*/index.docx
 # Small tests and notes
 /test.*
 /notes.*
-/notes/**
+/notes/
 
 # Varia
 .DS_Store
