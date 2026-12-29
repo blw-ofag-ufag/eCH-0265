@@ -5907,7 +5907,9 @@ cultivationtype:1313 a eCH-0265:CultivationType ;
         "Processing Chinese cabbage"@en,
         "Chou de Chine d'industrie"@fr,
         "Cavolo cinese da industria"@it ;
-    rdfs:subClassOf cultivationtype:58, cultivationtype:546 .
+    rdfs:subClassOf cultivationtype:59,
+        cultivationtype:546 ;
+    owl:disjointWith cultivationtype:1319 .
 
 cultivationtype:1314 a eCH-0265:CultivationType ;
     schema:name "Winterroggen Hybridsorten ohne Nitratprojekt"@de,
@@ -5946,6 +5948,16 @@ cultivationtype:1318 a eCH-0265:CultivationType ;
         "Broccoli di pieno campo per il mercato fresco"@it ;
     schema:description "Freiland-Broccoli, der nicht für die industrielle Verarbeitung angebaut wird. In der Suisse-Bilanz ist das die Kultur «Broccoli» ohne Zusatz."@de ;
     rdfs:subClassOf cultivationtype:153 .
+
+cultivationtype:1319 a eCH-0265:CultivationType ;
+    schema:name "Chinakohl nicht für die Verarbeitung"@de,
+        "Chinese cabbage not for processing"@en,
+        "Chou de Chine pas pour l'industrie"@fr,
+        "Cavolo cinese non da industria"@it ;
+    schema:description "Freiland-Chinakohl, der nicht für die industrielle Verarbeitung angebaut wird."@de ;
+    rdfs:subClassOf cultivationtype:59,
+        cultivationtype:545 ;
+    owl:disjointWith cultivationtype:1313 .
 
 # ==============================================================================
 # DISJOINTNESS OF POTATO TYPES

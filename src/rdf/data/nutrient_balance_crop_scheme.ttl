@@ -430,7 +430,7 @@ nb:123 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo rapa"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:86 .
+    eCH-0265:exactMatch cultivationtype:1297 .
 
 nb:124 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2717,7 +2717,7 @@ nb:48 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo cinese"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:59 .
+    eCH-0265:exactMatch cultivationtype:1319 .
 
 nb:49 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
