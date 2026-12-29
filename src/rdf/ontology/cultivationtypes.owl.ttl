@@ -978,10 +978,11 @@ cultivationtype:152 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:48 .
 
 cultivationtype:153 a eCH-0265:CultivationType ;
-    schema:name "Broccoli Freiland"@de,
-        "Broccoli open field"@en,
+    schema:name "Freiland-Broccoli"@de,
+        "Open-field broccoli"@en,
         "Brocoli de plein champ"@fr,
         "Broccoli di pieno campo"@it ;
+    schema:alternateName "Broccoli Freiland"@de ;
     owl:intersectionOf (cultivationtype:154 cultivationtype:24) .
 
 cultivationtype:154 a eCH-0265:CultivationType ;
@@ -5079,11 +5080,14 @@ cultivationtype:1158 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:471 .
 
 cultivationtype:1159 a eCH-0265:CultivationType ;
-    schema:name "Broccoli Verarbeitung (Freiland)"@de,
-        "Processing broccoli"@en,
-        "Brocoli d'industrie"@fr,
-        "Broccoli da industria"@it ;
-    owl:intersectionOf (cultivationtype:154 cultivationtype:24) .
+    schema:name "Freiland-Broccoli für die Verarbeitung"@de,
+        "Open-field broccoli for processing"@en,
+        "Brocoli de plein champ pour la transformation"@fr,
+        "Broccoli di pieno campo per la trasformazione"@it ;
+    schema:alternateName "Broccoli Verarbeitung (Freiland)"@de ;
+    schema:description "Freiland-Broccoli, der für die industrielle Verarbeitung angebaut wird."@de ;
+    rdfs:subClassOf cultivationtype:153 ;
+    owl:disjointWith cultivationtype:1318 .
 
 cultivationtype:1160 a eCH-0265:CultivationType ;
     schema:name "Winterspinat Industrie 1 Schnitt"@de,
@@ -5941,6 +5945,15 @@ cultivationtype:1317 a eCH-0265:CultivationType ;
         "Agrumes"@fr,
         "Agrumi"@it ;
     rdfs:subClassOf cultivationtype:5 .
+
+cultivationtype:1318 a eCH-0265:CultivationType ;
+    schema:name "Freiland-Broccoli für den Frischmarkt"@de,
+        "Open-field broccoli for the fresh market"@en,
+        "Brocoli de plein champ pour le marché du frais"@fr,
+        "Broccoli di pieno campo per il mercato fresco"@it ;
+    schema:description "Freiland-Broccoli, der nicht für die industrielle Verarbeitung angebaut wird. In der Suisse-Bilanz ist das die Kultur «Broccoli» ohne Zusatz."@de ;
+    rdfs:subClassOf cultivationtype:153 .
+
 # ==============================================================================
 # DISJOINTNESS OF POTATO TYPES
 # ==============================================================================
