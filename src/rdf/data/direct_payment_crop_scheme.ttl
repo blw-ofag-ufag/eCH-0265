@@ -1937,7 +1937,7 @@ dp:950 a eCH-0265:DirectPaymentCrop ;
         "Fasce di colture estensive in campicoltura"@it ;
     schema:validFrom "2023-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    eCH-0265:exactMatch cultivationtype:950 .
+    eCH-0265:exactMatch cultivationtype:555 .
 
 dp:998 a eCH-0265:DirectPaymentCrop ;
     schema:identifier "998" ;

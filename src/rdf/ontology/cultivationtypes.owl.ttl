@@ -2806,6 +2806,7 @@ cultivationtype:555 a eCH-0265:CultivationType ;
         "Extensive arable crop strips"@en,
         "Bande culturale extensive"@fr,
         "Fasce di colture estensive in campicoltura"@it ;
+    schema:description "Extensiv bewirtschafteter Randstreifen einer Ackerkultur. Bis 2022 wurde er als eigene Fläche mit dem Code 555 erfasst, seit 2023 als überlagernde Fläche der Ackerkultur mit dem Code 950; die Nutzung selbst ist dieselbe."@de ;
     rdfs:subClassOf cultivationtype:1 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
@@ -2870,7 +2871,7 @@ cultivationtype:564 a eCH-0265:CultivationType ;
         "Oilseed rape, sunflowers, flax"@en,
         "Colza, tournesols, lin"@fr,
         "Colza, girasole, lino"@it ;
-    rdfs:subClassOf cultivationtype:1 ;
+    rdfs:subClassOf cultivationtype:555 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:565 a  eCH-0265:CultivationType ;
@@ -2878,7 +2879,7 @@ cultivationtype:565 a  eCH-0265:CultivationType ;
         "Extensive arable crop strips cereals"@en,
         "Bandes culturales extensives céréales"@fr,
         "Fasce di colture estensive in campicoltura cereali"@it ;
-    rdfs:subClassOf cultivationtype:1 ;
+    rdfs:subClassOf cultivationtype:555 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:566 a eCH-0265:CultivationType ;
@@ -2931,7 +2932,7 @@ cultivationtype:571 a  eCH-0265:CultivationType ;
     schema:description "Ackerschonstreifen Körnerleguminosen (Ackerbohnen, Eiweisserbsen, Lupinen und Mischungen mit Code 569)"@de,
         "Bande culturale extensive Légumineuses (féveroles, pois protéagineux, lupins et méteils du code 569)"@fr,
         "Fasce di colture estensive in campicoltura - leguminose a granelli (favette, piselli proteici, lupini e miscele con codice 569)"@it ;
-    rdfs:subClassOf cultivationtype:1 ;
+    rdfs:subClassOf cultivationtype:555 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:572 a eCH-0265:CultivationType ;
@@ -3908,14 +3909,6 @@ cultivationtype:936 a eCH-0265:CultivationType ;
         "Surfaces à litière région d’estivage"@fr,
         "Terreni da strame nella regione d’estivazione"@it ;
     rdfs:subClassOf cultivationtype:13 .
-
-cultivationtype:950 a eCH-0265:CultivationType ;
-    schema:name "Ackerschonstreifen"@de,
-        "Extensive arable crop strips"@en,
-        "Bande culturale extensive"@fr,
-        "Fasce di colture estensive in campicoltura"@it ;
-    rdfs:subClassOf eCH-0265:Cultivation ;
-    eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:951 a eCH-0265:CultivationType ;
     schema:name "Getreide in weiter Reihe"@de,
