@@ -4,8 +4,8 @@
 
 # Project-specific namespaces/qnames
 @prefix eCH-0265:        <https://agriculture.ld.admin.ch/eCH-0265/2/> .
-@prefix cultivationtype: <https://agriculture.ld.admin.ch/crops/cultivationtype/> .
-@prefix intensity:       <https://agriculture.ld.admin.ch/crops/intensity/> .
+@prefix cultivationtype: <https://agriculture.ld.admin.ch/cultivationtype/> .
+@prefix intensity:       <https://agriculture.ld.admin.ch/cultivationtype/intensity/> .
 
 # Globally used namespaces/qnames
 @prefix dcterms:         <http://purl.org/dc/terms/> .

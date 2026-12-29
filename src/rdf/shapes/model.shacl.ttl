@@ -4,9 +4,9 @@
 
 # Project-specific namespaces/qnames
 @prefix eCH-0265:        <https://agriculture.ld.admin.ch/eCH-0265/2/> .
-@prefix psm:             <https://agriculture.ld.admin.ch/crops/psm/1/> .
-@prefix agis:            <https://agriculture.ld.admin.ch/crops/agis/1/> .
-@prefix naebi:           <https://agriculture.ld.admin.ch/crops/naebi/1/> .
+@prefix pp:              <https://agriculture.ld.admin.ch/plant-protection/crop/> .
+@prefix dp:              <https://agriculture.ld.admin.ch/direct-payments/crop/> .
+@prefix nb:              <https://agriculture.ld.admin.ch/nutrient-balance/crop/> .
 
 # Globally used namespaces/qnames
 @prefix dcterms:         <http://purl.org/dc/terms/> .
@@ -211,7 +211,7 @@ eCH-0265:DirectPaymentAreaCategory a sh:NodeShape, rdfs:Class ;
             sh:name "Oberstes Konzept von"@de,
                 "Top concept of"@en ;
             sh:path skos:topConceptOf ;
-            sh:hasValue agis:ConceptScheme ;
+            sh:hasValue dp: ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
@@ -221,7 +221,7 @@ eCH-0265:DirectPaymentAreaCategory a sh:NodeShape, rdfs:Class ;
             sh:name "Konzeptschema"@de,
                 "Concept scheme"@en ;
             sh:path skos:inScheme ;
-            sh:hasValue agis:ConceptScheme ;
+            sh:hasValue dp: ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
@@ -299,7 +299,7 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
             sh:name "Konzeptschema"@de,
                 "Concept scheme"@en ;
             sh:path skos:inScheme ;
-            sh:hasValue agis:ConceptScheme ;
+            sh:hasValue dp: ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
@@ -361,7 +361,7 @@ eCH-0265:NutrientBalanceCropCategory a sh:NodeShape, rdfs:Class ;
             sh:order 1 ;
             sh:name "Concept Scheme"@en, "Konzeptschema"@de ;
             sh:path skos:inScheme ;
-            sh:hasValue naebi:ConceptScheme ;
+            sh:hasValue nb: ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
         ],
@@ -369,7 +369,7 @@ eCH-0265:NutrientBalanceCropCategory a sh:NodeShape, rdfs:Class ;
             sh:order 2 ;
             sh:name "Top Concept Of"@en, "Oberstes Konzept von"@de ;
             sh:path skos:topConceptOf ;
-            sh:hasValue naebi:ConceptScheme ;
+            sh:hasValue nb: ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;
@@ -399,7 +399,7 @@ eCH-0265:NutrientBalanceCropSubCategory a sh:NodeShape, rdfs:Class ;
             sh:order 1 ;
             sh:name "Concept Scheme"@en, "Konzeptschema"@de ;
             sh:path skos:inScheme ;
-            sh:hasValue naebi:ConceptScheme ;
+            sh:hasValue nb: ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
         ],
@@ -429,7 +429,7 @@ eCH-0265:NutrientBalanceCrop a sh:NodeShape, rdfs:Class ;
             sh:name "Concept Scheme"@en,
                 "Konzeptschema"@de ;
             sh:path skos:inScheme ;
-            sh:hasValue naebi:ConceptScheme ;
+            sh:hasValue nb: ;
             sh:minCount 1 ;
             sh:nodeKind sh:IRI ;
         ],
@@ -482,7 +482,7 @@ eCH-0265:PlantProtectionCrop a sh:NodeShape, rdfs:Class ;
             sh:name "Concept Scheme"@en, 
                 "Konzeptschema"@de ;
             sh:path skos:inScheme ;
-            sh:hasValue psm:ConceptScheme ;
+            sh:hasValue pp: ;
             sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:nodeKind sh:IRI ;

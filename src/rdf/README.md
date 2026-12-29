@@ -14,7 +14,17 @@ Every text (label, name, description, message) needs a language tag for each lan
 
 ## Naming
 
-> This project deviates from the convention below: the crop lists and the cultivation types are published in `https://agriculture.ld.admin.ch/crops/`, and the cultivation types carry numeric names. Both are deliberate and published; `make test` reports them as warnings.
+> This project deviates from the convention below for the crop lists and the cultivation types. Their identifiers are permanent, so they are published in namespaces of their own, without the eCH number and without a version number:
+>
+> | Prefix | Namespace | Holds |
+> | --- | --- | --- |
+> | `dp:` | `https://agriculture.ld.admin.ch/direct-payments/crop/` | direct payment crops and area categories |
+> | `nb:` | `https://agriculture.ld.admin.ch/nutrient-balance/crop/` | nutrient balance crops, cultivation categories and sub-categories |
+> | `pp:` | `https://agriculture.ld.admin.ch/plant-protection/crop/` | plant protection crops and their groups |
+> | `cultivationtype:` | `https://agriculture.ld.admin.ch/cultivationtype/` | cultivation types of the reference taxonomy |
+> | `intensity:` | `https://agriculture.ld.admin.ch/cultivationtype/intensity/` | management intensities |
+>
+> The namespace of a crop list is also the IRI of its concept scheme (`dp:`, `nb:`, `pp:`). Crops and cultivation types carry numeric names. All of this is deliberate; the naming test checks the project namespace only.
 
 The project namespace contains the eCH number and the major version of the standard:
 
