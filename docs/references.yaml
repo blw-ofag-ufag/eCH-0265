@@ -380,3 +380,14 @@ references:
   publisher: Agridea und Bundesamt für Landwirtschaft BLW
   issued: 2025-12
   URL: https://www.blw.admin.ch/dam/de/sd-web/PCfDBOdwjaOm/WegleitungSuisse-Bilanz1_20_D_DEF.pdf
+
+- id: geosparql
+  citation-label: GeoSPARQL
+  type: report
+  author:
+  - literal: Open Geospatial Consortium
+  title: "OGC GeoSPARQL – A Geographic Query Language for RDF Data: Version 1.1"
+  genre: OGC Standard
+  publisher: Open Geospatial Consortium (OGC)
+  issued: 2024-01
+  URL: https://docs.ogc.org/is/22-047r1/22-047r1.html
