@@ -591,7 +591,8 @@ import matplotlib.pyplot as plt
 plt.style.use("../_extensions/ech/ech.mplstyle")
 labels = {"exact": "exakt verknüpft", "broad": "deterministisch aggregierbar",
           "reached": "nur als Aggregat erreichbar", "none": "nicht verknüpft"}
-colours = {"exact": "#063b42", "broad": "#247b86", "reached": "#aaaaaa", "none": "#dddddd"}
+# Graustufen wie in den übrigen Abbildungen: "#bdbdbd" wie in fig-psm-hierarchy, "#f2f2f2" wie die Bereiche im Datenmodell.
+colours = {"exact": "#333333", "broad": "#808080", "reached": "#bdbdbd", "none": "#f2f2f2"}
 
 fig, ax = plt.subplots(figsize=(7.5, 4.1))
 y, ticks = 0, {}
