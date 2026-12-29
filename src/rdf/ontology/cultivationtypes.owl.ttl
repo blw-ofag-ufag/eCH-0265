@@ -373,7 +373,7 @@ cultivationtype:46 a eCH-0265:CultivationType ;
 
 cultivationtype:47 a eCH-0265:CultivationType ;
     schema:name "Hülsenfrüchtler"@de,
-        "Legumes"@en,
+        "Leguminous vegetables"@en,
         "Fabacées"@fr,
         "Fabacee"@it ;
     schema:alternateName "Fabaceae"@de,
@@ -2230,7 +2230,8 @@ cultivationtype:468 a eCH-0265:CultivationType ;
     schema:name "Ackerbohne"@de,
         "Field bean"@en,
         "Féverole"@fr,
-        "Fava"@it ;
+        "Favetta"@it ;
+    schema:alternateName "Fava"@it ;
     rdfs:subClassOf cultivationtype:536 .
 
 cultivationtype:469 a eCH-0265:CultivationType ;
@@ -4162,7 +4163,7 @@ cultivationtype:1027 a eCH-0265:CultivationType ;
 cultivationtype:1028 a eCH-0265:CultivationType ;
     schema:name "Ganzpflanzen-Sorghum"@de,
         "Whole-crop sorghum"@en,
-        "Sorgho plante entière"@fr,
+        "Sorgho ensilage plante entière"@fr,
         "Sorgo a pianta intera"@it ;
     rdfs:subClassOf cultivationtype:581 .
 
