@@ -478,13 +478,13 @@ Einzelne Kulturen ohne entsprechenden Nutzungstyp, etwa reine Bilanzpositionen d
 ## Ableitung der Beziehungen zwischen den Bereichen {#sec-mapping-derivation}
 
 Aus den Verweisen auf die Referenztaxonomie werden die Beziehungen zwischen den Kulturen verschiedener Bereiche abgeleitet (@fig-mapping-derivation).
-Verwendet werden die drei Mapping-Beziehungen von SKOS [@skos]:
+Verwendet werden drei @skos Mapping-Beziehungen:
 
 - `skos:exactMatch`: Zwei Kulturen verweisen auf denselben Nutzungstyp; sie bedeuten dasselbe.
 - `skos:broadMatch`: Der Nutzungstyp der Kultur im Quellsystem ist ein Unterbegriff des Nutzungstyps der Kultur im Zielsystem; die Kultur im Zielsystem ist allgemeiner.
 - `skos:narrowMatch`: Die Umkehrung von `skos:broadMatch`; die Kultur im Zielsystem ist spezifischer, etwa «Obstanlagen (Äpfel)» (DZ) gegenüber «Kernobst» (PS).
 
-```{.plantuml #fig-mapping-derivation fig-cap="Ableitung der Beziehungen an einem Beispiel. Durchgezogene Pfeile sind fachlich gepflegt (Verweise auf den Nutzungstyp, Oberbegriffe der Referenztaxonomie), gestrichelte Pfeile daraus abgeleitet: «Emmer, Einkorn» (DZ) und «Emmer / Einkorn» (NB) verweisen auf denselben Nutzungstyp und sind exakt verknüpft; «Getreide» (PS) verweist auf einen Oberbegriff, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht." width="100%"}
+```{.plantuml #fig-mapping-derivation fig-cap="Ableitung der Beziehungen an einem Beispiel. Durchgezogene Pfeile sind fachlich gepflegt, gestrichelte Pfeile daraus abgeleitet: «Emmer, Einkorn» (DZ) und «Emmer / Einkorn» (NB) verweisen auf denselben Nutzungstyp und sind exakt verknüpft; «Getreide» (PS) verweist auf einen Oberbegriff, weshalb die Direktzahlungskultur zu ihr in einer allgemeineren Beziehung steht." width="100%"}
 ' Durchgezogen: fachlich gepflegte Beziehungen. Gestrichelt: automatisch abgeleitete Beziehungen.
 !pragma layout smetana
 skinparam shadowing false
@@ -672,89 +672,71 @@ Dieses Kapitel dokumentiert die technische Umsetzung des in @sec-data-model besc
 Die anschliessende Referenz ist automatisch aus den SHACL-Shapes (*Shapes Constraint Language*) generiert, mit denen der publizierte Graph validiert wird [@shacl].
 Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kardinalität auf.
 
-```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache höchstens ein Wert zulässig ist. Alle Kulturen und Gruppen der drei Bereiche verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie. `eCH-0265:exactMatch` ist eine Untereigenschaft (`rdfs:subPropertyOf`) von `skos:exactMatch` die sich nur auf den Nutzungstyp bezieht." width="100%"}
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben; `uniqueLang` bedeutet, dass je Sprache nur ein Wert zulässig ist. Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie." width="100%"}
 ' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
 ' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
 !pragma layout smetana
 skinparam shadowing false
 skinparam roundCorner 8
-skinparam packageStyle rectangle
 skinparam defaultFontSize 11
 skinparam classFontSize 12
-skinparam ArrowColor #444444
 skinparam ArrowThickness 1.2
-skinparam classBorderColor #444444
 skinparam classBackgroundColor #FFFFFF
-skinparam classAttributeFontSize 10
-skinparam packageBorderColor #999999
-skinparam packageBackgroundColor #F4F4F4
+skinparam classAttributeFontSize 11
 hide circle
 hide empty members
 
-package "Direktzahlungen (DZ)" as DZ {
-  class "eCH-0265:DirectPaymentAreaCategory" as DZC {
-    schema:name : rdf:langString [1..*]
-    skos:inScheme = agis:ConceptScheme [1..1]
-    skos:topConceptOf = agis:ConceptScheme [1..1]
-  }
-  class "eCH-0265:DirectPaymentCrop" as DZK {
-    schema:identifier : xsd:string [1..1]
-    schema:name : rdf:langString [1..*]
-    schema:validFrom : xsd:integer [0..1]
-    schema:validThrough : xsd:integer [0..1]
-    skos:inScheme = agis:ConceptScheme [1..1]
-  }
-  DZK -up-> DZC : skos:broader [0..1]
+class "eCH-0265:DirectPaymentAreaCategory" as DZC {
+  schema:name : rdf:langString [1..*]
+  skos:inScheme = agis:ConceptScheme [1..1]
+  skos:topConceptOf = agis:ConceptScheme [1..1]
+}
+class "eCH-0265:DirectPaymentCrop" as DZK {
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [1..*]
+  schema:validFrom : xsd:integer [0..1]
+  schema:validThrough : xsd:integer [0..1]
+  skos:inScheme = agis:ConceptScheme [1..1]
+}
+class "eCH-0265:NutrientBalanceCropCategory" as NBC {
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [1..*]
+  skos:inScheme = naebi:ConceptScheme [1..*]
+  skos:topConceptOf = naebi:ConceptScheme [1..1]
+}
+class "eCH-0265:NutrientBalanceCropSubCategory" as NBS {
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [1..*]
+  skos:inScheme = naebi:ConceptScheme [1..*]
+}
+class "eCH-0265:NutrientBalanceCrop" as NBK {
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [1..*]
+  skos:inScheme = naebi:ConceptScheme [1..*]
+}
+class "eCH-0265:PlantProtectionCrop" as PSK {
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [2..4] uniqueLang
+  schema:version : xsd:integer [1..1]
+  skos:inScheme = psm:ConceptScheme [1..1]
+}
+class "eCH-0265:CultivationType" as CT {
+  schema:name : rdf:langString [4..*] uniqueLang
+  schema:alternateName : rdf:langString [0..*]
+  schema:description : rdf:langString [0..*] uniqueLang
 }
 
-package "Nährstoffbilanz (NB)" as NB {
-  class "eCH-0265:NutrientBalanceCropCategory" as NBC {
-    schema:identifier : xsd:string [1..1]
-    schema:name : rdf:langString [1..*]
-    skos:inScheme = naebi:ConceptScheme [1..*]
-    skos:topConceptOf = naebi:ConceptScheme [1..1]
-  }
-  class "eCH-0265:NutrientBalanceCropSubCategory" as NBS {
-    schema:identifier : xsd:string [1..1]
-    schema:name : rdf:langString [1..*]
-    skos:inScheme = naebi:ConceptScheme [1..*]
-  }
-  class "eCH-0265:NutrientBalanceCrop" as NBK {
-    schema:identifier : xsd:string [1..1]
-    schema:name : rdf:langString [1..*]
-    skos:inScheme = naebi:ConceptScheme [1..*]
-  }
-  NBK --> NBC : eCH-0265:cultivationCategory [1..1]
-  NBK --> NBS : eCH-0265:cultivationSubCategory [1..1]
-}
-
-package "Pflanzenschutz (PS)" as PS {
-  class "eCH-0265:PlantProtectionCrop" as PSK {
-    schema:identifier : xsd:string [1..1]
-    schema:name : rdf:langString [2..4] uniqueLang
-    schema:version : xsd:integer [1..1]
-    skos:inScheme = psm:ConceptScheme [1..1]
-  }
-  PSK --> PSK : skos:broader [0..2]
-}
-
-package "Referenztaxonomie" as REF {
-  class "eCH-0265:CultivationType" as CT {
-    schema:name : rdf:langString [4..*] uniqueLang
-    schema:alternateName : rdf:langString [0..*]
-    schema:description : rdf:langString [0..*] uniqueLang
-  }
-  CT --> CT : rdfs:subClassOf\n[0..*]
-  CT --> CT : owl:disjointWith\n[0..*]
-}
-
-DZC --> CT : eCH-0265:\nexactMatch [0..1]
+DZK --> DZC : skos:broader [0..1]
 DZK --> CT : eCH-0265:\nexactMatch [0..1]
+DZC --> CT : eCH-0265:\nexactMatch [0..1]
+PSK ---> CT : eCH-0265:\nexactMatch [0..1]
+PSK --> PSK : skos:broader\n[0..2]
+CT --> CT : rdfs:subClassOf,\nowl:disjointWith\n[0..*]
+NBK -up-> CT : eCH-0265:\nexactMatch [0..1]
+NBK --> NBC : eCH-0265:\ncultivationCategory [1..1]
+NBK --> NBS : eCH-0265:\ncultivationSubCategory [1..1]
 NBC -up-> CT : eCH-0265:\nexactMatch [0..1]
 NBS -up-> CT : eCH-0265:\nexactMatch [0..1]
-NBK -up-> CT : eCH-0265:\nexactMatch [0..1]
-PSK --> CT : eCH-0265:\nexactMatch [0..1]
-DZ -[hidden]right- PS
 ```
 
 ## Namespaces {#sec-namespaces}
