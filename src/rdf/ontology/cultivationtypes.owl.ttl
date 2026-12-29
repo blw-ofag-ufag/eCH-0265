@@ -2731,6 +2731,7 @@ cultivationtype:546 a eCH-0265:CultivationType ;
         "Open-field canning vegetables"@en,
         "Légumes de conserve cultivés en plein champ"@fr,
         "Ortaggi di pieno campo per la conservazione"@it ;
+    schema:description "Als Konservengemüse gelten maschinell geerntete Bohnen, Erbsen, Spinat, Pariser Karotten und Edamame (Weisungen zu Art. 15 LBV). Konservengemüse zählt nicht zu den Spezialkulturen (Art. 15 Abs. 1 LBV). Anderes Gemüse für die Verarbeitung gehört nicht dazu."@de ;
     rdfs:subClassOf cultivationtype:24 .
 
 cultivationtype:547 a eCH-0265:CultivationType ;
@@ -4262,8 +4263,9 @@ cultivationtype:1044 a eCH-0265:CultivationType ;
         "Processing kohlrabi"@en,
         "Chou-rave d'industrie"@fr, 
         "Cavolo rapa da industria"@it ;
+    schema:description "Kohlrabi, der im Freiland für die industrielle Verarbeitung angebaut wird. Kohlrabi für die Verarbeitung zählt nicht zum Freiland-Konservengemüse, sondern zum einjährigen Freilandgemüse ohne Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
     rdfs:subClassOf cultivationtype:1296,
-        cultivationtype:546;
+        cultivationtype:545;
     owl:disjointWith cultivationtype:1297 .
 
 cultivationtype:1045 a eCH-0265:CultivationType ;
@@ -4629,8 +4631,9 @@ cultivationtype:1096 a eCH-0265:CultivationType ;
         "Radicchio and chicory for processing"@en,
         "Radicchio et cicorino d'industrie"@fr,
         "Radicchio e cicorino da industria"@it ;
+    schema:description "Radicchio und Cicorino, die im Freiland für die industrielle Verarbeitung angebaut werden. Radicchio und Cicorino für die Verarbeitung zählen nicht zum Freiland-Konservengemüse, sondern zum einjährigen Freilandgemüse ohne Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
     rdfs:subClassOf cultivationtype:133,
-        cultivationtype:546 ; 
+        cultivationtype:545 ; 
     owl:disjointWith cultivationtype:1298 .
 
 cultivationtype:1097 a eCH-0265:CultivationType ;
@@ -5907,8 +5910,9 @@ cultivationtype:1313 a eCH-0265:CultivationType ;
         "Processing Chinese cabbage"@en,
         "Chou de Chine d'industrie"@fr,
         "Cavolo cinese da industria"@it ;
+    schema:description "Chinakohl, der im Freiland für die industrielle Verarbeitung angebaut wird. Chinakohl für die Verarbeitung zählt nicht zum Freiland-Konservengemüse, sondern zum einjährigen Freilandgemüse ohne Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
     rdfs:subClassOf cultivationtype:59,
-        cultivationtype:546 ;
+        cultivationtype:545 ;
     owl:disjointWith cultivationtype:1319 .
 
 cultivationtype:1314 a eCH-0265:CultivationType ;
