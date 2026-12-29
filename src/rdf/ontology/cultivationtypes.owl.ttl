@@ -4775,7 +4775,9 @@ cultivationtype:1117 a eCH-0265:CultivationType ;
         "Processing spinach 1 cut sown before mid-April"@en,
         "Épinard d'industrie 1 coupe semé avant la mi-avril"@fr,
         "Spinaci da industria 1 taglio seminato prima della metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    schema:description "Spinat, der im Freiland für die industrielle Verarbeitung angebaut, vor Mitte April gesät und einmal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:546 .
 
 cultivationtype:1118 a eCH-0265:CultivationType ;
     schema:name "Bundzwiebeln Sommer"@de,
@@ -4789,21 +4791,27 @@ cultivationtype:1119 a eCH-0265:CultivationType ;
         "Processing spinach 1 cut sown after mid-April"@en,
         "Épinard d'industrie 1 coupe semé après la mi-avril"@fr,
         "Spinaci da industria 1 taglio seminato dopo la metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    schema:description "Spinat, der im Freiland für die industrielle Verarbeitung angebaut, nach Mitte April gesät und einmal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:546 .
 
 cultivationtype:1120 a eCH-0265:CultivationType ;
     schema:name "Spinat Industrie 2 Schnitte vor Mitte April gesät"@de,
         "Processing spinach 2 cuts sown before mid-April"@en,
         "Épinard d'industrie 2 coupes semé avant la mi-avril"@fr,
         "Spinaci da industria 2 tagli seminato prima della metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    schema:description "Spinat, der im Freiland für die industrielle Verarbeitung angebaut, vor Mitte April gesät und zweimal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:546 .
 
 cultivationtype:1121 a eCH-0265:CultivationType ;
     schema:name "Spinat Industrie 2 Schnitte nach Mitte April gesät"@de,
         "Processing spinach 2 cuts sown after mid-April"@en,
         "Épinard d'industrie 2 coupes semé après la mi-avril"@fr,
         "Spinaci da industria 2 tagli seminato dopo la metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    schema:description "Spinat, der im Freiland für die industrielle Verarbeitung angebaut, nach Mitte April gesät und zweimal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:546 .
 
 cultivationtype:1122 a eCH-0265:CultivationType ;
     schema:name "Spinat 1 Schnitt vor Mitte April gesät"@de,
@@ -5090,14 +5098,18 @@ cultivationtype:1160 a eCH-0265:CultivationType ;
         "Processing winter spinach 1 cut"@en,
         "Épinard d'hiver d'industrie 1 coupe"@fr,
         "Spinaci invernali da industria 1 taglio"@it ;
-    rdfs:subClassOf cultivationtype:1207 .
+    schema:description "Winterspinat, der im Freiland für die industrielle Verarbeitung angebaut und einmal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:1207,
+        cultivationtype:546 .
 
 cultivationtype:1161 a eCH-0265:CultivationType ;
     schema:name "Winterspinat Industrie 2 Schnitte"@de,
         "Processing winter spinach 2 cuts"@en,
         "Épinard d'hiver d'industrie 2 coupes"@fr,
         "Spinaci invernali da industria 2 tagli"@it ;
-    rdfs:subClassOf cultivationtype:1207 .
+    schema:description "Winterspinat, der im Freiland für die industrielle Verarbeitung angebaut und zweimal geschnitten wird. Maschinell geerntet zählt er zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:1207,
+        cultivationtype:546 .
 
 cultivationtype:1162 a eCH-0265:CultivationType ;
     schema:name "Schafgarbe"@de,
@@ -5470,7 +5482,9 @@ cultivationtype:1228 a eCH-0265:CultivationType ;
         "Carrots Parisian"@en,
         "Carottes parisiennes"@fr,
         "Carote parigine"@it ;
-    rdfs:subClassOf cultivationtype:107 .
+    schema:description "Kleine, runde Karotten, die im Freiland vor allem für die Konservenindustrie angebaut werden. Maschinell geerntet zählen sie zum Freiland-Konservengemüse (Weisungen zu Art. 15 LBV)."@de ;
+    rdfs:subClassOf cultivationtype:107,
+        cultivationtype:546 .
 
 cultivationtype:1229 a eCH-0265:CultivationType ;
     schema:name "Bund- und Frühkarotten"@de,
