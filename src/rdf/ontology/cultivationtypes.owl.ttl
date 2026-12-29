@@ -4253,7 +4253,7 @@ cultivationtype:1043 a eCH-0265:CultivationType ;
         "Kohlrabi protected cultivation"@en,
         "Chou-rave culture protégée"@fr, 
         "Cavolo rapa coltura protetta"@it ;
-    rdfs:subClassOf cultivationtype:48,
+    rdfs:subClassOf cultivationtype:86,
         cultivationtype:23 ;
     owl:disjointWith cultivationtype:1296 .
 
@@ -5817,7 +5817,7 @@ cultivationtype:1296 a eCH-0265:CultivationType ;
         "Kohlrabi open field"@en,
         "Chou-rave de plein champ"@fr,
         "Cavolo rapa di pieno campo"@it ;
-    rdfs:subClassOf cultivationtype:48, 
+    rdfs:subClassOf cultivationtype:86,
         cultivationtype:24 ;
     owl:disjointWith cultivationtype:1043 .
 
