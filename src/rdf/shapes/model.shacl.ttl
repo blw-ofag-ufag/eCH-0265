@@ -131,7 +131,8 @@ eCH-0265:Cultivation a sh:NodeShape, rdfs:Class ;
     sh:targetClass eCH-0265:Cultivation ;
     rdfs:label "Nutzung"@de,
         "Cultivation"@en ;
-    rdfs:comment "Nutzung eines bestimmtes Stück Lands während eines zusammenhängenden Zeitraums für die Primärproduktion. Sie beginnt, sobald das Land für die Kultur beansprucht wird, und endet, sobald es für die nächste frei ist."@de ;
+    rdfs:comment "Nutzung eines bestimmten Stücks Land während eines zusammenhängenden Zeitraums für die Primärproduktion. Sie beginnt, sobald das Land für die Kultur beansprucht wird, und endet, sobald es für die nächste frei ist."@de,
+        "Use of a specific piece of land for primary production during a continuous period. It starts as soon as the land is claimed for the crop and ends as soon as the land is free for the next one."@en ;
     sh:property
         [
             sh:order 1 ;
