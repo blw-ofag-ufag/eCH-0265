@@ -1,59 +1,43 @@
-import json
-import urllib.request
-import urllib.parse
+"""
+The example queries of src/sparql/queries/: each one is documented and returns
+a result on the built graph. The queries run locally, on the graph of
+`make build` and not on LINDAS, so that they are tested before the graph is
+published.
+"""
 from pathlib import Path
+
+import pyoxigraph as ox
 import pytest
+
 
 def get_queries():
     """Fetches all SPARQL files inside the queries directory."""
-    return list(Path("src/sparql/queries").rglob("*.rq"))
+    return sorted(Path("src/sparql/queries").rglob("*.rq"))
+
 
 @pytest.mark.parametrize("query_file", get_queries(), ids=lambda p: p.name)
-def test_example_queries(query_file):
+def test_example_queries(query_file, final_store):
     """
-    Checks that the query has a descriptive comment and actually 
-    returns records when executed against LINDAS.
+    Checks that the query has a descriptive comment and returns records
+    when executed against the built graph.
     """
     content = query_file.read_text(encoding="utf-8").strip()
     lines = content.splitlines()
-    
+
     # Check for first line documentation formatting
     assert lines, f"Query file {query_file.name} is empty"
     assert lines[0].strip().startswith("#"), f"First line of {query_file.name} must be a comment starting with #"
     assert len(lines[0].strip()) > 2, f"Comment in {query_file.name} must contain a description"
-    
-    # Automatically check if it returns something from LINDAS
-    url = "https://agriculture.ld.admin.ch/query"
-    
-    headers = {
-        "Accept": "application/sparql-results+json, application/ld+json, application/n-triples, text/turtle",
-        "Content-Type": "application/x-www-form-urlencoded"
-    }
-    data = urllib.parse.urlencode({"query": content}).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers)
-    
+
+    # As on LINDAS, a query without GRAPH or FROM sees the triples of all named graphs.
     try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            assert response.getcode() == 200, f"Endpoint responded with HTTP {response.getcode()}"
-            
-            content_type = response.headers.get("Content-Type", "")
-            response_body = response.read().decode("utf-8")
-            
-            # Handling standard SPARQL SELECT or ASK queries
-            if "application/sparql-results+json" in content_type or "application/json" in content_type:
-                response_data = json.loads(response_body)
-                
-                if "results" in response_data and "bindings" in response_data["results"]:
-                    assert len(response_data["results"]["bindings"]) > 0, "SELECT query returned no results."
-                elif "boolean" in response_data:
-                    assert response_data["boolean"] is True, "ASK query returned false."
-            
-            # Handling DESCRIBE/CONSTRUCT queries
-            else:
-                assert len(response_body.strip()) > 0, "Graph query returned empty results."
-                
-    except urllib.error.HTTPError as e:
-        error_msg = e.read().decode('utf-8')
-        pytest.fail(f"HTTPError {e.code} for query {query_file.name}: {error_msg}")
-    except Exception as e:
+        result = final_store.query(content, use_default_graph_as_union=True)
+    except (SyntaxError, ValueError) as e:
         pytest.fail(f"Failed to execute query {query_file.name}: {e}")
+
+    if isinstance(result, ox.QueryBoolean):
+        assert bool(result), "ASK query returned false."
+    elif isinstance(result, ox.QuerySolutions):
+        assert next(iter(result), None) is not None, "SELECT query returned no results."
+    else:
+        assert next(iter(result), None) is not None, "Graph query returned empty results."

@@ -8,6 +8,7 @@ from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import DCTERMS, RDF, RDFS, SKOS
 
 SH = Namespace("http://www.w3.org/ns/shacl#")
+SCHEMA = Namespace("http://schema.org/")
 
 TRANSLATIONS = {
     "en": {
@@ -49,6 +50,16 @@ TRANSLATIONS = {
         "has_value": "Required value",
         "severity": "Severity",
         "Warning": "Warning",
+        "code_list": "Code list",
+        "type_selection": "with the following selection:",
+        "see_code_list": "See code list {list}",
+        "type_restrictions": "with the following restrictions:",
+        "restrictions": "Restrictions",
+        "cl_iri": "IRI",
+        "cl_code": "Code",
+        "cl_name": "Name",
+        "cl_description": "Description",
+        "cl_caption": "Values of the code list {name}.",
         "Info": "Info",
     },
     "de": {
@@ -90,6 +101,16 @@ TRANSLATIONS = {
         "has_value": "Pflichtwert",
         "severity": "Schweregrad",
         "Warning": "Warnung",
+        "code_list": "Codeliste",
+        "type_selection": "mit folgender Auswahl:",
+        "see_code_list": "Siehe Codeliste {list}",
+        "type_restrictions": "mit folgenden Einschränkungen:",
+        "restrictions": "Einschränkungen",
+        "cl_iri": "IRI",
+        "cl_code": "Code",
+        "cl_name": "Name",
+        "cl_description": "Beschreibung",
+        "cl_caption": "Werte der Codeliste {name}.",
         "Info": "Hinweis",
     },
     "fr": {
@@ -131,6 +152,16 @@ TRANSLATIONS = {
         "has_value": "Valeur obligatoire",
         "severity": "Gravité",
         "Warning": "Avertissement",
+        "code_list": "Liste de codes",
+        "type_selection": "avec la sélection suivante:",
+        "see_code_list": "Voir la liste de codes {list}",
+        "type_restrictions": "avec les restrictions suivantes:",
+        "restrictions": "Restrictions",
+        "cl_iri": "IRI",
+        "cl_code": "Code",
+        "cl_name": "Nom",
+        "cl_description": "Description",
+        "cl_caption": "Valeurs de la liste de codes {name}.",
         "Info": "Information",
     },
     "it": {
@@ -172,6 +203,16 @@ TRANSLATIONS = {
         "has_value": "Valore obbligatorio",
         "severity": "Gravità",
         "Warning": "Avvertimento",
+        "code_list": "Elenco di codici",
+        "type_selection": "con la seguente selezione:",
+        "see_code_list": "Vedi l'elenco di codici {list}",
+        "type_restrictions": "con le seguenti restrizioni:",
+        "restrictions": "Restrizioni",
+        "cl_iri": "IRI",
+        "cl_code": "Codice",
+        "cl_name": "Nome",
+        "cl_description": "Descrizione",
+        "cl_caption": "Valori dell'elenco di codici {name}.",
         "Info": "Informazione",
     }
 }
@@ -206,8 +247,98 @@ def rdf_list(g, head):
     return items
 
 
-def describe_constraints(g, prop, trans):
-    """Returns the value constraints of a property shape as (label, value) pairs."""
+def code_lists_of(g, prop):
+    """The code lists (schema:CategoryCodeSet) that a property shape restricts its
+    values to, declared as sh:node [ sh:property [ sh:path schema:inCodeSet ;
+    sh:hasValue <code list> ] ]."""
+    lists = []
+    for node in g.objects(prop, SH.node):
+        for nested in g.objects(node, SH.property):
+            if g.value(nested, SH.path) == SCHEMA.inCodeSet:
+                lists.extend(v for v in g.objects(nested, SH.hasValue) if isinstance(v, URIRef))
+    return lists
+
+
+def code_list_slug(code_list):
+    """Section slug of a code list, language-independent: codelist-<local name>."""
+    return "codelist-" + slugify(str(code_list).split('#')[-1].split('/')[-1])
+
+
+def code_list_label(g, data, code_list, lang):
+    """Name of a code list in the data graph, falling back to its QName."""
+    return (get_localized_value(data, code_list, [SCHEMA.name], lang) if data is not None else None) or format_uri(g, code_list)
+
+
+def code_entry(g, data, iri, lang):
+    """(code value, name) of a code of a code list, or None if the IRI is no
+    schema:CategoryCode with a code value in the data graph."""
+    value = data.value(iri, SCHEMA.codeValue) if data is not None else None
+    if value is None:
+        return None
+    return str(value), get_localized_value(data, iri, [SCHEMA.name], lang) or format_uri(g, iri)
+
+
+def values_list(g, data, members, lang):
+    """The members of a sh:in list. Codes of a code list become a nested list of
+    their names with the linked prefixed IRI, "Name ([media:1](…))"; other
+    values stay a comma-separated line."""
+    entries = [(v, code_entry(g, data, v, lang) if isinstance(v, URIRef) else None) for v in members]
+    if not any(entry for _, entry in entries):
+        return ", ".join(qname_link(g, v) if isinstance(v, URIRef) else code(format_literal(v)) for v in members)
+    items = []
+    for v, entry in entries:
+        if entry:
+            items.append(f"  - {sanitize_cell(entry[1])} ({qname_link(g, v)})")
+        elif isinstance(v, URIRef):
+            items.append(f"  - {qname_link(g, v)}")
+        else:
+            items.append(f"  - {code(format_literal(v))}")
+    return "\n" + "\n".join(items)
+
+
+def inline_restrictions(g, prop):
+    """The property shapes of the inline node shapes (blank nodes under sh:node)
+    of a property shape, except the code list restriction (schema:inCodeSet with
+    sh:hasValue), which is rendered separately. Sorted by sh:order, then path."""
+    nested = []
+    for node in g.objects(prop, SH.node):
+        if isinstance(node, URIRef):
+            continue
+        for shape in g.objects(node, SH.property):
+            if g.value(shape, SH.path) == SCHEMA.inCodeSet and g.value(shape, SH.hasValue) is not None:
+                continue
+            order = g.value(shape, SH.order)
+            nested.append((order.toPython() if order is not None else 9999, str(g.value(shape, SH.path) or ""), shape))
+    return [shape for _, _, shape in sorted(nested, key=lambda n: n[:2])]
+
+
+def property_name(g, shape, path, lang):
+    """The localized name of the property shape with the given path in a node shape."""
+    for prop in g.objects(shape, SH.property):
+        if g.value(prop, SH.path) == path:
+            return get_localized_value(g, prop, [SH.name, RDFS.label], lang)
+    return None
+
+
+def describe_restriction(g, nested, trans, data, lang, format_type, name):
+    """One line for a nested property shape: "name (path): type, constraints, cardinality"."""
+    path = g.value(nested, SH.path)
+    phrases = []
+    primary = next((t for t in [g.value(nested, SH.node), g.value(nested, SH["class"]), g.value(nested, SH.datatype)]
+                    if isinstance(t, URIRef)), None)
+    if primary is not None:
+        phrases.append(f"{trans['type']} {format_type(primary)}")
+    phrases.extend(f"{label} {value}" for label, value in describe_constraints(g, nested, trans, data, lang))
+    min_c, max_c = g.value(nested, SH.minCount), g.value(nested, SH.maxCount)
+    if min_c is not None or max_c is not None:
+        phrases.append(f"{trans['cardinality']} {min_c if min_c is not None else 0}..{max_c if max_c is not None else '*'}")
+    head = f"{sanitize_cell(name)} ({qname_link(g, path)})" if name else qname_link(g, path)
+    return f"  - {head}: {', '.join(phrases)}" if phrases else f"  - {head}"
+
+
+def describe_constraints(g, prop, trans, data=None, lang=None, skip_values=False):
+    """Returns the value constraints of a property shape as (label, value) pairs.
+    `skip_values` leaves out the sh:in list (shown with the type instead)."""
     parts = []
 
     pattern = g.value(prop, SH.pattern)
@@ -241,10 +372,8 @@ def describe_constraints(g, prop, trans):
         parts.append((trans['languages'], trans['unique_lang']))
 
     allowed = g.value(prop, SH["in"])
-    if allowed is not None:
-        values = [qname_link(g, v) if not hasattr(v, "language") and str(v).startswith("http") else code(format_literal(v))
-                  for v in rdf_list(g, allowed)]
-        parts.append((trans['values'], ', '.join(values)))
+    if allowed is not None and not skip_values:
+        parts.append((trans['values'], values_list(g, data, rdf_list(g, allowed), lang)))
 
     required = g.value(prop, SH.hasValue)
     if required is not None:
@@ -287,9 +416,12 @@ def build_grid_table(headers, rows, min_col_widths, align=None):
     for row in [headers] + rows:
         for i, cell in enumerate(row):
             for paragraph in str(cell).split('\n'):
+                # continuation lines of a list item are indented (see wrap_cell)
+                item = re.match(r'^(\s*)[-*] ', paragraph)
+                indent = len(item.group(1)) + 2 if item else 0
                 for word in paragraph.split():
-                    if len(word) > col_widths[i] - 2:
-                        col_widths[i] = len(word) + 2
+                    if len(word) + indent > col_widths[i] - 2:
+                        col_widths[i] = len(word) + indent + 2
 
     def wrap_cell(text, width):
         lines = []
@@ -297,7 +429,11 @@ def build_grid_table(headers, rows, min_col_widths, align=None):
             if paragraph.strip() == '':
                 lines.append('')
             else:
-                lines.extend(textwrap.wrap(paragraph, width, break_long_words=False, break_on_hyphens=False))
+                # continuation lines of a list item stay inside the item (nested lists)
+                item = re.match(r'^(\s*)[-*] ', paragraph)
+                indent = ' ' * (len(item.group(1)) + 2) if item else ''
+                lines.extend(textwrap.wrap(paragraph, width, break_long_words=False, break_on_hyphens=False,
+                                           subsequent_indent=indent))
         return lines or ['']
 
     def format_row(row_data, separator_char='-', header=False):
@@ -364,10 +500,7 @@ def class_statistics(data, target_class):
     return {"instances": len(counts), "avg": sum(counts) / len(counts), "min": min(counts), "max": max(counts)}
 
 
-LINDAS_YASGUI = "https://lindas.admin.ch/sparql/#"
-
-
-def yasgui_link(g, target_class, properties, graph_iri):
+def yasgui_link(g, target_class, properties, graph_iri, yasgui):
     """Link to LINDAS' Yasgui with a prepared query that lists the instances
     of the class with the properties of the property table. `properties` is a
     list of (path, required) pairs; required properties are matched directly,
@@ -405,10 +538,10 @@ def yasgui_link(g, target_class, properties, graph_iri):
             lines.append(f"  OPTIONAL {{ ?iri {path} ?{v} . }}")
     lines.append("}")
     lines.append("LIMIT 1000")
-    return LINDAS_YASGUI + "query=" + quote("\n".join(lines), safe="")
+    return yasgui + "#query=" + quote("\n".join(lines), safe="")
 
 
-def fact_sheet(g, data, shape, target_class, properties, graph_iri, trans):
+def fact_sheet(g, data, shape, target_class, properties, lindas, trans):
     """Key-value lines (Pandoc definition list) summarising a node shape."""
     if target_class is not None and target_class == shape:
         # a class that is its own shape ("shape class")
@@ -426,7 +559,7 @@ def fact_sheet(g, data, shape, target_class, properties, graph_iri, trans):
             facts.append((trans['facts_figures'], template.format(
                 instances=stats['instances'], min=stats['min'], max=stats['max'], avg=f"{stats['avg']:.1f}")))
             # comma-separated list of access points (more to come, e.g. i14y)
-            access = [trans['facts_open_yes'].format(link=yasgui_link(g, target_class, properties, graph_iri))]
+            access = [trans['facts_open_yes'].format(link=yasgui_link(g, target_class, properties, lindas.get("graph"), lindas.get("yasgui", "https://lindas.admin.ch/sparql/")))]
             facts.append((trans['facts_open_data'], ", ".join(access)))
         else:
             facts.append((trans['facts_open_data'], trans['facts_open_no']))
@@ -442,6 +575,55 @@ def fact_sheet(g, data, shape, target_class, properties, graph_iri, trans):
 # Positions in a shape graph whose IRIs belong to the described data, as
 # opposed to the SHACL vocabulary that merely structures the shapes.
 DATA_POSITIONS = [SH.path, SH.targetClass, SH["class"], SH.datatype, SH.node, SH.hasValue]
+
+
+def natural_key(text):
+    """Sort key that orders embedded numbers numerically ("2" before "10")."""
+    return [int(part) if part.isdigit() else part.lower() for part in re.split(r'(\d+)', str(text))]
+
+
+def alternate_names(data, subject, lang):
+    """Language-independent alternate names and those of the page language."""
+    names = {str(o) for o in data.objects(subject, SCHEMA.alternateName)
+             if not getattr(o, "language", None) or o.language.lower() == lang}
+    return sorted(names)
+
+
+def code_list_pages(g, data, lang, trans):
+    """Markdown of the chapter on code lists: one section per
+    schema:CategoryCodeSet of the data graph with its description and a table
+    of its codes (IRI, code value, name with alternate names, description)."""
+    lines = []
+    code_lists = sorted(set(data.subjects(RDF.type, SCHEMA.CategoryCodeSet)),
+                        key=lambda cl: (code_list_label(g, data, cl, lang).lower(), str(cl)))
+    for code_list in code_lists:
+        label = sanitize_cell(code_list_label(g, data, code_list, lang))
+        slug = code_list_slug(code_list)
+        lines.append(f"## {label} {{#sec-{slug}}}")
+        lines.append("")
+        description = get_localized_value(data, code_list, [SCHEMA.description], lang)
+        if description:
+            lines.append(sanitize_cell(description))
+            lines.append("")
+        codes = set(data.objects(code_list, SCHEMA.hasCategoryCode)) | set(data.subjects(SCHEMA.inCodeSet, code_list))
+        rows = []
+        for item in sorted(codes, key=lambda c: (natural_key(data.value(c, SCHEMA.codeValue) or ""), str(c))):
+            value = data.value(item, SCHEMA.codeValue)
+            name = get_localized_value(data, item, [SCHEMA.name], lang) or format_uri(g, item)
+            alternates = alternate_names(data, item, lang)
+            if alternates:
+                name += f" ({', '.join(alternates)})"
+            rows.append([qname_link(g, item),
+                         code(value) if value is not None else "",
+                         sanitize_cell(name),
+                         sanitize_cell(get_localized_value(data, item, [SCHEMA.description], lang) or "")])
+        lines.extend(build_grid_table([trans['cl_iri'], trans['cl_code'], trans['cl_name'], trans['cl_description']],
+                                      rows, [20, 10, 30, 50]))
+        lines.append("")
+        # explicit widths: the IRI links make the ASCII column wider than it should render
+        lines.append(f": {trans['cl_caption'].format(name=label)} {{#tbl-{slug} tbl-colwidths=\"[18,10,30,42]\"}}")
+        lines.append("")
+    return lines
 
 
 def used_namespaces(g, shapes):
@@ -470,14 +652,14 @@ def main():
     parser.add_argument("-d", "--docs_dir", required=True, help="Docs directory containing language subdirectories")
     parser.add_argument("-p", "--prefixes", required=False, help="Prefix file (.ttl) to override QNames")
     parser.add_argument("-g", "--graph", required=False, help="Processed data graph (.ttl) for instance statistics")
-    parser.add_argument("-c", "--config", required=False, help="eCH metadata (.yml) with the named graph on LINDAS (ech.graph)")
+    parser.add_argument("-c", "--config", required=False, help="Project configuration (project.yml) with the named graph and the query editor on LINDAS")
     args = parser.parse_args()
 
-    graph_iri = None
+    lindas = {}
     if args.config and Path(args.config).is_file():
         import yaml
         with open(args.config, encoding="utf-8") as f:
-            graph_iri = (yaml.safe_load(f) or {}).get("ech", {}).get("graph")
+            lindas = (yaml.safe_load(f) or {}).get("lindas") or {}
 
     data = None
     if args.graph and Path(args.graph).is_file():
@@ -526,6 +708,7 @@ def main():
         shapes_data = []
         uri_to_slug = {}
         uri_to_label = {}
+        class_to_shape = {}
         
         for s_info in shapes_list:
             shape_uri = s_info['uri']
@@ -546,6 +729,7 @@ def main():
             uri_to_label[shape_uri] = label
             if target_class:
                 uri_to_slug[target_class] = slug
+                class_to_shape[target_class] = shape_uri
                 uri_to_label[target_class] = label
                 
             shapes_data.append({
@@ -619,7 +803,7 @@ def main():
             properties = [(p['path'], p['minCount'] is not None and int(p['minCount']) > 0) for p in enriched_props if p['path'] is not None]
             md_lines.append(f"### {trans['section_overview']} {{#sec-{slug}-overview .unlisted}}")
             md_lines.append("")
-            md_lines.extend(fact_sheet(g, data, shape, target_class, properties, graph_iri, trans))
+            md_lines.extend(fact_sheet(g, data, shape, target_class, properties, lindas, trans))
             md_lines.append("")
 
             if enriched_props:
@@ -657,7 +841,9 @@ def main():
                             return f"{trans['datatypes'][local]} ({qname_link(g, t_uri)})"
                         return qname_link(g, t_uri)
 
-                    primary = next((t for t in [p["node"], p["class"], p["datatype"]] if t), None)
+                    # an inline node shape (blank node, e.g. a code list restriction) is not a type
+                    node = p["node"] if isinstance(p["node"], URIRef) else None
+                    primary = next((t for t in [node, p["class"], p["datatype"]] if t), None)
                     types = [format_type(primary)] if primary else []
 
                     if not types and p["prop"]:
@@ -676,11 +862,51 @@ def main():
                             if t_uri:
                                 types.append(format_type(t_uri))
 
+                    # Values from a code list: "Type: schema:CategoryCode, see code list X",
+                    # or with an sh:in subset "Type: schema:CategoryCode with the following
+                    # selection:" + the values, then "See code list X" on its own line.
                     details = []
+                    code_lists = code_lists_of(g, p["prop"])
+                    allowed = g.value(p["prop"], SH["in"])
+                    see = None
+                    if code_lists:
+                        links = ", ".join(f"[{code_list_label(g, data, cl, lang)}](#sec-{code_list_slug(cl)})" for cl in code_lists)
+                        see = trans['see_code_list'].format(list=links)
+                    # Inline node shapes (sh:node [ sh:property [...] ]): "Type: X with the
+                    # following restrictions:" + one line per nested property shape, named
+                    # after the property of the shape that describes the class, if any.
+                    restrictions = inline_restrictions(g, p["prop"])
+                    shape_of_class = class_to_shape.get(p["class"]) if p["class"] else None
+                    restriction_lines = "\n".join(
+                        describe_restriction(g, nested, trans, data, lang, format_type,
+                                             get_localized_value(g, nested, [SH.name, RDFS.label], lang)
+                                             or (property_name(g, shape_of_class, g.value(nested, SH.path), lang) if shape_of_class else None))
+                        for nested in restrictions)
                     if types:
-                        details.append((trans['type'], f" {trans['or']} ".join(types)))
-                    details.extend(describe_constraints(g, p["prop"], trans))
-                    details_cell = "\n".join(f"- {label}: {value}" for label, value in details)
+                        type_text = f" {trans['or']} ".join(types)
+                        if see and allowed is not None:
+                            # the "see code list" line stays in the type item, as a paragraph after the values
+                            type_text += f" {trans['type_selection']}" + values_list(g, data, rdf_list(g, allowed), lang)
+                            details.append((trans['type'], f"{type_text}\n\n  {see}"))
+                        elif see:
+                            details.append((trans['type'], f"{type_text}, {see[0].lower()}{see[1:]}"))
+                        elif restrictions:
+                            details.append((trans['type'], f"{type_text} {trans['type_restrictions']}\n{restriction_lines}"))
+                            restrictions = []
+                        else:
+                            details.append((trans['type'], type_text))
+                    elif see:
+                        details.append((None, see))
+                    if restrictions:
+                        details.append((trans['restrictions'], "\n" + restriction_lines))
+                    details.extend(describe_constraints(g, p["prop"], trans, data, lang,
+                                                        skip_values=bool(see and types and allowed is not None)))
+                    details_cell = "\n".join(f"- {label}: {value}" if label else f"- {value}" for label, value in details)
+                    if details and "\n  - " in details[0][1]:
+                        # A nested list in the first item: pandoc's Typst writer would put that
+                        # item on the cell's opening line, which breaks Typst's indentation-based
+                        # nesting. A zero-height spacer first makes the list start on its own line.
+                        details_cell = "```{=typst}\n#v(0pt)\n```\n\n" + details_cell
 
                     min_c = str(p["minCount"]) if p["minCount"] else "0"
                     max_c = str(p["maxCount"]) if p["maxCount"] else "*"
@@ -725,6 +951,11 @@ def main():
         ns_lines.append(f"\n: {trans['ns_caption']} {{#tbl-namespaces}}")
         with open(docs_dir / lang / "namespaces.md", "w", encoding="utf-8") as f:
             f.write("\n".join(ns_lines) + "\n")
+
+        # Values of the code lists (schema:CategoryCodeSet) of the data graph
+        cl_lines = code_list_pages(g, data, lang, trans) if data is not None else []
+        with open(docs_dir / lang / "codelists.md", "w", encoding="utf-8") as f:
+            f.write("\n".join(cl_lines))
 
 if __name__ == "__main__":
     main()

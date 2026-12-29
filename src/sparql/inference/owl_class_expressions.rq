@@ -1,0 +1,139 @@
+# OWL rules for the reference taxonomy, as SPARQL updates. The build applies
+# them together with the RDFS rules (rdfs.rq), again and again, until no new
+# triple is derived.
+#
+# Some cultivation types (src/rdf/ontology/cultivationtypes.owl.ttl) are
+# defined by other classes, as an intersection (⊓) or a union (⊔):
+#
+#     cultivationtype:1007 owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) .
+#     cultivationtype:4    owl:unionOf        ( cultivationtype:701 cultivationtype:735 ) .
+#
+# The six rules derive the sub-class relations (⊑) that follow from these
+# definitions and from the disjointness statements. The mappings between the
+# crop lists (src/sparql/processing/) follow the sub-class relations, so
+# without the rules every mapping that runs through a defined class is lost.
+#
+# This is not an OWL reasoner. The rules cover what the taxonomy uses: named
+# classes, intersections and unions of named classes, and disjointness. Any
+# other class expression needs a new rule; tests/test_taxonomy.py shows on a
+# small example what is derived and what is not.
+
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# 1. Transitivity
+#
+#     A ⊑ B, B ⊑ C   →   A ⊑ C
+#
+# Afterwards every super-class of a class is stated directly, however far up,
+# so the other rules need no property paths. The indirect relations are
+# removed again after inference (processing/01_direct_subclasses.rq).
+INSERT { ?sub rdfs:subClassOf ?super }
+WHERE  {
+  ?sub rdfs:subClassOf ?class .
+  ?class rdfs:subClassOf ?super .
+  FILTER(isIRI(?sub) && isIRI(?class) && isIRI(?super))
+  FILTER(?sub != ?class && ?class != ?super && ?sub != ?super)
+} ;
+
+# 2. An intersection is a sub-class of each operand
+#
+#     X = A ⊓ B   →   X ⊑ A, X ⊑ B
+INSERT { ?class rdfs:subClassOf ?operand }
+WHERE  {
+  ?class owl:intersectionOf/rdf:rest*/rdf:first ?operand .
+  FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
+} ;
+
+# 3. Each operand of a union is a sub-class of the union
+#
+#     X = A ⊔ B   →   A ⊑ X, B ⊑ X
+INSERT { ?operand rdfs:subClassOf ?class }
+WHERE  {
+  ?class owl:unionOf/rdf:rest*/rdf:first ?operand .
+  FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
+} ;
+
+# 4. A class below every operand of an intersection is below the intersection
+#
+#     X = A ⊓ B, S ⊑ A, S ⊑ B   →   S ⊑ X
+#
+# "No operand that ?sub is not a sub-class of" is the double FILTER NOT EXISTS.
+INSERT { ?sub rdfs:subClassOf ?class }
+WHERE  {
+  ?class owl:intersectionOf ?operands .
+  ?operands rdf:first ?first .
+  ?sub rdfs:subClassOf? ?first .
+  FILTER(isIRI(?class) && isIRI(?sub) && ?sub != ?class)
+  FILTER NOT EXISTS {
+    ?operands rdf:rest*/rdf:first ?operand .
+    FILTER NOT EXISTS { ?sub rdfs:subClassOf? ?operand }
+  }
+} ;
+
+# 5. What holds for every operand of a union holds for the union
+#
+#     X ⊑ A ⊔ B, A ⊑ C, B ⊑ C   →   X ⊑ C
+#
+# X is the union itself or one of its sub-classes; the union may be anonymous.
+INSERT { ?class rdfs:subClassOf ?super }
+WHERE  {
+  ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+  ?operands rdf:first ?first .
+  ?first rdfs:subClassOf ?super .
+  FILTER(isIRI(?class) && isIRI(?super) && ?super != ?class)
+  FILTER NOT EXISTS {
+    ?operands rdf:rest*/rdf:first ?operand .
+    FILTER NOT EXISTS { ?operand rdfs:subClassOf? ?super }
+  }
+} ;
+
+# 6. Exclusion: the only operand of a union that is not ruled out
+#
+#     X ⊑ A ⊔ B ⊔ C, X disjoint with B and with C   →   X ⊑ A
+#
+# Example: 'Spargel' is 'Gemüsebau', which is a union of 'Freilandgemüse', 'Gemüse
+# in geschütztem Anbau' and others. 'Spargel' is also a Dauerkultur, and
+# 'Dauerkulturen' are disjoint with 'geschützter Anbau'. Once every other operand
+# is ruled out like this, 'Spargel' must be 'Freilandgemüse'.
+#
+# The query, from the outside in:
+#   - take each class X below a union and each operand of it as a candidate;
+#   - MINUS: drop the candidates that X is disjoint with. Disjointness is
+#     inherited: it is enough that a super-class of X and a super-class of
+#     the candidate are stated as disjoint;
+#   - HAVING: go on only if exactly one candidate is left (SAMPLE picks it);
+#   - innermost SELECT: all stated pairs of disjoint classes, from
+#     owl:disjointWith and owl:AllDisjointClasses.
+#
+# With two or more candidates left, nothing is derived.
+INSERT { ?class rdfs:subClassOf ?operand }
+WHERE  {
+  {
+    SELECT ?class ?operands (SAMPLE(?open) AS ?operand)
+    WHERE {
+      ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+      ?operands rdf:rest*/rdf:first ?open .
+      MINUS {
+        ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+        ?operands rdf:rest*/rdf:first ?open .
+        ?class rdfs:subClassOf? ?a .
+        ?open rdfs:subClassOf? ?b .
+        {
+          SELECT DISTINCT ?a ?b
+          WHERE {
+            { ?a owl:disjointWith|^owl:disjointWith ?b }
+            UNION
+            { ?group owl:members ?members .
+              ?members rdf:rest*/rdf:first ?a ; rdf:rest*/rdf:first ?b .
+              FILTER(?a != ?b) }
+          }
+        }
+      }
+    }
+    GROUP BY ?class ?operands
+    HAVING(COUNT(?open) = 1)
+  }
+  FILTER(isIRI(?class) && isIRI(?operand) && ?operand != ?class)
+}

@@ -2,7 +2,7 @@
 
 // eCH look for the Quarto website: Noto Sans, eCH red for links, a dark
 // header, plain headings and PDF-like tables. The colours below are the light
-// theme; docs/assets/ech_dark.scss overrides them for the dark theme.
+// theme; docs/_extensions/ech/ech_dark.scss overrides them for the dark theme.
 
 $ech-red: #d00d28;
 $ech-text: #212529 !default;      // headings and title
@@ -27,7 +27,7 @@ $navbar-fg: #dee2e6 !default;     // header text; the logo takes this colour
 $toc-font-size: 0.9rem;
 $grid-margin-width: 375px;
 
-// The eCH mark (docs/assets/ech.svg) as a single-colour data URI.
+// The eCH mark (docs/_extensions/ech/ech.svg) as a single-colour data URI.
 @function ech-logo($color) {
   $hex: str-slice(inspect($color), 2);
   @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 272 120' fill='%23#{$hex}'%3E%3Cpath d='M69.28,30.747c-2.25,11.561-8.671,21.692-19.271,30.392C39.9,69.346,29.927,73.442,20.075,73.442c-5.239,0-9.547-1.433-12.915-4.3c-3.993-3.363-5.987-8.092-5.987-14.2c0-12.959,5.715-25.229,17.143-36.821C29.747,6.537,41.895,0.741,54.76,0.741c9.865,0,14.739,4.875,14.618,14.61L17.477,30.826c-1.019,4.603-1.524,7.899-1.524,9.887c0,5.102,1.746,9.014,5.24,11.748c2.863,2.366,6.479,3.549,10.85,3.549c7.111,0,13.787-2.373,20.023-7.112c6.236-4.742,11.036-11.041,14.409-18.9L69.28,30.747zM52.251,15.573c0.127-5.93-2.684-8.898-8.422-8.898c-4.867,0-9.793,2.013-14.778,6.029c-4.99,4.017-8.483,8.786-10.479,14.304l33.68-10.299V15.573z'/%3E%3Cpath d='M148.519,62.938c-1.795-12.929-12.449-20.59-27.533-20.59c-16.519,0-28.849,11.014-28.849,33.277c0,17.836,12.33,30.166,30.046,30.166c18.675,0,24.898-12.688,26.336-21.666h19.392c-2.514,16.997-13.646,35.072-48.839,35.072c-30.884,0-45.608-21.066-45.608-45.128c0-24.061,14.125-45.129,47.762-45.129c29.447,0,44.771,15.562,46.685,33.998H148.519z'/%3E%3Cpath d='M182.395,31.334h17.955v33.279h53.028V31.334h17.957v85.47h-17.957V78.021H200.35v38.784h-17.955V31.334z'/%3E%3C/svg%3E");
@@ -173,7 +173,7 @@ $grid-margin-width: 375px;
 }
 
 // Captions: body colour, slightly smaller; the prefix is set in bold by
-// docs/assets/ech_captions.lua.
+// docs/_extensions/ech/ech_captions.lua.
 #quarto-content .quarto-float-caption,
 #quarto-content figcaption,
 #quarto-content caption {
@@ -286,4 +286,11 @@ $grid-margin-width: 375px;
 }
 #TOC li:has(> a[href^="#sec-appendix"]) {
   display: none;
+}
+
+// Figures of code chunks: Jupyter sets their width and height, so they do not
+// get the class img-fluid; scale them down on narrow screens all the same.
+.cell-output-display img.figure-img {
+  max-width: 100%;
+  height: auto;
 }

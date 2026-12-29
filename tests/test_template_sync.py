@@ -12,22 +12,29 @@ import pytest
 REPO = "blw-ofag-ufag/semantic-web-template"
 PATTERNS = [
     "tests/*.py",
-    "docs/assets/*.xml",
-    "docs/assets/*.typ",
-    "docs/assets/*.lua",
-    "docs/assets/*.yml",
-    "docs/assets/*.html",
-    "docs/assets/*.scss",
-    "docs/assets/*.svg",
-    "docs/assets/*.csl",
+    "docs/_extensions/ech/*.xml",
+    "docs/_extensions/ech/*.typ",
+    "docs/_extensions/ech/*.lua",
+    "docs/_extensions/ech/*.yml",
+    "docs/_extensions/ech/*.html",
+    "docs/_extensions/ech/*.scss",
+    "docs/_extensions/ech/*.mplstyle",
+    "docs/_extensions/ech/*.svg",
+    "docs/_extensions/ech/*.csl",
+    "docs/_extensions/ech/plantuml/*",
+    "docs/_extensions/ech/sparql/*",
     "LICENSE.md",
     ".gitattributes",
     "src/python/utils/*.py",
-    "src/r/utils/*.R",
     "src/rdf/shapes/glossary.shacl.ttl",
+    "src/rdf/shapes/codelist.shacl.ttl",
     ".github/workflows/ci.yml",
-    ".github/CONTRIBUTING.md"
+    ".github/CONTRIBUTING.md",
+    ".github/pull_request_template.md"
 ]
+
+# Both tests ask the GitHub API; `make check` leaves them out.
+pytestmark = pytest.mark.network
 
 def test_sync_with_template(pytestconfig):
     """

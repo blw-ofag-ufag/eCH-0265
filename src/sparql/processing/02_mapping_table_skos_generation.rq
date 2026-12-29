@@ -1,14 +1,17 @@
-# This SPARQL update query cross-references agricultural crops across the
-# concept schemes of the different systems and materialises their
-# relationships according to SKOS. Every crop points to at most one
-# cultivation type of the reference taxonomy (eCH-0265:exactMatch); the
-# SKOS mappings between crops of different schemes are derived from these
-# pointers and the subclass hierarchy of the cultivation types.
+# Derives the SKOS mappings between the crops of the different lists
+# (concept schemes) from the reference taxonomy.
 #
-# Precedence per target scheme: a crop only receives skos:broadMatch links
-# into a scheme if it has no skos:exactMatch there, and it only receives
-# skos:narrowMatch links into a scheme if it has neither an exact nor a
-# broad match there.
+# Every crop points to at most one cultivation type (eCH-0265:exactMatch).
+# Two crops of different lists are compared through their cultivation types:
+#
+#     same cultivation type                      →   skos:exactMatch
+#     the target's type is a super-class         →   skos:broadMatch
+#     the target's type is a sub-class           →   skos:narrowMatch
+#
+# Only the best kind of match is kept per target list: broad matches only
+# where the crop has no exact match in that list, narrow matches only where
+# it has neither. The three steps therefore run in this order, and step 3
+# reads the matches that steps 1 and 2 inserted.
 
 PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -25,8 +28,8 @@ WHERE {
   ?s eCH-0265:exactMatch / ^eCH-0265:exactMatch ?t .
 };
 
-# 2. BROAD MATCH: the target's cultivation type is a superclass of the
-#    source's cultivation type, and no exact match into the target scheme exists
+# 2. BROAD MATCH: the target's cultivation type is a super-class of the
+#    source's, and the source has no exact match in the target scheme
 INSERT {
   ?s skos:broadMatch ?t .
 }
@@ -41,9 +44,9 @@ WHERE {
   }
 };
 
-# 3. NARROW MATCH: the target's cultivation type is a subclass of the
-#    source's cultivation type, and neither an exact nor a broad match into
-#    the target scheme exists
+# 3. NARROW MATCH: the target's cultivation type is a sub-class of the
+#    source's, and the source has neither an exact nor a broad match in the
+#    target scheme
 INSERT {
   ?s skos:narrowMatch ?t .
 }
@@ -53,11 +56,11 @@ WHERE {
   FILTER(?s_scheme != ?t_scheme)
   ?s eCH-0265:exactMatch / ^rdfs:subClassOf+ / ^eCH-0265:exactMatch ?t .
   FILTER NOT EXISTS {
-    ?s eCH-0265:exactMatch / ^eCH-0265:exactMatch ?exact .
+    ?s skos:exactMatch ?exact .
     ?exact skos:inScheme ?t_scheme .
   }
   FILTER NOT EXISTS {
-    ?s eCH-0265:exactMatch / rdfs:subClassOf+ / ^eCH-0265:exactMatch ?broad .
+    ?s skos:broadMatch ?broad .
     ?broad skos:inScheme ?t_scheme .
   }
 }
