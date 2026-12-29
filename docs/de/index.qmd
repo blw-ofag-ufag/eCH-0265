@@ -477,8 +477,8 @@ Einzelne Kulturen ohne entsprechenden Nutzungstyp, etwa reine Bilanzpositionen d
 
 ## Ableitung der Beziehungen zwischen den Bereichen {#sec-mapping-derivation}
 
-Aus den Verweisen auf die Referenztaxonomie werden die Beziehungen zwischen den Kulturen verschiedener Bereiche abgeleitet (@fig-mapping-derivation).
-Verwendet werden drei @skos Mapping-Beziehungen:
+Aus den Verweisen auf die Referenztaxonomie werden die Beziehungen zwischen den Kulturen abgeleitet (@fig-mapping-derivation).
+Verwendet werden drei Mapping-Beziehungen nach @skos:
 
 - `skos:exactMatch`: Zwei Kulturen verweisen auf denselben Nutzungstyp; sie bedeuten dasselbe.
 - `skos:broadMatch`: Der Nutzungstyp der Kultur im Quellsystem ist ein Unterbegriff des Nutzungstyps der Kultur im Zielsystem; die Kultur im Zielsystem ist allgemeiner.
