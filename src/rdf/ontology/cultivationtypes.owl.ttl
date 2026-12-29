@@ -534,6 +534,7 @@ cultivationtype:77 a eCH-0265:CultivationType ;
         "Fallow"@en,
         "Jachère"@fr,
         "Maggese"@it ;
+    schema:description """Ackerfläche, die für eine oder mehrere Vegetationsperioden aus der Produktion genommen wird und in der Fruchtfolge bleibt, etwa als angesäte Bunt- oder Rotationsbrache. Brachen zählen zur offenen Ackerfläche (Art. 18 Abs. 2 LBV). Im Unterschied zum "Brachland" wird die Fläche danach wieder ackerbaulich genutzt."""@de ;
     rdfs:subClassOf cultivationtype:582 .
 
 cultivationtype:79 a eCH-0265:CultivationType ;
@@ -1919,6 +1920,7 @@ cultivationtype:322 a eCH-0265:CultivationType ;
         "Uncultivated land"@en,
         "Friche"@fr,
         "Terreno incolto"@it ;
+    schema:description "Land, das dauerhaft weder landwirtschaftlich noch gärtnerisch oder forstlich genutzt wird und zu keiner Fruchtfolge gehört, etwa aufgegebene oder sich selbst überlassene Flächen. Das Pflanzenschutzmittelverzeichnis führt es unter dem Nichtkulturland. Solche Flächen zählen nicht zur landwirtschaftlichen Nutzfläche, weil ihre Hauptzweckbestimmung nicht die landwirtschaftliche Nutzung ist (Art. 16 Abs. 1 Bst. a LBV). Im Unterschied zur Brache ist keine erneute ackerbauliche Nutzung vorgesehen."@de ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:323 a eCH-0265:CultivationType ;
