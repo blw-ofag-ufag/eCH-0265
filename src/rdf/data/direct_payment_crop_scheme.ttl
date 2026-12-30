@@ -54,6 +54,9 @@ dp:1 a eCH-0265:DirectPaymentAreaCategory ;
     schema:name "Ackerfläche"@de,
         "Terres cultivées"@fr,
         "Superficie coltiva"@it ;
+    schema:description "Als Ackerfläche gilt die Fläche, welche in eine Fruchtfolge einbezogen ist. Sie setzt sich aus der offenen Ackerfläche und den Kunstwiesen zusammen (Art. 18 Abs. 1 LBV)."@de,
+        "Par terres assolées, on entend les terres soumises à la rotation culturale (assolement). Elles se composent des terres ouvertes et des prairies temporaires (art. 18, al. 1, OTerm)."@fr,
+        "Per superficie coltiva s’intende la superficie sottoposta a rotazione. È composta dalla superficie coltiva aperta e dai prati temporanei (art. 18 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:1 .
@@ -86,18 +89,28 @@ dp:13 a eCH-0265:DirectPaymentAreaCategory ;
     schema:name "Sömmerungsfläche"@de,
         "Surface d’estivage"@fr,
         "Superfici d’estivazione"@it ;
+    schema:description "Als Sömmerungsfläche gelten: a. die Gemeinschaftsweiden; b. die Sömmerungsweiden; c. die Heuwiesen, deren Ertrag für die Zufütterung während der Sömmerung verwendet wird (Art. 24 Abs. 1 LBV)."@de,
+        "Par surfaces d’estivage, on entend: a. les pâturages communautaires; b. les pâturages d’estivage; c. les prairies de fauche dont l’herbe récoltée sert à l’affouragement durant l’estivage (art. 24, al. 1, OTerm)."@fr,
+        "Per superficie d’estivazione si intendono: a. i pascoli comunitari; b. i pascoli d’estivazione; c. i prati da sfalcio il cui raccolto serve al foraggiamento degli animali durante l’estivazione (art. 24 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:13 .
 
 dp:20 a eCH-0265:DirectPaymentAreaCategory ;
-    schema:name "Einzelelemente"@de ;
+    schema:name "Andere Elemente"@de,
+        "Autres éléments"@fr,
+        "Altri elementi"@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:20 .
 
 dp:21 a eCH-0265:DirectPaymentAreaCategory ;
-    schema:name "Dauergrünfläche"@de ;
+    schema:name "Dauergrünfläche"@de,
+        "Surfaces herbagères permanentes"@fr,
+        "Superficie permanentemente inerbita"@it ;
+    schema:description "Als Dauergrünfläche gilt die mit Gräsern und Kräutern bewachsene Fläche ausserhalb der Sömmerungsflächen. Sie besteht seit mehr als sechs Jahren als Dauerwiese oder als Dauerweide (Art. 19 Abs. 1 LBV)."@de,
+        "Par surfaces herbagères permanentes, on entend les surfaces couvertes de graminées et d’herbacées qui sont situées en dehors des surfaces d’estivage. Elles existent sous la forme de prairies ou de pâturages depuis plus de six ans (art. 19, al. 1, OTerm)."@fr,
+        "Per superficie permanentemente inerbita s’intende la superficie coperta di graminacee ed erbacee situata al di fuori delle superfici d’estivazione. Essa esiste da oltre sei anni come prato permanente o pascolo permanente (art. 19 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:21 .
@@ -969,6 +982,9 @@ dp:601 a eCH-0265:DirectPaymentCrop ;
     schema:name "Kunstwiesen (ohne Weiden)"@de,
         "Prairies artificielles (sans les pâturages)"@fr,
         "Prati temporanei (senza pascoli)"@it ;
+    schema:description "Als Kunstwiese gilt die als Wiese angesäte Fläche, die innerhalb einer Fruchtfolge während mindestens einer Vegetationsperiode bewirtschaftet wird (Art. 18 Abs. 3 LBV)."@de,
+        "Par prairies temporaires, on entend les prairies ensemencées qui sont exploitées pendant un cycle de végétation au moins dans le cadre de l’assolement (art. 18, al. 3, OTerm)."@fr,
+        "Per prato temporaneo s’intende la superficie seminata a prato che nell’ambito di una rotazione viene sfruttata durante almeno un ciclo vegetativo (art. 18 cpv. 3 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:1 ;
@@ -1039,6 +1055,9 @@ dp:618 a eCH-0265:DirectPaymentCrop ;
     schema:name "Waldweiden (ohne bewaldete Fläche)"@de,
         "Pâturages boisés (sans surfaces boisées)"@fr,
         "Pascoli boschivi (senza i boschi)"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:21 ;
@@ -1090,6 +1109,9 @@ dp:625 a eCH-0265:DirectPaymentCrop ;
     schema:name "Waldweiden (ohne bewaldete Fläche)"@de,
         "Pâturages boisés (sans surfaces boisées)"@fr,
         "Pascoli boschivi (senza i boschi)"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     schema:validFrom "2009-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:21 ;
@@ -1448,6 +1470,9 @@ dp:736 a eCH-0265:DirectPaymentCrop ;
     schema:name "Mehrjährige Nutzgehölze"@de,
         "Buissons de production pluriannuels"@fr,
         "Boschetti utili pluriennali"@it ;
+    schema:description "Als mehrjährige Nutzgehölze gelten auf der landwirtschaftlichen Nutzfläche angelegte geschlossene Gehölzstreifen aus Sträuchern und allenfalls einzelnen Bäumen: a. die mindestens ein und höchstens sechs Meter breit sind; b. deren Abstand zum nächsten Gehölzstreifen auf der Längsseite mindestens zehn Meter beträgt; und c. die genutzt werden: 1. zur Gewinnung von Produkten zur menschlichen Ernährung, 2. zur Fütterung oder zum Schutz der Tiere, oder 3. zur Produktion von Grünschnitzeln (Art. 22 Abs. 3 LBV)."@de,
+        "Par buissons de production pluriannuels, on entend des bandes boisées fermées mises en place sur la surface agricole utile et composées de buissons et éventuellement d’arbres isolés: a. qui mesurent au moins un et au plus six mètres de largeur; b. dont la distance par rapport à la bande boisée la plus proche sur le côté longitudinal est d’au moins dix mètres, et c. qui sont utilisées pour: 1. produire des denrées destinées à l’alimentation humaine, 2. nourrir ou protéger les animaux, ou 3. produire du bois raméal fragmenté (art. 22, al. 3, OTerm)."@fr,
+        "Per boschetti utili pluriennali s’intendono le strisce di boschetti compatte, predisposte sulla superficie agricola utile, composte di arbusti ed eventualmente di singoli alberi: a. larghe almeno 1 e al massimo 6 metri; b. la cui distanza dalla striscia di boschetti più vicina sul lato lungo è di almeno 10 metri; c. utilizzate per: 1. ottenere prodotti per l’alimentazione umana, 2. l’alimentazione o la protezione degli animali, o 3. la produzione di cippato di ramaglie fresche (art. 22 cpv. 3 OTerm)."@it ;
     schema:validFrom "2027-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:736 .
@@ -1888,6 +1913,9 @@ dp:930 a eCH-0265:DirectPaymentCrop ;
     schema:name "Sömmerungsweiden"@de,
         "Pâturages d'estivage"@fr,
         "Pascoli d'estivazione"@it ;
+    schema:description "Als Sömmerungsweiden gelten die Flächen mit ausschliesslicher Weidenutzung, die der Sömmerung von Tieren dienen und die zu einem Sömmerungsbetrieb gehören (Art. 26 LBV)."@de,
+        "Par pâturages d’estivage, on entend les surfaces utilisées exclusivement pour le pacage qui servent à estiver les animaux et qui font partie d’une exploitation d’estivage (art. 26 OTerm)."@fr,
+        "Per pascoli d’estivazione s’intendono le superfici destinate esclusivamente al pascolo, che servono all’estivazione di animali e fanno parte di un’azienda d’estivazione (art. 26 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:13 ;
@@ -1908,6 +1936,9 @@ dp:933 a eCH-0265:DirectPaymentCrop ;
     schema:name "Gemeinschaftsweiden"@de,
         "Pâturages communautaires"@fr,
         "Pascoli comunitari"@it ;
+    schema:description "Gemeinschaftsweiden sind Flächen im Eigentum von öffentlich-rechtlichen oder privat-rechtlichen Körperschaften, die traditionell von verschiedenen Tierhaltern oder Tierhalterinnen gemeinsam als Weide genutzt werden und die zu einem Gemeinschaftsweidebetrieb gehören (Art. 25 LBV)."@de,
+        "Par pâturages communautaires, on entend les surfaces appartenant à une collectivité de droit public ou de droit privé, exploitées traditionnellement en commun comme pâturages par des détenteurs de bétail, qui font partie d’une exploitation de pâturages communautaires (art. 25 OTerm)."@fr,
+        "I pascoli comunitari sono superfici appartenenti a collettività di diritto pubblico o privato tradizionalmente sfruttate in comune come pascolo da diversi detentori di animali, che fanno parte di un’azienda con pascoli comunitari (art. 25 OTerm)."@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:13 ;
