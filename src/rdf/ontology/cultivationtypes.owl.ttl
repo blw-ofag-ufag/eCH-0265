@@ -4237,7 +4237,8 @@ cultivationtype:1030 a eCH-0265:CultivationType ;
         "Whole-crop cereal silage without legumes"@en,
         "Céréales ensilées sans légumineuses"@fr,
         "Cereali insilati senza leguminose"@it ;
-    rdfs:subClassOf cultivationtype:543 .
+    rdfs:subClassOf cultivationtype:543 ;
+    owl:disjointWith cultivationtype:1031 .
 
 cultivationtype:1031 a eCH-0265:CultivationType ;
     schema:name "Getreide-Silage mit Leguminosen"@de,
