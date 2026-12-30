@@ -883,18 +883,28 @@ Die Standards enthalten die entsprechenden Hinweise auf Rechte Dritter.
 
 # Anhang B – Mitwirkung und Prüfung {#sec-appendix-b .appendix .unnumbered}
 
-| Name                           | Organisation                      |
-|:-------------------------------|:----------------------------------|
-| Youssef Arrine                 | Bundesamt für Landwirtschaft      |
-| Marc Beringer                  | Bundesamt für Landwirtschaft      |
-| Numa Courvoisier               | Bundesamt für Landwirtschaft      |
-| Ursina Hutter                  | Bundesamt für Landwirtschaft      |
-| Damian Oswald                  | Bundesamt für Landwirtschaft      |
-| Jonas Plattner                 | Bundesamt für Landwirtschaft      |
-| Lea Stauber                    | Bundesamt für Landwirtschaft      |
-| Christian Wilda                | Bundesamt für Landwirtschaft      |
+| Name                           | Organisation                                                   |
+|:-------------------------------|:---------------------------------------------------------------|
+| Youssef Arrine                 | Bundesamt für Landwirtschaft                                   |
+| Florian Bachmann               | Kanton Thurgau, Swiss Future Farm                              |
+| Marc Beringer                  | Bundesamt für Landwirtschaft                                   |
+| Numa Courvoisier               | Bundesamt für Landwirtschaft                                   |
+| Lorenz Eugster                 | Kanton Solothurn                                               |
+| Romedi Filli                   | Kanton Schaffhausen                                            |
+| Urs Galliker                   | Barto AG                                                       |
+| Eveline Goff                   | Schweizerische Zentralstelle für Gemüsebau und Spezialkulturen |
+| Peggy Catherine Hayoz          | Kanton Fribourg                                                |
+| Ursina Hutter                  | Bundesamt für Landwirtschaft                                   |
+| Damian Oswald                  | Bundesamt für Landwirtschaft                                   |
+| Jonas Plattner                 | Bundesamt für Landwirtschaft                                   |
+| Michael Schüpbach              | Bundesamt für Landwirtschaft                                   |
+| Lea Stauber                    | Bundesamt für Landwirtschaft                                   |
+| Andreas Tschopp                | Bison Schweiz AG                                               |
+| Raphael Uhlmann                | Bison Schweiz AG                                               |
+| Andreas Weber                  | Modan Software AG                                              |
+| Christian Wilda                | Bundesamt für Landwirtschaft                                   |
 
-: Autoren und Revision {#tbl-authors tbl-colwidths="[50,50]"}
+: Liste der Personen, welche an diesem Hilfsmittel und in der Arbeitsgruppe mitgewirkt haben. {#tbl-authors tbl-colwidths="[50,50]"}
 
 # Anhang C – Abkürzungen und Glossar {#sec-appendix-c .appendix .unnumbered}
 
