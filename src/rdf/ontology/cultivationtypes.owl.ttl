@@ -291,7 +291,7 @@ cultivationtype:28 a eCH-0265:CultivationType ;
         "Aronie noire"@fr,
         "Aronia nera"@it ;
     schema:alternateName "Aronia"@de ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:30 a eCH-0265:CultivationType ;
     schema:name "Rosskastanie"@de,
@@ -379,7 +379,7 @@ cultivationtype:43 a eCH-0265:CultivationType ;
         "Jostaberry"@en,
         "Josta"@fr,
         "Josta"@it ;
-    rdfs:subClassOf cultivationtype:131, cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:131, cultivationtype:1321 .
 
 cultivationtype:45 a eCH-0265:CultivationType ;
     schema:name "Fichte"@de,
@@ -575,7 +575,7 @@ cultivationtype:80 a eCH-0265:CultivationType ;
         "Black mulberry"@en,
         "Mûrier noir"@fr,
         "Moro nero"@it ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:81 a eCH-0265:CultivationType ;
     schema:name "Kopfkohle"@de,
@@ -646,7 +646,7 @@ cultivationtype:91 a eCH-0265:CultivationType ;
         "Common rock pear"@en,
         "Amélavier commun"@fr,
         "Pero corvino"@it ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:92 a eCH-0265:CultivationType ;
     schema:name "Schwarzwurzel"@de,
@@ -660,7 +660,7 @@ cultivationtype:93 a eCH-0265:CultivationType ;
         "Sea buckthorn"@en,
         "Argousier"@fr,
         "Olivello spinoso"@it ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:94 a eCH-0265:CultivationType ;
     schema:name "Sellerie"@de,
@@ -947,7 +947,7 @@ cultivationtype:140 a eCH-0265:CultivationType ;
         "Caprifoglio turchino"@it ;
     schema:alternateName "Maibeere"@de,
         "Haskap-Beere"@de ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:141 a eCH-0265:CultivationType ;
     schema:name "Endivien und Blattzichorien"@de,
@@ -1147,7 +1147,7 @@ cultivationtype:174 a eCH-0265:CultivationType ;
     schema:description "Nur Bestände/Sorten zur Gewinnung von essbaren Beeren."@de,
         "Uniquement les variétés/cultures destinées à la consommation des baies."@fr,
         "Solo varietà/colture destinate al consumo delle bacche."@it ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:175 a eCH-0265:CultivationType ;
     schema:name "Nachtschattengewächse"@de,
@@ -1649,7 +1649,7 @@ cultivationtype:267 a eCH-0265:CultivationType ;
         "Baies de Goji"@fr,
         "Bacche di Goji"@it ;
     schema:alternateName "Wolfberry"@en ;
-    rdfs:subClassOf cultivationtype:1158 .
+    rdfs:subClassOf cultivationtype:1321 .
 
 cultivationtype:268 a eCH-0265:CultivationType ;
     schema:name "Thymian"@de,
@@ -4346,14 +4346,14 @@ cultivationtype:1047 a eCH-0265:CultivationType ;
         "Early planted leek"@en,
         "Poireau plantation précoce"@fr, 
         "Porro piantagione precoce"@it ;
-    rdfs:subClassOf cultivationtype:188 .
+    rdfs:subClassOf cultivationtype:323 .
 
 cultivationtype:1048 a eCH-0265:CultivationType ;
     schema:name "Lauch spät gepflanzt"@de, 
         "Late planted leek"@en,
         "Poireau plantation tardive"@fr, 
         "Porro piantagione tardiva"@it ;
-    rdfs:subClassOf cultivationtype:188 .
+    rdfs:subClassOf cultivationtype:323 .
 
 cultivationtype:1049 a eCH-0265:CultivationType ;
     schema:name "Lauch geschützter Anbau"@de, 
@@ -4367,7 +4367,7 @@ cultivationtype:1050 a eCH-0265:CultivationType ;
         "Leeks sown"@en,
         "Poireau semé"@fr, 
         "Porro seminato"@it ;
-    rdfs:subClassOf cultivationtype:188 .
+    rdfs:subClassOf cultivationtype:323 .
 
 cultivationtype:1051 a eCH-0265:CultivationType ;
     schema:name "Lauch gepflanzt zur Überwinterung"@de,
@@ -5210,7 +5210,10 @@ cultivationtype:1167 a eCH-0265:CultivationType ;
         "Pattypan squash and pumpkins"@en,
         "Pâtisson et courge"@fr,
         "Patisson e zucca"@it ;
-    owl:intersectionOf ( cultivationtype:1093 cultivationtype:24 ) .
+    schema:description "Patisson und Speisekürbisse im Freiland, ohne Zucchetti."@de ;
+    rdfs:subClassOf cultivationtype:1093,
+        cultivationtype:24 ;
+    owl:disjointWith cultivationtype:225 .
 
 cultivationtype:1168 a eCH-0265:CultivationType ;
     schema:name "Zucchetti gesät Sommer und Herbst"@de,
@@ -6037,6 +6040,25 @@ cultivationtype:1319 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:59,
         cultivationtype:545 ;
     owl:disjointWith cultivationtype:1313 .
+
+cultivationtype:1321 a eCH-0265:CultivationType ;
+    schema:name "Übrige alternative Strauchbeeren"@de,
+        "Other alternative shrub berries"@en,
+        "Autres cultures alternatives d'arbustes à baies"@fr,
+        "Altri piccoli frutti arbustivi alternativi"@it ;
+    schema:description "Alternative Strauchbeeren wie Aronia, Goji oder Sanddorn, ohne Schwarzen Holunder und Stachelbeeren."@de ;
+    rdfs:subClassOf cultivationtype:1158 ;
+    owl:disjointWith cultivationtype:161,
+        cultivationtype:298 .
+
+cultivationtype:1322 a eCH-0265:CultivationType ;
+    schema:name "Lauch ohne Angabe des Anbauverfahrens"@de,
+        "Leek without specified cultivation method"@en,
+        "Poireau sans indication du mode de culture"@fr,
+        "Porro senza indicazione del metodo di coltivazione"@it ;
+    schema:description "Freiland-Lauch ohne nähere Angabe zu Pflanzung oder Saat und zum Anbauzeitpunkt."@de ;
+    rdfs:subClassOf cultivationtype:323,
+        cultivationtype:24 .
 
 # ==============================================================================
 # DISJOINTNESS OF POTATO TYPES

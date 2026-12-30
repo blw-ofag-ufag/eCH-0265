@@ -530,7 +530,7 @@ nb:132 a eCH-0265:NutrientBalanceCrop ;
         "Porro"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:323 .
+    eCH-0265:exactMatch cultivationtype:1322 .
 
 nb:133 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2377,7 +2377,7 @@ nb:3 a eCH-0265:NutrientBalanceCrop ;
         "Piccoli frutti arbustivi alternativi (aronia, sambuco, goji,…)"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:PRMCR ;
-    eCH-0265:exactMatch cultivationtype:1158 .
+    eCH-0265:exactMatch cultivationtype:1321 .
 
 nb:30 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
