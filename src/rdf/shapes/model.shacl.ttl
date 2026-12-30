@@ -60,6 +60,14 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
             sh:minCount 1 
         ] ]
     ) ;
+    sh:or (
+        [ sh:property [ sh:path schema:description ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path schema:description ; sh:minCount 4 ] ]
+    ) ;
+    sh:or (
+        [ sh:property [ sh:path skos:definition ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path skos:definition ; sh:minCount 3 ] ]
+    ) ;
     sh:property
     [
         sh:order 1 ;
