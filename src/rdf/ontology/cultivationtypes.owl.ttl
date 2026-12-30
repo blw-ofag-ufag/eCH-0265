@@ -42,7 +42,9 @@ cultivationtype:1 a eCH-0265:CultivationType ;
         "Terres cultivées"@fr,
         "Superficie coltiva"@it ;
     schema:alternateName "Ackerkulturen"@de ;
-    schema:description "Umfasst Flächen, die im Rahmen der Fruchtfolge für den Anbau von einjährigen oder temporären Kulturen genutzt werden."@de ;
+    schema:description "Als Ackerfläche gilt die Fläche, welche in eine Fruchtfolge einbezogen ist. Sie setzt sich aus der offenen Ackerfläche und den Kunstwiesen zusammen (Art. 18 Abs. 1 LBV)."@de,
+        "Par terres assolées, on entend les terres soumises à la rotation culturale (assolement). Elles se composent des terres ouvertes et des prairies temporaires (art. 18, al. 1, OTerm)."@fr,
+        "Per superficie coltiva s’intende la superficie sottoposta a rotazione. È composta dalla superficie coltiva aperta e dai prati temporanei (art. 18 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:2 a eCH-0265:CultivationType ;
@@ -50,7 +52,9 @@ cultivationtype:2 a eCH-0265:CultivationType ;
         "Permanent grasslands"@en,
         "Prairies permanentes"@fr,
         "Prati perenni"@it ;
-    schema:description "Als Dauerwiese gilt die Fläche, die jährlich mindestens ein Mal zur Futtergewinnung gemäht wird."@de ;
+    schema:description "Als Dauerwiese gilt die Fläche, die jährlich mindestens ein Mal zur Futtergewinnung gemäht wird (Art. 19 Abs. 2 LBV)."@de,
+        "Par prairies permanentes, on entend les surfaces qui sont fauchées au moins une fois par an pour la production de fourrages (art. 19, al. 2, OTerm)."@fr,
+        "Per prato permanente s’intende la superficie che viene falciata almeno una volta all’anno per la produzione di foraggio (art. 19 cpv. 2 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:21 .
 
 cultivationtype:3 a eCH-0265:CultivationType ;
@@ -58,7 +62,9 @@ cultivationtype:3 a eCH-0265:CultivationType ;
         "Permanent pastures"@en,
         "Pâturages permanents"@fr,
         "Pascoli perenni"@it ;
-    schema:description "Als Dauerweide gilt die Fläche mit ausschliesslicher Weidenutzung. Verbuschte oder unproduktive Teile einer Weide sind nicht anrechenbar. Anrechenbar sind hingegen die Weideflächen von Waldweiden ausserhalb der Sömmerungsfläche (Art. 19 LBV)."@de ;
+    schema:description "Als Dauerweide gilt die Fläche mit ausschliesslicher Weidenutzung. Verbuschte oder unproduktive Teile einer Weide sind nicht anrechenbar. Anrechenbar sind hingegen die Weideflächen von Waldweiden ausserhalb der Sömmerungsfläche (Art. 19 Abs. 3 LBV)."@de,
+        "Par pâturages permanents, on entend les surfaces servant exclusivement au pacage du bétail. Les parties embroussaillées ou improductives ne sont pas imputables à ces surfaces. En revanche, les surfaces de pâturages boisés servant au pacage sont imputables s’il ne s’agit pas de surfaces d’estivage (art. 19, al. 3, OTerm)."@fr,
+        "Per pascolo permanente s’intende la superficie destinata unicamente al pascolo. Le parti di pascolo ricoperte di cespugli o improduttive non sono computabili. Sono invece computabili le superfici di pascolo dei pascoli boschivi situati al di fuori della superficie d’estivazione (art. 19 cpv. 3 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:21 ;
     owl:disjointWith cultivationtype:2 .
 
@@ -83,6 +89,9 @@ cultivationtype:5 a eCH-0265:CultivationType ;
         "Frutteti"@it ;
     schema:alternateName "Obstbau"@de,
         "Allgemeiner Obstbau"@de ;
+    schema:description "Als Obstanlagen gelten geschlossene Anlagen mit folgenden Pflanzendichten: a. mindestens 300 Bäume je Hektare bei Äpfeln, Birnen, Zwetschgen, Pflaumen, Quitten, Kiwis, Holunder, Kaki, Feigen, Haselnuss, Mandeln und Oliven; b. mindestens 200 Bäume je Hektare bei Aprikosen und Pfirsichen; c. mindestens 100 Bäume je Hektare bei Kirschen, Nussbäumen und Edelkastanien ausserhalb von Selven (Art. 22 Abs. 2 LBV)."@de,
+        "Par cultures fruitières, on entend les vergers de forme compacte comprenant: a. 300 arbres par hectare au moins s’il s’agit de pommiers, de poiriers, de pruniers, de cognassiers, d’arbres à kiwis, de sureaux, d’arbres à kakis, de figuiers, de noisetiers, d’amandiers et d’oliviers; b. 200 arbres par hectare au moins s’il s’agit d’abricotiers et de pêchers; c. 100 arbres par hectare au moins s’il s’agit de cerisiers, de noyers et de châtaigniers isolés hors des châtaigneraies (selves) (art. 22, al. 2, OTerm)."@fr,
+        "Per frutteti s’intendono le colture compatte con una densità di: a. almeno 300 alberi per ettaro in caso di meli, peri, prugni, susini, cotogni, kiwi, sambuchi, cachi, fichi, noccioli, mandorli e ulivi; b. almeno 200 alberi per ettaro in caso di albicocchi e peschi; c. almeno 100 alberi per ettaro in caso di ciliegi, noci e castagni al di fuori delle selve (art. 22 cpv. 2 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:465,
         cultivationtype:467 .
 
@@ -106,9 +115,9 @@ cultivationtype:8 a eCH-0265:CultivationType ;
         "Spreading Areas"@en,
         "Surfaces à litière"@fr,
         "Terreni da strame"@it ;
-    schema:description "Als Streueflächen gelten extensiv genutzte Flächen an Nass- und Feuchtstandorten, die alle ein bis drei Jahre geschnitten werden und deren Ertrag nur ausnahmsweise als Futter auf dem Betrieb verwendet wird."@de,
-        "Par surfaces à litière, on entend les surfaces cultivées d’une manière extensive et situées dans des lieux humides et marécageux, qui sont fauchées une fois par an au plus et tous les trois ans au moins, et dont la récolte n’est utilisée qu’exceptionnellement comme fourrage dans l’exploitation."@fr,
-        "Per terreni da strame s’intendono le superfici sfruttate in modo estensivo in luoghi paludosi e umidi che vengono falciate al massimo una volta all’anno e almeno ogni due o tre anni e il cui raccolto viene utilizzato solo eccezionalmente come foraggio all’interno dell’azienda."@it ;
+    schema:description "Als Streueflächen gelten extensiv genutzte Flächen an Nass- und Feuchtstandorten, die alle ein bis drei Jahre geschnitten werden und deren Ertrag nur ausnahmsweise als Futter auf dem Betrieb verwendet wird (Art. 21 LBV)."@de,
+        "Par surfaces à litière, on entend les surfaces cultivées d’une manière extensive et situées dans des lieux humides et marécageux, qui sont fauchées une fois par an au plus et tous les trois ans au moins, et dont la récolte n’est utilisée qu’exceptionnellement comme fourrage dans l’exploitation (art. 21 OTerm)."@fr,
+        "Per terreni da strame s’intendono le superfici sfruttate in modo estensivo in luoghi paludosi e umidi che vengono falciate al massimo una volta all’anno e almeno ogni due o tre anni e il cui raccolto viene utilizzato solo eccezionalmente come foraggio all’interno dell’azienda (art. 21 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:9 a eCH-0265:CultivationType ;
@@ -116,6 +125,9 @@ cultivationtype:9 a eCH-0265:CultivationType ;
         "Hedgerows field and riparian copses"@en,
         "Haies et bosquets et berges boisées"@fr,
         "Siepi e boschetti campestri e rivieraschi"@it ;
+    schema:description "Als Hecken und Ufergehölze gelten grösstenteils geschlossene, wenige Meter breite Gehölzstreifen, die vorwiegend aus einheimischen und standortgerechten Stauden, Sträuchern und einzelnen Bäumen bestehen. Als Feldgehölze gelten flächig angeordnete Gruppen von einheimischen und standortgerechten Sträuchern und Bäumen (Art. 23 Abs. 1 und 2 LBV)."@de,
+        "Par haies et berges boisées, on entend les bandes boisées touffues, larges de quelques mètres, qui sont composées principalement d’arbustes, de buissons et d’arbres isolés, autochtones et adaptés aux conditions locales. Par bosquets champêtres, on entend des groupes d’arbres et d’arbrisseaux de forme compacte, autochtones et adaptés aux conditions locales (art. 23, al. 1 et 2, OTerm)."@fr,
+        "Per siepi e boschetti rivieraschi s’intendono le strisce boschive in gran parte chiuse, generalmente aventi una larghezza di alcuni metri, composte prevalentemente di arbusti, cespugli e singoli alberi indigeni e adatti alle caratteristiche locali. Per boschetti campestri s’intendono i gruppi di cespugli e alberi di forma compatta, indigeni e adatti alle caratteristiche locali (art. 23 cpv. 1 e 2 OTerm)."@it ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:10 a eCH-0265:CultivationType ;
@@ -137,7 +149,9 @@ cultivationtype:13 a eCH-0265:CultivationType ;
         "Summer grazing area"@en,
         "Surface d’estivage"@fr,
         "Superfici d’estivazione"@it ;
-    schema:description "Als Sömmerungsfläche gelten die Gemeinschaftsweiden, Sömmerungsweiden und Heuwiesen, deren Ertrag für die Zufütterung während der Sömmerung verwendet wird (Art. 24 LBV)."@de ;
+    schema:description "Als Sömmerungsfläche gelten: a. die Gemeinschaftsweiden; b. die Sömmerungsweiden; c. die Heuwiesen, deren Ertrag für die Zufütterung während der Sömmerung verwendet wird (Art. 24 Abs. 1 LBV)."@de,
+        "Par surfaces d’estivage, on entend: a. les pâturages communautaires; b. les pâturages d’estivage; c. les prairies de fauche dont l’herbe récoltée sert à l’affouragement durant l’estivage (art. 24, al. 1, OTerm)."@fr,
+        "Per superficie d’estivazione si intendono: a. i pascoli comunitari; b. i pascoli d’estivazione; c. i prati da sfalcio il cui raccolto serve al foraggiamento degli animali durante l’estivazione (art. 24 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf eCH-0265:Cultivation ;
     owl:disjointWith cultivationtype:21 , cultivationtype:601, cultivationtype:464 .
 
@@ -190,19 +204,22 @@ cultivationtype:19 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:1033 .
 
 cultivationtype:20 a eCH-0265:CultivationType ;
-    schema:name "Einzelelemente"@de,
-        "Individual elements"@en,
-        "Éléments isolés"@fr,
-        "Elementi isolati"@it ;
+    schema:name "Andere Elemente"@de,
+        "Other elements"@en,
+        "Autres éléments"@fr,
+        "Altri elementi"@it ;
+    schema:alternateName "Einzelelemente"@de ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:21 a eCH-0265:CultivationType ;
     schema:name "Dauergrünfläche"@de,
         "Permanent grassland"@en,
-        "Surface herbagère permanente"@fr,
-        "Superficie inerbita permanente"@it ;
+        "Surfaces herbagères permanentes"@fr,
+        "Superficie permanentemente inerbita"@it ;
     schema:alternateName "Dauergrünland"@de ;
-    schema:description "Als Dauergrünfläche gilt die mit Gräsern und Kräutern bewachsene Fläche ausserhalb der Sömmerungsflächen. Sie besteht seit mehr als sechs Jahren als Dauerwiese oder als Dauerweide (Art. 19 LBV)."@de ;
+    schema:description "Als Dauergrünfläche gilt die mit Gräsern und Kräutern bewachsene Fläche ausserhalb der Sömmerungsflächen. Sie besteht seit mehr als sechs Jahren als Dauerwiese oder als Dauerweide (Art. 19 Abs. 1 LBV)."@de,
+        "Par surfaces herbagères permanentes, on entend les surfaces couvertes de graminées et d’herbacées qui sont situées en dehors des surfaces d’estivage. Elles existent sous la forme de prairies ou de pâturages depuis plus de six ans (art. 19, al. 1, OTerm)."@fr,
+        "Per superficie permanentemente inerbita s’intende la superficie coperta di graminacee ed erbacee situata al di fuori delle superfici d’estivazione. Essa esiste da oltre sei anni come prato permanente o pascolo permanente (art. 19 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:114, cultivationtype:464 .
 
 cultivationtype:22 a eCH-0265:CultivationType ;
@@ -756,6 +773,9 @@ cultivationtype:114 a eCH-0265:CultivationType ;
         "Green space"@en,
         "Surfaces herbagères"@fr,
         "Superficie inerbita"@it ;
+    schema:description "Als Grünfläche gelten die Kunstwiese und die Dauergrünfläche (Art. 20 LBV)."@de,
+        "Par surfaces herbagères, on entend les prairies temporaires et les surfaces herbagères permanentes (art. 20 OTerm)."@fr,
+        "Per superficie inerbita s’intende il prato temporaneo e la superficie permanentemente inerbita (art. 20 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:115 a eCH-0265:CultivationType ;
@@ -2199,7 +2219,9 @@ cultivationtype:464 a eCH-0265:CultivationType ;
         "Utilised agricultural area"@en,
         "Surface agricole utile"@fr,
         "Superficie agricola utile"@it ;
-    schema:description "Als landwirtschaftliche Nutzfläche (LN) gilt die einem Betrieb zugeordnete, für den Pflanzenbau genutzte Fläche ohne die Sömmerungsfläche, die dem Bewirtschafter oder der Bewirtschafterin ganzjährig zur Verfügung steht und die ausschliesslich vom Betrieb aus bewirtschaftet wird."@de ;
+    schema:description "Als landwirtschaftliche Nutzfläche (LN) gilt die einem Betrieb zugeordnete, für den Pflanzenbau genutzte Fläche ohne die Sömmerungsfläche, die dem Bewirtschafter oder der Bewirtschafterin ganzjährig zur Verfügung steht und die ausschliesslich vom Betrieb aus bewirtschaftet wird (Art. 14 Abs. 1 LBV)."@de,
+        "Par surface agricole utile (SAU), on entend la superficie d’une exploitation qui est affectée à la production végétale, à l’exclusion des surfaces d’estivage, dont l’exploitant dispose pendant toute l’année et qui est exclusivement exploitée à partir de l’exploitation (art. 14, al. 1, OTerm)."@fr,
+        "Per superficie agricola utile (SAU) s’intende la superficie dipendente da un’azienda, utilizzata per la produzione vegetale, esclusa la superficie d’estivazione che è a disposizione del gestore tutto l’anno e che viene gestita soltanto dall’azienda (art. 14 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf eCH-0265:Cultivation ;
     owl:disjointWith cultivationtype:12 .
 
@@ -2208,7 +2230,9 @@ cultivationtype:465 a eCH-0265:CultivationType ;
         "Speciality crops"@en,
         "Cultures spéciales"@fr,
         "Colture speciali"@it ;
-    schema:description "Als Spezialkulturen gelten Reben, Hopfen, Obstanlagen, Beeren, Gemüse ausser Konservengemüse, Tabak, Heil- und Gewürzpflanzen sowie Pilze."@de ;
+    schema:description "Als Spezialkulturen gelten Reben, Hopfen, Obstanlagen, Beeren, Gemüse ausser Konservengemüse, Tabak, Heil- und Gewürzpflanzen sowie Pilze (Art. 15 Abs. 1 LBV)."@de,
+        "Par cultures spéciales, on entend la vigne, le houblon, les cultures fruitières, les petits fruits, les légumes (hormis les légumes de conserve), le tabac, les plantes médicinales et aromatiques ainsi que les champignons (art. 15, al. 1, OTerm)."@fr,
+        "Per colture speciali s’intendono vigneti, luppolo, frutteti, bacche, verdure, eccetto le verdure per conserve, tabacco, piante medicinali e aromatiche, nonché funghi (art. 15 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:466 a eCH-0265:CultivationType ;
@@ -2224,6 +2248,9 @@ cultivationtype:467 a eCH-0265:CultivationType ;
         "Permanent crops"@en,
         "Cultures pérennes"@fr,
         "Colture permanenti"@it ;
+    schema:description "Als Dauerkulturen gelten: a. Reben; b. Obstanlagen; c. mehrjährige Beerenkulturen; d. mehrjährige Gewürz- und Medizinalpflanzen; e. Hopfen; f. mehrjährige Gemüsekulturen wie Spargel, Rhabarber und Pilze im Freiland; g. gärtnerische Freilandkulturen wie Baumschulen und Forstgärten ausserhalb des Waldareals; h. gepflegte Selven von Edelkastanien mit höchstens 100 Bäumen je Hektare; i. mehrjährige Kulturen wie Christbäume und Chinaschilf (Miscanthus); j. mehrjährige Nutzgehölze (Art. 22 Abs. 1 LBV)."@de,
+        "Par cultures pérennes, on entend: a. les vignes; b. les cultures fruitières; c. les cultures de baies pluriannuelles; d. les plantes aromatiques et médicinales pluriannuelles; e. le houblon; f. les cultures maraîchères pluriannuelles, telles que les asperges, la rhubarbe et les champignons en pleine terre; g. les cultures horticoles de plein champ, telles que les pépinières horticoles et forestières en dehors des zones boisées; h. les châtaigneraies entretenues comptant au maximum 100 arbres par hectare; i. les cultures pluriannuelles, telles que les sapins de Noël et le roseau de Chine (Miscanthus); j. les buissons de production pluriannuels (art. 22, al. 1, OTerm)."@fr,
+        "Per colture perenni s’intendono: a. vigneti; b. frutteti; c. colture pluriennali di bacche; d. piante medicinali e aromatiche pluriennali; e. luppolo; f. colture pluriennali di ortaggi quali asparagi, rabarbaro e funghi in pieno campo; g. colture floriorticole in pieno campo quali vivai e arboreti al di fuori delle superfici boschive; h. selve curate di castagni con al massimo 100 alberi per ettaro; i. colture pluriennali quali alberi di Natale e canne (Miscanthus); j. boschetti utili pluriennali (art. 22 cpv. 1 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:468 a eCH-0265:CultivationType ;
@@ -2323,6 +2350,9 @@ cultivationtype:480 a eCH-0265:CultivationType ;
         "Hay meadows in summer pasturing areas"@en,
         "Prairies de fauche en région d’estivage"@fr,
         "Prati da sfalcio nella regione d’estivazione"@it ;
+    schema:description "Heuwiesen im Sömmerungsgebiet gehören zur Dauergrünfläche, wenn: a. sie jährlich gemäht werden und diese Nutzung auf ununterbrochener, langjähriger Tradition beruht; und b. das geerntete Raufutter zur Winterfütterung auf dem Betrieb verwendet wird (Art. 19 Abs. 5 LBV)."@de,
+        "Les prairies de fauche situées dans la région d’estivage font partie des surfaces herbagères permanentes si: a. elles sont fauchées chaque année et que ce mode d’utilisation répond à une longue tradition ininterrompue, et b. le fourrage grossier récolté est utilisé dans l’exploitation pour l’affouragement d’hiver (art. 19, al. 5, OTerm)."@fr,
+        "I prati da sfalcio nelle regioni d’estivazione fanno parte della superficie permanentemente inerbita se: a. sono falciati annualmente e lo sfruttamento si fonda su una tradizione ininterrotta e pluriennale; e b. il foraggio grezzo raccolto viene utilizzato per il foraggiamento invernale all’interno dell’azienda (art. 19 cpv. 5 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:2 .
 
 cultivationtype:490 a eCH-0265:CultivationType ;
@@ -3086,7 +3116,9 @@ cultivationtype:601 a eCH-0265:CultivationType ;
         "Temporary grassland excluding pastures"@en,
         "Prairies artificielles sans les pâturages"@fr,
         "Prati artificiali senza pascoli"@it ;
-    schema:description "Als Kunstwiese gilt die als Wiese angesäte Fläche, die innerhalb einer Fruchtfolge während mindestens einer Vegetationsperiode bewirtschaftet wird."@de ;
+    schema:description "Als Kunstwiese gilt die als Wiese angesäte Fläche, die innerhalb einer Fruchtfolge während mindestens einer Vegetationsperiode bewirtschaftet wird (Art. 18 Abs. 3 LBV)."@de,
+        "Par prairies temporaires, on entend les prairies ensemencées qui sont exploitées pendant un cycle de végétation au moins dans le cadre de l’assolement (art. 18, al. 3, OTerm)."@fr,
+        "Per prato temporaneo s’intende la superficie seminata a prato che nell’ambito di una rotazione viene sfruttata durante almeno un ciclo vegetativo (art. 18 cpv. 3 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:1, cultivationtype:114 ;
     owl:disjointWith cultivationtype:21 .
 
@@ -3153,6 +3185,9 @@ cultivationtype:618 a eCH-0265:CultivationType ;
         "BPA"@en,
         "SPB"@fr,
         "SPB"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:3 .
 
 cultivationtype:619 a  eCH-0265:CultivationType ;
@@ -3191,6 +3226,9 @@ cultivationtype:625 a eCH-0265:CultivationType ;
         "Wooded pastures excluding forested area"@en,
         "Pâturages boisés sans surfaces boisées"@fr,
         "Pascoli boschivi senza i boschi"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:3 .
 
 cultivationtype:631 a eCH-0265:CultivationType ;
@@ -3507,6 +3545,9 @@ cultivationtype:736 a eCH-0265:CultivationType ;
         "Perennial productive woody plants"@en,
         "Buissons de production pluriannuels"@fr,
         "Boschetti utili pluriennali"@it ;
+    schema:description "Als mehrjährige Nutzgehölze gelten auf der landwirtschaftlichen Nutzfläche angelegte geschlossene Gehölzstreifen aus Sträuchern und allenfalls einzelnen Bäumen: a. die mindestens ein und höchstens sechs Meter breit sind; b. deren Abstand zum nächsten Gehölzstreifen auf der Längsseite mindestens zehn Meter beträgt; und c. die genutzt werden: 1. zur Gewinnung von Produkten zur menschlichen Ernährung, 2. zur Fütterung oder zum Schutz der Tiere, oder 3. zur Produktion von Grünschnitzeln (Art. 22 Abs. 3 LBV)."@de,
+        "Par buissons de production pluriannuels, on entend des bandes boisées fermées mises en place sur la surface agricole utile et composées de buissons et éventuellement d’arbres isolés: a. qui mesurent au moins un et au plus six mètres de largeur; b. dont la distance par rapport à la bande boisée la plus proche sur le côté longitudinal est d’au moins dix mètres, et c. qui sont utilisées pour: 1. produire des denrées destinées à l’alimentation humaine, 2. nourrir ou protéger les animaux, ou 3. produire du bois raméal fragmenté (art. 22, al. 3, OTerm)."@fr,
+        "Per boschetti utili pluriennali s’intendono le strisce di boschetti compatte, predisposte sulla superficie agricola utile, composte di arbusti ed eventualmente di singoli alberi: a. larghe almeno 1 e al massimo 6 metri; b. la cui distanza dalla striscia di boschetti più vicina sul lato lungo è di almeno 10 metri; c. utilizzate per: 1. ottenere prodotti per l’alimentazione umana, 2. l’alimentazione o la protezione degli animali, o 3. la produzione di cippato di ramaglie fresche (art. 22 cpv. 3 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:750 .
 
 cultivationtype:750 a eCH-0265:CultivationType ;
@@ -3798,6 +3839,9 @@ cultivationtype:910 a eCH-0265:CultivationType ;
         "Open arable land"@en,
         "Terres ouvertes"@fr,
         "Superficie coltiva aperta"@it ;
+    schema:description "Als offene Ackerfläche gilt die Fläche, auf der einjährige Acker-, Gemüse- und Beerenkulturen sowie einjährige Gewürz- und Medizinalpflanzen angebaut werden. Brachen und Säume sowie auf offener Ackerfläche angelegte Nützlingsstreifen zählen zur offenen Ackerfläche (Art. 18 Abs. 2 LBV)."@de,
+        "Par terres ouvertes, on entend les surfaces affectées à des cultures annuelles des champs, à la culture de légumes et de baies annuels ainsi qu’aux plantes aromatiques et médicinales annuelles. Les jachères et les ourlets ainsi que les bandes semées pour organismes utiles aménagées sur des terres ouvertes font partie des terres ouvertes (art. 18, al. 2, OTerm)."@fr,
+        "Per superficie coltiva aperta s’intende la superficie destinata alle colture campicole annuali, alle colture di ortaggi e di bacche annuali nonché a quelle di piante aromatiche e medicinali annuali. Maggesi e strisce nonché le strisce per organismi utili predisposte sulla superficie coltiva aperta fanno parte della superficie coltiva aperta (art. 18 cpv. 2 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:1 .
 
 cultivationtype:911 a eCH-0265:CultivationType ;
@@ -3881,6 +3925,9 @@ cultivationtype:930 a eCH-0265:CultivationType ;
         "Summer pastures"@en,
         "Pâturages d’estivage"@fr,
         "Pascoli d’estivazione"@it ;
+    schema:description "Als Sömmerungsweiden gelten die Flächen mit ausschliesslicher Weidenutzung, die der Sömmerung von Tieren dienen und die zu einem Sömmerungsbetrieb gehören (Art. 26 LBV)."@de,
+        "Par pâturages d’estivage, on entend les surfaces utilisées exclusivement pour le pacage qui servent à estiver les animaux et qui font partie d’une exploitation d’estivage (art. 26 OTerm)."@fr,
+        "Per pascoli d’estivazione s’intendono le superfici destinate esclusivamente al pascolo, che servono all’estivazione di animali e fanno parte di un’azienda d’estivazione (art. 26 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:13 ;
     owl:disjointWith cultivationtype:480 .
 
@@ -3896,6 +3943,9 @@ cultivationtype:933 a eCH-0265:CultivationType ;
         "Communal pastures"@en,
         "Pâturages communautaires"@fr,
         "Pascoli comunitari"@it ;
+    schema:description "Gemeinschaftsweiden sind Flächen im Eigentum von öffentlich-rechtlichen oder privat-rechtlichen Körperschaften, die traditionell von verschiedenen Tierhaltern oder Tierhalterinnen gemeinsam als Weide genutzt werden und die zu einem Gemeinschaftsweidebetrieb gehören (Art. 25 LBV)."@de,
+        "Par pâturages communautaires, on entend les surfaces appartenant à une collectivité de droit public ou de droit privé, exploitées traditionnellement en commun comme pâturages par des détenteurs de bétail, qui font partie d’une exploitation de pâturages communautaires (art. 25 OTerm)."@fr,
+        "I pascoli comunitari sono superfici appartenenti a collettività di diritto pubblico o privato tradizionalmente sfruttate in comune come pascolo da diversi detentori di animali, che fanno parte di un’azienda con pascoli comunitari (art. 25 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:13 .
 
 cultivationtype:935 a eCH-0265:CultivationType ;
