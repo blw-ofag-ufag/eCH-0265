@@ -761,7 +761,9 @@ class "eCH-0265:Area" as FL {
 class "eCH-0265:CultivationType" as CT {
   schema:name : rdf:langString [4..*]
   schema:alternateName : rdf:langString [0..*]
-  schema:description : rdf:langString [0..*]
+  skos:definition : rdf:langString [0..3]
+  schema:description : rdf:langString [0..4]
+  skos:editorialNote : rdf:langString [0..1]
 }
 
 DZK --> DZC : skos:broader [0..1]
