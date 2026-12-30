@@ -211,6 +211,14 @@ cultivationtype:20 a eCH-0265:CultivationType ;
     schema:alternateName "Einzelelemente"@de ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
+cultivationtype:1320 a eCH-0265:CultivationType ;
+    schema:name "Bäume"@de,
+        "Trees"@en,
+        "Arbres"@fr,
+        "Alberi"@it ;
+    schema:description "Einzeln stehende Bäume oder Baumgruppen wie etwa Hochstamm-Feldobstbäume, Nussbäume oder Alleen. Gesamte Obstanlagen und Selven zählen hier nicht dazu."@de ;
+    rdfs:subClassOf cultivationtype:20 .
+
 cultivationtype:21 a eCH-0265:CultivationType ;
     schema:name "Dauergrünfläche"@de,
         "Permanent grassland"@en,
@@ -2246,8 +2254,8 @@ cultivationtype:466 a eCH-0265:CultivationType ;
 cultivationtype:467 a eCH-0265:CultivationType ;
     schema:name "Dauerkulturen"@de,
         "Permanent crops"@en,
-        "Cultures pérennes"@fr,
-        "Colture permanenti"@it ;
+        "Surfaces de cultures pérennes"@fr,
+        "Superfici con colture perenni"@it ;
     schema:description "Als Dauerkulturen gelten: a. Reben; b. Obstanlagen; c. mehrjährige Beerenkulturen; d. mehrjährige Gewürz- und Medizinalpflanzen; e. Hopfen; f. mehrjährige Gemüsekulturen wie Spargel, Rhabarber und Pilze im Freiland; g. gärtnerische Freilandkulturen wie Baumschulen und Forstgärten ausserhalb des Waldareals; h. gepflegte Selven von Edelkastanien mit höchstens 100 Bäumen je Hektare; i. mehrjährige Kulturen wie Christbäume und Chinaschilf (Miscanthus); j. mehrjährige Nutzgehölze (Art. 22 Abs. 1 LBV)."@de,
         "Par cultures pérennes, on entend: a. les vignes; b. les cultures fruitières; c. les cultures de baies pluriannuelles; d. les plantes aromatiques et médicinales pluriannuelles; e. le houblon; f. les cultures maraîchères pluriannuelles, telles que les asperges, la rhubarbe et les champignons en pleine terre; g. les cultures horticoles de plein champ, telles que les pépinières horticoles et forestières en dehors des zones boisées; h. les châtaigneraies entretenues comptant au maximum 100 arbres par hectare; i. les cultures pluriannuelles, telles que les sapins de Noël et le roseau de Chine (Miscanthus); j. les buissons de production pluriannuels (art. 22, al. 1, OTerm)."@fr,
         "Per colture perenni s’intendono: a. vigneti; b. frutteti; c. colture pluriennali di bacche; d. piante medicinali e aromatiche pluriennali; e. luppolo; f. colture pluriennali di ortaggi quali asparagi, rabarbaro e funghi in pieno campo; g. colture floriorticole in pieno campo quali vivai e arboreti al di fuori delle superfici boschive; h. selve curate di castagni con al massimo 100 alberi per ettaro; i. colture pluriennali quali alberi di Natale e canne (Miscanthus); j. boschetti utili pluriennali (art. 22 cpv. 1 OTerm)."@it ;
@@ -3860,49 +3868,49 @@ cultivationtype:921 a eCH-0265:CultivationType ;
         "Standard high-stem field fruit trees as points or areas"@en,
         "Arbres fruitiers champêtres haute-tige comme points ou surfaces"@fr,
         "Alberi da frutto ad alto fusto nei campi come punti o superfici"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:922 a eCH-0265:CultivationType ;
     schema:name "Nussbäume als Punkte oder Flächen"@de,
         "Walnut trees as points or areas"@en,
         "Noyers comme points ou surfaces"@fr,
         "Noci come punti o superfici"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:923 a eCH-0265:CultivationType ;
     schema:name "Edelkastanienbäume"@de,
         "Sweet chestnut trees"@en,
         "Châtaigniers"@fr,
         "Alberi castagni"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:924 a eCH-0265:CultivationType ;
     schema:name "Einheimische standortgerechte Einzelbäume und Alleen als Punkte oder Flächen"@de,
         "Native site-adapted individual trees and avenues as points or areas"@en,
         "Arbres isolés indigènes adaptés au site et allées d'arbres comme points ou surfaces"@fr,
         "Alberi indigeni isolati adatti alla stazione e viali alberati come punti o superfici"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:925 a eCH-0265:CultivationType ;
     schema:name "Markante Einzelbäume"@de,
         "Prominent solitary trees"@en,
         "Arbres isolés remarquables"@fr,
         "Alberi isolati importanti"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:926 a eCH-0265:CultivationType ;
     schema:name "Andere Bäume"@de,
         "Other trees"@en,
         "Autres arbres"@fr,
         "Altri alberi"@it ;
-    rdfs:subClassOf cultivationtype:20 .
+    rdfs:subClassOf cultivationtype:1320 .
 
 cultivationtype:927 a eCH-0265:CultivationType ;
     schema:name "Andere Bäume regionsspezifische Biodiversitätsförderfläche"@de,
         "Other trees region-specific biodiversity promotion area"@en,
         "Autres arbres surfaces de promotion de la biodiversité spécifiques à la région"@fr,
         "Altri alberi superfici per la promozione della biodiversità specifiche di una regione"@it ;
-    rdfs:subClassOf cultivationtype:20 ;
+    rdfs:subClassOf cultivationtype:1320 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:928 a eCH-0265:CultivationType ;
