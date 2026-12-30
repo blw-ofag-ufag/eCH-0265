@@ -13,7 +13,7 @@ WHERE {
   # SOURCE: DIRECT PAYMENT CROPS
   # Every concept in the 'direct payment crops' scheme (AGIS), with its name and
   # identifier. Both are required: a crop without a name or identifier is dropped.
-  ?DirectPaymentCrop skos:inScheme <https://agriculture.ld.admin.ch/crops/agis/1/ConceptScheme> ;
+  ?DirectPaymentCrop skos:inScheme <https://agriculture.ld.admin.ch/direct-payments/crop/> ;
      schema:name ?DirectPaymentCropName ;
      schema:identifier ?DirectPaymentCropIdentifier .
 
@@ -42,7 +42,7 @@ WHERE {
     ?DirectPaymentCrop ?mappingRelation ?PlantProtectionCrop .
 
     # The target must belong to the plant protection scheme
-    ?PlantProtectionCrop skos:inScheme <https://agriculture.ld.admin.ch/crops/psm/1/ConceptScheme> ;
+    ?PlantProtectionCrop skos:inScheme <https://agriculture.ld.admin.ch/plant-protection/crop/> ;
        schema:name ?PlantProtectionCropName ;
        schema:identifier ?PlantProtectionCropIdentifier .
 

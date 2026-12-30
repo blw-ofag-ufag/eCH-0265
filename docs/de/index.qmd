@@ -150,7 +150,7 @@ So sind «Silomais» und «Futterrüben» Hackfrüchte der Grundfutterproduktion
 #| header: "Unterkategorie|Ackerkulturen|Grundfutterproduktion|Spezialkulturen"
 #| align: lrrr
 PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
-PREFIX naebi: <https://agriculture.ld.admin.ch/crops/naebi/1/>
+PREFIX nb: <https://agriculture.ld.admin.ch/nutrient-balance/crop/>
 PREFIX schema: <http://schema.org/>
 SELECT ?subcategory
   (IF(?arable > 0, ?arable, ?empty) AS ?arable_crops)
@@ -158,9 +158,9 @@ SELECT ?subcategory
   (IF(?special > 0, ?special, ?empty) AS ?special_crops)
 WHERE {
   SELECT ?subcategory
-    (SUM(IF(?category = naebi:ARABLE, 1, 0)) AS ?arable)
-    (SUM(IF(?category = naebi:FODDER, 1, 0)) AS ?fodder)
-    (SUM(IF(?category = naebi:SPECIAL, 1, 0)) AS ?special)
+    (SUM(IF(?category = nb:ARABLE, 1, 0)) AS ?arable)
+    (SUM(IF(?category = nb:FODDER, 1, 0)) AS ?fodder)
+    (SUM(IF(?category = nb:SPECIAL, 1, 0)) AS ?special)
   WHERE {
     ?crop a eCH-0265:NutrientBalanceCrop ;
           eCH-0265:cultivationCategory ?category ;
@@ -262,7 +262,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Circle, FancyArrowPatch
 
 plt.style.use("../_extensions/ech/ech.mplstyle")
-root = "https://agriculture.ld.admin.ch/crops/psm/1/27"
+root = "https://agriculture.ld.admin.ch/plant-protection/crop/27"
 psm = {crop for (crop,) in query("SELECT ?crop WHERE { ?crop a eCH-0265:PlantProtectionCrop }")} - expired
 title = dict(query('SELECT ?crop ?title WHERE { ?crop schema:name ?title . FILTER(lang(?title) = "de") }'))
 broader = sorted((parent, child) for child, parent in query("SELECT ?child ?parent WHERE { ?child skos:broader ?parent }")
