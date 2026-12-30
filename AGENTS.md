@@ -58,6 +58,7 @@ If only network checks fail, for reasons unrelated to the change, the change is 
 | --- | --- |
 | Commands, configuration (`project.yml`), build steps, publication | [README.md](README.md) |
 | Classes, properties, shapes, code lists, glossary, naming | [src/rdf/README.md](src/rdf/README.md) |
+| Modelling and naming cultivation types (`src/rdf/ontology/cultivationtypes.owl.ttl`) | [Modelling cultivation types](https://github.com/blw-ofag-ufag/eCH-0265/wiki/Modelling-cultivation-types) in the wiki |
 | Converting data from other sources to RDF | [src/python/README.md](src/python/README.md) |
 | Inference rules and SPARQL updates on the graph | [src/sparql/README.md](src/sparql/README.md) |
 | Example queries | [src/sparql/queries/README.md](src/sparql/queries/README.md) |

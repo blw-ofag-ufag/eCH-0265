@@ -4,7 +4,7 @@ This folder holds the RDF that is written by hand, as Turtle files (`.ttl`). `ma
 
 - `prefixes.ttl`: every prefix of the project, declared once. All other files of the repository use these prefixes with the same namespaces; `make check` verifies this. The file has three blocks: the namespaces of the project, those of LINDAS, and those of W3C and other standards.
 - `ontology/model.owl.ttl`: the OWL ontology, i.e. the classes and properties of the data model.
-- `ontology/cultivationtypes.owl.ttl`: the reference taxonomy of cultivation types, an OWL class hierarchy. Some cultivation types are defined as intersections or unions of others; what follows from these definitions is derived by the rules in `src/sparql/inference/` (see [the README there](../sparql/README.md#inference)).
+- `ontology/cultivationtypes.owl.ttl`: the reference taxonomy of cultivation types, an OWL class hierarchy. Some cultivation types are defined as intersections or unions of others; what follows from these definitions is derived by the rules in `src/sparql/inference/` (see [the README there](../sparql/README.md#inference)). The rules for modelling and naming cultivation types are in the wiki page [Modelling cultivation types](https://github.com/blw-ofag-ufag/eCH-0265/wiki/Modelling-cultivation-types).
 - `shapes/model.shacl.ttl`: the SHACL shapes of the data model. The graph is validated against them, and the data model pages of the documentation are generated from them. `codelist.shacl.ttl` and `glossary.shacl.ttl` belong to the template; do not change them.
 - `data/`: manually curated data: the crop lists of the three source systems (one file per system) and the glossary. Every `.ttl` file in this folder is merged into the graph.
 
