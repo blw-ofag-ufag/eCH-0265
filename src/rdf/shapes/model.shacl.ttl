@@ -230,10 +230,26 @@ eCH-0265:DirectPaymentAreaCategory a sh:NodeShape, rdfs:Class ;
             sh:order 3 ;
             sh:name "Name"@de,
                 "Name"@en ;
-            sh:minCount 1 ;
             sh:path schema:name ;
             sh:nodeKind sh:Literal ;
+            sh:minCount 3 ;
+            sh:maxCount 3 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+        ],
+        [
+            sh:order 4 ;
+            sh:name "Beschreibung"@de,
+                "Description"@en ;
+            sh:description "Definition der Flächenkategorie im Wortlaut der Landwirtschaftlichen Begriffsverordnung (LBV), sofern diese eine enthält."@de,
+                "Definition of the area category in the wording of the Swiss Ordinance on Agricultural Terminology (LBV), where it contains one."@en ;
+            sh:path schema:description ;
+            sh:nodeKind sh:Literal ;
+            sh:minCount 0 ;
+            sh:maxCount 3 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+            sh:uniqueLang true ;
         ],
         eCH-0265:cultivationType .
 
@@ -319,10 +335,26 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
             sh:name "Name"@de,
                 "Name"@en ;
             sh:description "Die offizielle Bezeichnung dieser Direktzahlungskultur, abgeglichen mit der Landwirtschaftlichen Begriffsverordnung (LBV)."@de ;
-            sh:minCount 1 ;
             sh:path schema:name ;
             sh:nodeKind sh:Literal ;
+            sh:minCount 3 ;
+            sh:maxCount 3 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+        ],
+        [
+            sh:order 4 ;
+            sh:name "Beschreibung"@de,
+                "Description"@en ;
+            sh:description "Definition der Direktzahlungskultur im Wortlaut der Landwirtschaftlichen Begriffsverordnung (LBV), sofern diese eine enthält."@de,
+                "Definition of the direct payment crop in the wording of the Swiss Ordinance on Agricultural Terminology (LBV), where it contains one."@en ;
+            sh:path schema:description ;
+            sh:nodeKind sh:Literal ;
+            sh:minCount 0 ;
+            sh:maxCount 3 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+            sh:uniqueLang true ;
         ],
         eCH-0265:cultivationType,
         [

@@ -472,7 +472,7 @@ Sie geht auf das Konzept `CultivationType` der Vorversion zurück [@eCH-0265:1.0
 Die Nutzungstypen sind über Oberbegriffe hierarchisch geordnet:
 «Sommergerste» ist ein Unterbegriff von «Gerste» und von «Sommergetreide», diese sind Unterbegriffe von «Getreide», und über mehrere Stufen führt die Hierarchie bis zur «Ackerfläche» und zur «Landwirtschaftlichen Nutzfläche».
 Ein Nutzungstyp kann mehrere Oberbegriffe haben, und die Hierarchie ist je nach Ast unterschiedlich tief.
-An der Spitze stehen vier Wurzeln: die landwirtschaftliche Nutzfläche (LN), die Flächen ausserhalb der LN, die Sömmerungsfläche und die Einzelelemente wie Bäume und Hecken.
+An der Spitze stehen vier Wurzeln: die landwirtschaftliche Nutzfläche (LN), die Flächen ausserhalb der LN, die Sömmerungsfläche und andere Elemente wie Bäume und Hecken.
 Zusammengesetzte Nutzungstypen wie «Gewächshausgurken» sind als Schnittmenge ihrer Bestandteile definiert, hier von «Gurken» und «Geschützter Anbau», und erben damit die Einordnung beider.
 
 Die Referenztaxonomie ist bewusst kein weiteres fachliches Kategorisierungssystem; sie trägt keine agronomischen oder rechtlichen Eigenschaften.
@@ -722,11 +722,13 @@ hide circle
 hide empty members
 
 class "eCH-0265:DirectPaymentAreaCategory" as DZC {
-  schema:name : rdf:langString [1..*]
+  schema:name : rdf:langString [3..3]
+  schema:description : rdf:langString [0..3]
 }
 class "eCH-0265:DirectPaymentCrop" as DZK {
   schema:identifier : xsd:string [1..1]
-  schema:name : rdf:langString [1..*]
+  schema:name : rdf:langString [3..3]
+  schema:description : rdf:langString [0..3]
   schema:validFrom : xsd:integer [0..1]
   schema:validThrough : xsd:integer [0..1]
 }
