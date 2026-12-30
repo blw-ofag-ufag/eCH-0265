@@ -4678,13 +4678,14 @@ cultivationtype:858 a eCH-0265:CultivationType ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:895 a eCH-0265:CultivationType ;
-    schema:name "Übrige Flächen innerhalb der landwirtschaftlichen Nutzfläche mit Beitragsberechtigung"@de,
+    schema:name "Weitere ökologische Ausgleichsflächen in der landwirtschaftlichen Nutzfläche"@de,
         "Other areas within the utilised agricultural area with eligibility for contributions"@en,
         "Autres surfaces dans la surface agricole utile donnant droit aux contributions"@fr,
         "Altre superfici all'interno della superficie agricola utile aventi diritto ai contributi"@it ;
     skos:hiddenLabel "Übrige Flächen innerhalb der LN, beitragsberechtigt"@de,
         "Autres surfaces dans la SAU donnant droit aux contributions"@fr,
         "Altre superfici all'interno della SAU, aventi diritto ai contributi"@it ;
+    skos:editorialNote "The direct payment list names code 895 «Übrige Flächen innerhalb der LN, beitragsberechtigt», which is the former name of code 897. According to the FOAG document «Minimale Geodatenmodelle Landwirtschaftliche Bewirtschaftung» of 1 June 2012, code 895 was «Weitere ökologische Ausgleichsflächen in der LN»; the German name of this type follows that source. The names in the other languages, the name of the crop and the parent of this type are not corrected yet (see #579)."@en ;
     rdfs:subClassOf cultivationtype:21 .
 
 cultivationtype:897 a eCH-0265:CultivationType ;
