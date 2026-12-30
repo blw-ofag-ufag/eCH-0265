@@ -327,7 +327,7 @@ cultivationtype:35 a eCH-0265:CultivationType ;
         "Herbes aromatiques et médicinales"@fr,
         "Erbe aromatiche e medicinali"@it ;
     schema:alternateName "Gewürz- und Medizinalpflanzen"@de, "Heil- und Gewürzpflanzen"@de ;
-    rdfs:subClassOf cultivationtype:22, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:1171, cultivationtype:465 .
 
 cultivationtype:36 a eCH-0265:CultivationType ;
     schema:name "Zierkürbis"@de,
@@ -5465,14 +5465,14 @@ cultivationtype:1170 a eCH-0265:CultivationType ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:1171 a eCH-0265:CultivationType ;
-    schema:name "Gemüsebau allgemein im Pflanzenschutz"@de,
-        "General vegetable production in plant protection"@en,
-        "Culture maraîchère en général dans la protection des végétaux"@fr,
-        "Orticoltura in generale nella protezione dei vegetali"@it ;
-    schema:description "Anwendungsbereich «Gemüsebau allg.» im Pflanzenschutzmittelverzeichnis. Umfasst den Gemüsebau sowie alle Kürbisgewächse, also auch Ölkürbisse, die im Ackerbau angebaut werden und nicht zum Gemüsebau gehören."@de,
-        "Scope «Gemüsebau allg.» in the plant protection product register. Covers vegetable production as well as all cucurbits, including oil pumpkins, which are grown as arable crops and are not part of vegetable production."@en,
-        "Domaine d'application «culture maraîchère en général» de l'index des produits phytosanitaires. Comprend la culture maraîchère ainsi que toutes les cucurbitacées, y compris les courges à huile, qui sont cultivées en grandes cultures et ne font pas partie de la culture maraîchère."@fr,
-        "Campo d'applicazione «orticoltura in generale» dell'elenco dei prodotti fitosanitari. Comprende l'orticoltura e tutte le cucurbitacee, incluse le zucche per l'estrazione di olio, che sono coltivate in campicoltura e non fanno parte dell'orticoltura."@it ;
+    schema:name "Gemüse, Kräuter und Kürbisgewächse"@de,
+        "Vegetables, herbs and cucurbits"@en,
+        "Légumes, herbes et cucurbitacées"@fr,
+        "Ortaggi, erbe e cucurbitacee"@it ;
+    schema:description "Anbau von Gemüse, von Gewürz- und Medizinalkräutern sowie von Kürbisgewächsen. Umfasst auch Kulturen, die nicht zum Gemüsebau gehören, etwa Ölkürbisse im Ackerbau."@de,
+        "Growing of vegetables, of culinary and medicinal herbs and of cucurbits. Also covers crops that are not part of vegetable production, such as oil pumpkins grown as arable crops."@en,
+        "Culture de légumes, d'herbes aromatiques et médicinales ainsi que de cucurbitacées. Comprend aussi des cultures qui ne font pas partie de la culture maraîchère, comme les courges à huile en grandes cultures."@fr,
+        "Coltivazione di ortaggi, di erbe aromatiche e medicinali nonché di cucurbitacee. Comprende anche colture che non fanno parte dell'orticoltura, come le zucche per l'estrazione di olio in campicoltura."@it ;
     rdfs:subClassOf cultivationtype:464 .
 
 cultivationtype:1172 a eCH-0265:CultivationType ;
