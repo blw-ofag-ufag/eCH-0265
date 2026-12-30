@@ -95,6 +95,16 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
     ],
     [
         sh:order 3 ;
+        sh:path skos:hiddenLabel ;
+        sh:name "Hidden label"@en,
+            "Verstecktes Label"@de ;
+        sh:description "Eine Bezeichnung, unter der die Nutzungsart gefunden werden soll, die aber nicht angezeigt wird. Hier stehen die Namen der Kulturlisten in ihrer ursprünglichen Schreibweise, sofern sie vom Namen der Nutzungsart abweichen, zum Beispiel «Lauch, gesät» für «Gesäter Lauch». Echte Synonyme stehen im Alias."@de,
+            "A label under which the cultivation type should be found but which is not displayed. It holds the names of the crop lists in their original spelling where they differ from the name of the cultivation type, for example «Lauch, gesät» for «Gesäter Lauch». True synonyms belong in the alternate name."@en ;
+        sh:nodeKind sh:Literal ;
+        sh:datatype rdf:langString ;
+    ],
+    [
+        sh:order 4 ;
         sh:path skos:definition ;
         sh:name "Definition"@en,
             "Definition"@de ;
@@ -106,7 +116,7 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         sh:uniqueLang true ;
     ],
     [
-        sh:order 4 ;
+        sh:order 5 ;
         sh:path schema:description ;
         sh:name "Description"@en,
             "Beschreibung"@de ;
@@ -119,7 +129,7 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         sh:uniqueLang true ;
     ],
     [
-        sh:order 5 ;
+        sh:order 6 ;
         sh:path skos:editorialNote ;
         sh:name "Editorial note"@en,
             "Redaktionelle Anmerkung"@de ;
@@ -131,7 +141,7 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         sh:languageIn ( "en" ) ;
     ],
     [
-        sh:order 6 ;
+        sh:order 7 ;
         sh:name "Parent cultivation type"@en,
             "Übergeordneter Nutzungstyp"@de ;
         sh:path rdfs:subClassOf ;
