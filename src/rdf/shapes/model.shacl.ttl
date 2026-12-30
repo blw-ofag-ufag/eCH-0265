@@ -170,7 +170,8 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
     sh:ignoredProperties ( rdf:type skos:exactMatch skos:broadMatch skos:narrowMatch skos:narrower ) ;    
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "schema:validFrom must be less than or equal to schema:validThrough" ;
+        sh:message "`schema:validFrom` must be less than or equal to `schema:validThrough`."@en,
+            "`schema:validFrom` muss kleiner als oder gleich `schema:validThrough` sein."@de ;
         sh:select """
             PREFIX schema: <http://schema.org/>
             SELECT $this ?validFrom ?validThrough
@@ -183,7 +184,8 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "AGIS crop maps to the same or a narrower cultivation type than AGIS crop {?value}, and their validity periods overlap" ;
+        sh:message "Direct payment crops that are valid at the same time must not overlap: the cultivation type of this crop is the same as, or a sub-class of, that of crop {`?value`}."@en,
+            "Gleichzeitig gültige Direktzahlungskulturen dürfen sich nicht überschneiden: Der Nutzungstyp dieser Kultur ist derselbe wie jener der Kultur {`?value`} oder ein Unterbegriff davon."@de ;
         sh:select """
             PREFIX schema: <http://schema.org/>
             PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
