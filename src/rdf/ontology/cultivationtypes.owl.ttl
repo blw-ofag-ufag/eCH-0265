@@ -87,13 +87,12 @@ cultivationtype:5 a eCH-0265:CultivationType ;
         "Orchards"@en,
         "Cultures fruitières"@fr,
         "Frutteti"@it ;
-    schema:alternateName "Obstbau"@de,
-        "Allgemeiner Obstbau"@de ;
     schema:description "Als Obstanlagen gelten geschlossene Anlagen mit folgenden Pflanzendichten: a. mindestens 300 Bäume je Hektare bei Äpfeln, Birnen, Zwetschgen, Pflaumen, Quitten, Kiwis, Holunder, Kaki, Feigen, Haselnuss, Mandeln und Oliven; b. mindestens 200 Bäume je Hektare bei Aprikosen und Pfirsichen; c. mindestens 100 Bäume je Hektare bei Kirschen, Nussbäumen und Edelkastanien ausserhalb von Selven (Art. 22 Abs. 2 LBV)."@de,
         "Par cultures fruitières, on entend les vergers de forme compacte comprenant: a. 300 arbres par hectare au moins s’il s’agit de pommiers, de poiriers, de pruniers, de cognassiers, d’arbres à kiwis, de sureaux, d’arbres à kakis, de figuiers, de noisetiers, d’amandiers et d’oliviers; b. 200 arbres par hectare au moins s’il s’agit d’abricotiers et de pêchers; c. 100 arbres par hectare au moins s’il s’agit de cerisiers, de noyers et de châtaigniers isolés hors des châtaigneraies (selves) (art. 22, al. 2, OTerm)."@fr,
         "Per frutteti s’intendono le colture compatte con una densità di: a. almeno 300 alberi per ettaro in caso di meli, peri, prugni, susini, cotogni, kiwi, sambuchi, cachi, fichi, noccioli, mandorli e ulivi; b. almeno 200 alberi per ettaro in caso di albicocchi e peschi; c. almeno 100 alberi per ettaro in caso di ciliegi, noci e castagni al di fuori delle selve (art. 22 cpv. 2 OTerm)."@it ;
     rdfs:subClassOf cultivationtype:465,
-        cultivationtype:467 .
+        cultivationtype:467,
+        cultivationtype:285 .
 
 cultivationtype:6 a eCH-0265:CultivationType ;
     schema:name "Übrige Dauerkulturen"@de,
@@ -211,14 +210,6 @@ cultivationtype:20 a eCH-0265:CultivationType ;
     schema:alternateName "Einzelelemente"@de ;
     rdfs:subClassOf eCH-0265:Cultivation .
 
-cultivationtype:1320 a eCH-0265:CultivationType ;
-    schema:name "Bäume"@de,
-        "Trees"@en,
-        "Arbres"@fr,
-        "Alberi"@it ;
-    schema:description "Einzeln stehende Bäume oder Baumgruppen wie etwa Hochstamm-Feldobstbäume, Nussbäume oder Alleen. Gesamte Obstanlagen und Selven zählen hier nicht dazu."@de ;
-    rdfs:subClassOf cultivationtype:20 .
-
 cultivationtype:21 a eCH-0265:CultivationType ;
     schema:name "Dauergrünfläche"@de,
         "Permanent grassland"@en,
@@ -306,7 +297,7 @@ cultivationtype:31 a eCH-0265:CultivationType ;
         "Peach and nectarine"@en,
         "Pêcher et nectarine"@fr,
         "Pesco e pesco noce"@it ;
-    rdfs:subClassOf cultivationtype:704 .
+    rdfs:subClassOf cultivationtype:50 .
 
 cultivationtype:32 a eCH-0265:CultivationType ;
     schema:name "Gurken"@de,
@@ -415,6 +406,14 @@ cultivationtype:48 a eCH-0265:CultivationType ;
         "Brassicaceae"@fr,
         "Brassicacee"@it ;
     rdfs:subClassOf cultivationtype:22 .
+
+cultivationtype:50 a eCH-0265:CultivationType ;
+    schema:name "Steinobst"@de,
+        "Stone fruit"@en,
+        "Fruits à noyaux"@fr,
+        "Frutta a nocciolo"@it ;
+    schema:description "Anbau von Steinobst, unabhängig von der Pflanzendichte."@de ;
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:53 a eCH-0265:CultivationType ;
     schema:name "Barbarakraut"@de,
@@ -774,7 +773,7 @@ cultivationtype:113 a eCH-0265:CultivationType ;
     schema:alternateName "Prunier"@fr,
         "Prugno e susino"@it ;
     owl:unionOf ( cultivationtype:259 cultivationtype:198 ) ;
-    rdfs:subClassOf cultivationtype:704 .
+    rdfs:subClassOf cultivationtype:50 .
 
 cultivationtype:114 a eCH-0265:CultivationType ;
     schema:name "Grünfläche"@de,
@@ -859,6 +858,14 @@ cultivationtype:125 a eCH-0265:CultivationType ;
         "Quince"@en,
         "Cognassier"@fr,
         "Cotogno"@it ;
+    rdfs:subClassOf cultivationtype:309 .
+
+cultivationtype:126 a eCH-0265:CultivationType ;
+    schema:name "Apfel"@de,
+        "Apple"@en,
+        "Pommier"@fr,
+        "Melo"@it ;
+    schema:description "Anbau von Äpfeln, unabhängig von der Pflanzendichte."@de ;
     rdfs:subClassOf cultivationtype:309 .
 
 cultivationtype:129 a eCH-0265:CultivationType ;
@@ -1201,7 +1208,7 @@ cultivationtype:186 a eCH-0265:CultivationType ;
         "Tree nuts"@en,
         "Noix en général"@fr,
         "Frutta con guscio"@it ;
-    rdfs:subClassOf cultivationtype:5 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:187 a eCH-0265:CultivationType ;
     schema:name "Baby-Leaf Brassicaceae"@de,
@@ -1571,7 +1578,7 @@ cultivationtype:257 a eCH-0265:CultivationType ;
         "Olive"@en,
         "Olivier"@fr,
         "Olivo"@it ;
-    rdfs:subClassOf cultivationtype:5 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:258 a eCH-0265:CultivationType ;
     schema:name "Baby-Leaf Chenopodiaceae"@de,
@@ -1743,7 +1750,7 @@ cultivationtype:283 a eCH-0265:CultivationType ;
         "Cherry"@en,
         "Cerisier"@fr,
         "Ciliegio"@it ;
-    rdfs:subClassOf cultivationtype:704 .
+    rdfs:subClassOf cultivationtype:50 .
 
 cultivationtype:284 a eCH-0265:CultivationType ;
     schema:name "Frässaaten"@de,
@@ -1752,6 +1759,19 @@ cultivationtype:284 a eCH-0265:CultivationType ;
         "Semine dopo la fresatura"@it ;
     schema:description "Eine Frässaat ist ein bodenschonendes, landwirtschaftliches Aussaatverfahren. Es kommt hauptsächlich bei der Grünlanderneuerung, der Nachsaat von lückenhaften Wiesen und Weiden oder beim Anbau von Zwischenfrüchten zum Einsatz."@de ;
     rdfs:subClassOf cultivationtype:64 .
+
+cultivationtype:285 a eCH-0265:CultivationType ;
+    schema:name "Obst"@de,
+        "Fruit growing"@en,
+        "Arboriculture fruitière"@fr,
+        "Frutticoltura"@it ;
+    schema:alternateName "Obstbau"@de,
+        "Allgemeiner Obstbau"@de ;
+    schema:description "Anbau von Obst als Nutzung, unabhängig von der Pflanzendichte: von einzeln stehenden Bäumen und Baumgruppen bis zu geschlossenen Obstanlagen. Bezeichnet wird die Nutzung, nicht die Pflanzenart. Obstanlagen im Sinne der LBV sind ein Spezialfall davon."@de,
+        "Fruit growing as a land use, regardless of the planting density: from single trees and groups of trees to closed orchards. It denotes the use, not the plant species. Orchards as defined in the Ordinance on Agricultural Terminology are a special case of it."@en,
+        "Culture de fruits en tant qu'utilisation, indépendamment de la densité de plantation: des arbres isolés et des groupes d'arbres jusqu'aux vergers de forme compacte. Le type désigne l'utilisation et non l'espèce végétale. Les cultures fruitières au sens de l'OTerm en sont un cas particulier."@fr,
+        "Coltivazione di frutta come utilizzazione, indipendentemente dalla densità d'impianto: dagli alberi isolati e dai gruppi di alberi fino ai frutteti compatti. Il tipo designa l'utilizzazione e non la specie vegetale. I frutteti ai sensi dell'OTerm ne sono un caso particolare."@it ;
+    rdfs:subClassOf eCH-0265:Cultivation .
 
 cultivationtype:287 a eCH-0265:CultivationType ;
     schema:name "Melisse"@de,
@@ -1874,7 +1894,7 @@ cultivationtype:309 a eCH-0265:CultivationType ;
         "Pome fruit"@en,
         "Fruits à pépins"@fr,
         "Frutta a granelli"@it ;
-    rdfs:subClassOf cultivationtype:5 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:310 a eCH-0265:CultivationType ;
     schema:name "Schnittblumen"@de,
@@ -2300,7 +2320,7 @@ cultivationtype:472 a eCH-0265:CultivationType ;
         "Apricot"@en,
         "Abricotier"@fr,
         "Albicocco"@it ;
-    rdfs:subClassOf cultivationtype:704 .
+    rdfs:subClassOf cultivationtype:50 .
 
 cultivationtype:473 a eCH-0265:CultivationType ;
     schema:name "Rosenkohl"@de,
@@ -3334,25 +3354,37 @@ cultivationtype:701 a eCH-0265:CultivationType ;
     owl:disjointWith cultivationtype:735 .
 
 cultivationtype:702 a eCH-0265:CultivationType ;
-    schema:name "Äpfel"@de,
-        "Apples"@en,   
-        "Pommes"@fr,
-        "Mele"@it ;
-    rdfs:subClassOf cultivationtype:309 .
+    schema:name "Apfelanlage"@de,
+        "Apple orchard"@en,
+        "Verger de pommiers"@fr,
+        "Meleto"@it ;
+    schema:description "Obstanlage mit Äpfeln (Art. 22 Abs. 2 LBV)."@de,
+        "Culture fruitière de pommiers (art. 22, al. 2, OTerm)."@fr,
+        "Frutteto di meli (art. 22 cpv. 2 OTerm)."@it ;
+    rdfs:subClassOf cultivationtype:126,
+        cultivationtype:5 .
 
 cultivationtype:703 a eCH-0265:CultivationType ;
-    schema:name "Birnen"@de,
-        "Pears"@en,
-        "Poires"@fr,
-        "Pere"@it ;
-    rdfs:subClassOf cultivationtype:41 .
+    schema:name "Birnenanlage"@de,
+        "Pear orchard"@en,
+        "Verger de poiriers"@fr,
+        "Pereto"@it ;
+    schema:description "Obstanlage mit Birnen (Art. 22 Abs. 2 LBV)."@de,
+        "Culture fruitière de poiriers (art. 22, al. 2, OTerm)."@fr,
+        "Frutteto di peri (art. 22 cpv. 2 OTerm)."@it ;
+    rdfs:subClassOf cultivationtype:159,
+        cultivationtype:5 .
 
 cultivationtype:704 a eCH-0265:CultivationType ;
-    schema:name "Steinobst"@de,
-        "Stone fruit"@en,
-        "Fruits à noyaux"@fr,
-        "Frutta a nocciolo"@it ;
-    rdfs:subClassOf cultivationtype:5 .
+    schema:name "Steinobstanlage"@de,
+        "Stone fruit orchard"@en,
+        "Verger de fruits à noyaux"@fr,
+        "Frutteto a nocciolo"@it ;
+    schema:description "Obstanlage mit Steinobst (Art. 22 Abs. 2 LBV)."@de,
+        "Culture fruitière de fruits à noyaux (art. 22, al. 2, OTerm)."@fr,
+        "Frutteto di frutta a nocciolo (art. 22 cpv. 2 OTerm)."@it ;
+    rdfs:subClassOf cultivationtype:50,
+        cultivationtype:5 .
 
 cultivationtype:705 a eCH-0265:CultivationType ;
     schema:name "Mehrjährige Beeren"@de,
@@ -3868,14 +3900,16 @@ cultivationtype:921 a eCH-0265:CultivationType ;
         "Standard high-stem field fruit trees as points or areas"@en,
         "Arbres fruitiers champêtres haute-tige comme points ou surfaces"@fr,
         "Alberi da frutto ad alto fusto nei campi come punti o superfici"@it ;
-    rdfs:subClassOf cultivationtype:1320 .
+    rdfs:subClassOf cultivationtype:1320,
+        cultivationtype:285 .
 
 cultivationtype:922 a eCH-0265:CultivationType ;
     schema:name "Nussbäume als Punkte oder Flächen"@de,
         "Walnut trees as points or areas"@en,
         "Noyers comme points ou surfaces"@fr,
         "Noci come punti o superfici"@it ;
-    rdfs:subClassOf cultivationtype:1320 .
+    rdfs:subClassOf cultivationtype:1320,
+        cultivationtype:150 .
 
 cultivationtype:923 a eCH-0265:CultivationType ;
     schema:name "Edelkastanienbäume"@de,
@@ -4292,14 +4326,14 @@ cultivationtype:1040 a eCH-0265:CultivationType ;
          "Kiwifruit"@en,
         "Kiwi"@fr, 
         "Kiwi"@it ;
-    rdfs:subClassOf cultivationtype:731 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:1041 a eCH-0265:CultivationType ;
     schema:name "Kiwi hoher Ertrag"@de,
         "Kiwifruit high yield"@en,
         "Kiwi haut rendement"@fr,
         "Kiwi alta resa"@it ;
-    rdfs:subClassOf cultivationtype:731 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:1042 a eCH-0265:CultivationType ;
     schema:name "Kunstwiese intensiv"@de, 
@@ -6022,7 +6056,7 @@ cultivationtype:1317 a eCH-0265:CultivationType ;
         "Citrus fruits"@en,
         "Agrumes"@fr,
         "Agrumi"@it ;
-    rdfs:subClassOf cultivationtype:5 .
+    rdfs:subClassOf cultivationtype:285 .
 
 cultivationtype:1318 a eCH-0265:CultivationType ;
     schema:name "Freiland-Broccoli für den Frischmarkt"@de,
@@ -6041,6 +6075,14 @@ cultivationtype:1319 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:59,
         cultivationtype:545 ;
     owl:disjointWith cultivationtype:1313 .
+
+cultivationtype:1320 a eCH-0265:CultivationType ;
+    schema:name "Bäume"@de,
+        "Trees"@en,
+        "Arbres"@fr,
+        "Alberi"@it ;
+    schema:description "Einzeln stehende Bäume oder Baumgruppen wie etwa Hochstamm-Feldobstbäume, Nussbäume oder Alleen. Gesamte Obstanlagen und Selven zählen hier nicht dazu."@de ;
+    rdfs:subClassOf cultivationtype:20 .
 
 cultivationtype:1321 a eCH-0265:CultivationType ;
     schema:name "Übrige alternative Strauchbeeren"@de,
