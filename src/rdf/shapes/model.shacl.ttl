@@ -60,6 +60,26 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
             sh:minCount 1 
         ] ]
     ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A concept of a crop list that points to this cultivation type is named {`?value`}. The cultivation type must carry this name in the same language, as `schema:name`, `schema:alternateName` or `skos:hiddenLabel`."@en,
+            "Ein Konzept einer Kulturliste, das auf diesen Nutzungstyp verweist, heisst {`?value`}. Der Nutzungstyp muss diesen Namen in derselben Sprache führen, als `schema:name`, `schema:alternateName` oder `skos:hiddenLabel`."@de ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+            SELECT $this ?value
+            WHERE {
+                ?concept eCH-0265:exactMatch $this ;
+                    schema:name ?value .
+                BIND (LCASE(REPLACE(REPLACE(STR(?value), "^ +| +$", ""), " +", " ")) AS ?name)
+                FILTER NOT EXISTS {
+                    $this schema:name|schema:alternateName|skos:hiddenLabel ?label .
+                    FILTER (LANG(?label) = LANG(?value) && LCASE(STR(?label)) = ?name)
+                }
+            }
+        """ ;
+    ] ;
     sh:or (
         [ sh:property [ sh:path schema:description ; sh:maxCount 0 ] ]
         [ sh:property [ sh:path schema:description ; sh:minCount 4 ] ]
