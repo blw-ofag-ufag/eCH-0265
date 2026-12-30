@@ -875,14 +875,6 @@ cultivationtype:129 a eCH-0265:CultivationType ;
         "Pastinaca"@it ;
     rdfs:subClassOf cultivationtype:327 .
 
-cultivationtype:130 a eCH-0265:CultivationType ;
-    schema:name "Chicorée"@de,
-        "Witloof chicory"@en,
-        "Chicorée witloof"@fr,
-        "Cicoria belga"@it ;
-    schema:alternateName "Chicorée-endive"@fr ;
-    rdfs:subClassOf cultivationtype:95 .
-
 cultivationtype:131 a eCH-0265:CultivationType ;
     schema:name "Ribes Arten"@de,
         "Ribes species"@en,
@@ -968,7 +960,8 @@ cultivationtype:142 a eCH-0265:CultivationType ;
         "Sugarloaf chicory"@en,
         "Chicorée pain de sucre"@fr,
         "Cicoria pan di zucchero"@it ;
-    rdfs:subClassOf cultivationtype:141 .
+    rdfs:subClassOf cultivationtype:141,
+        cultivationtype:24 .
 
 cultivationtype:143 a eCH-0265:CultivationType ;
     schema:name "Gemüseportulak"@de,
@@ -2087,6 +2080,174 @@ cultivationtype:339 a eCH-0265:CultivationType ;
         "Convolvulacee"@it ;
     rdfs:subClassOf cultivationtype:22 .
 
+cultivationtype:341 a eCH-0265:CultivationType ;
+    schema:name "Knoblauch Freiland"@de,
+        "Garlic open field"@en,
+        "Ail de plein champ"@fr,
+        "Aglio di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:39,
+        cultivationtype:24 .
+
+cultivationtype:342 a eCH-0265:CultivationType ;
+    schema:name "Bodenkohlrabi Freiland"@de,
+        "Rutabaga open field"@en,
+        "Rutabaga de plein champ"@fr,
+        "Cavolo navone di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:84,
+        cultivationtype:24 .
+
+cultivationtype:343 a eCH-0265:CultivationType ;
+    schema:name "Federkohl Freiland"@de,
+        "Kale open field"@en,
+        "Chou frisé non pommé de plein champ"@fr,
+        "Cavolo piuma di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:87,
+        cultivationtype:24 .
+
+cultivationtype:344 a eCH-0265:CultivationType ;
+    schema:name "Schwarzwurzel Freiland"@de,
+        "Black salsify open field"@en,
+        "Scorsonère de plein champ"@fr,
+        "Scorzonera di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:92,
+        cultivationtype:24 .
+
+cultivationtype:345 a eCH-0265:CultivationType ;
+    schema:name "Basilikum Freiland"@de,
+        "Basil open field"@en,
+        "Basilic de plein champ"@fr,
+        "Basilico di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:106,
+        cultivationtype:24 .
+
+cultivationtype:346 a eCH-0265:CultivationType ;
+    schema:name "Pastinake Freiland"@de,
+        "Parsnip open field"@en,
+        "Panais de plein champ"@fr,
+        "Pastinaca di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:129,
+        cultivationtype:24 .
+
+cultivationtype:347 a eCH-0265:CultivationType ;
+    schema:name "Cima di Rapa Freiland"@de,
+        "Turnip broccoli open field"@en,
+        "Cima di rapa de plein champ"@fr,
+        "Cima di rapa di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:132,
+        cultivationtype:24 .
+
+cultivationtype:348 a eCH-0265:CultivationType ;
+    schema:name "Asia-Salate Freiland"@de,
+        "Asian salads open field"@en,
+        "Salades Asia de plein champ"@fr,
+        "Insalate asiatiche di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:139,
+        cultivationtype:24 .
+
+cultivationtype:349 a eCH-0265:CultivationType ;
+    schema:name "Rande Freiland"@de,
+        "Beetroot open field"@en,
+        "Betterave à salade de plein champ"@fr,
+        "Barbabietola di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:151,
+        cultivationtype:24 .
+
+cultivationtype:350 a eCH-0265:CultivationType ;
+    schema:name "Bohnenkraut Freiland"@de,
+        "Savory open field"@en,
+        "Sarriette de plein champ"@fr,
+        "Santoreggia di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:157,
+        cultivationtype:24 .
+
+cultivationtype:351 a eCH-0265:CultivationType ;
+    schema:name "Knollensellerie Freiland"@de,
+        "Celeriac open field"@en,
+        "Céleri-pomme de plein champ"@fr,
+        "Sedano rapa di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:158,
+        cultivationtype:24 .
+
+cultivationtype:352 a eCH-0265:CultivationType ;
+    schema:name "Zuckermais Freiland"@de,
+        "Sweet corn open field"@en,
+        "Maïs sucré de plein champ"@fr,
+        "Mais dolce di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:189,
+        cultivationtype:24 .
+
+cultivationtype:353 a eCH-0265:CultivationType ;
+    schema:name "Spitzwegerich Freiland"@de,
+        "Ribwort plantain open field"@en,
+        "Plantain lancéolé de plein champ"@fr,
+        "Piantaggine lanciuola di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:206,
+        cultivationtype:24 .
+
+cultivationtype:354 a eCH-0265:CultivationType ;
+    schema:name "Dill Freiland"@de,
+        "Dill open field"@en,
+        "Aneth de plein champ"@fr,
+        "Aneto di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:231,
+        cultivationtype:24 .
+
+cultivationtype:355 a eCH-0265:CultivationType ;
+    schema:name "Stangensellerie Freiland"@de,
+        "Stalk celery open field"@en,
+        "Céleri-branche de plein champ"@fr,
+        "Sedano da coste di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:271,
+        cultivationtype:24 .
+
+cultivationtype:356 a eCH-0265:CultivationType ;
+    schema:name "Knollenfenchel Freiland"@de,
+        "Florence fennel open field"@en,
+        "Fenouil bulbeux de plein champ"@fr,
+        "Finocchio dolce di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:273,
+        cultivationtype:24 .
+
+cultivationtype:357 a eCH-0265:CultivationType ;
+    schema:name "Zwiebeln Freiland"@de,
+        "Onions open field"@en,
+        "Oignon de plein champ"@fr,
+        "Cipolle di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:277,
+        cultivationtype:24 .
+
+cultivationtype:358 a eCH-0265:CultivationType ;
+    schema:name "Majoran Freiland"@de,
+        "Marjoram open field"@en,
+        "Marjolaine de plein champ"@fr,
+        "Maggiorana di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:295,
+        cultivationtype:24 .
+
+cultivationtype:359 a eCH-0265:CultivationType ;
+    schema:name "Melonen Freiland"@de,
+        "Melons open field"@en,
+        "Melons de plein champ"@fr,
+        "Meloni di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:297,
+        cultivationtype:24 .
+
+cultivationtype:360 a eCH-0265:CultivationType ;
+    schema:name "Wurzelpetersilie Freiland"@de,
+        "Turnip-rooted parsley open field"@en,
+        "Persil à grosse racine de plein champ"@fr,
+        "Prezzemolo tuberoso di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:306,
+        cultivationtype:24 .
+
+cultivationtype:361 a eCH-0265:CultivationType ;
+    schema:name "Pak-Choi Freiland"@de,
+        "Pak-choi open field"@en,
+        "Pakchoi de plein champ"@fr,
+        "Pak-Choi di pieno campo"@it ;
+    rdfs:subClassOf cultivationtype:325,
+        cultivationtype:24 .
+
 cultivationtype:400 a eCH-0265:CultivationType ;
     schema:name "Baby-Leaf"@de,
         "Baby-Leaf"@en,
@@ -2794,11 +2955,28 @@ cultivationtype:546 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:24 .
 
 cultivationtype:547 a eCH-0265:CultivationType ;
-    schema:name "Wurzeln der Treibzichorie"@de,
+    schema:name "Chicorée"@de,
+        "Chicory"@en,
+        "Chicorée"@fr,
+        "Cicoria"@it ;
+    schema:alternateName "Wurzeln der Treibzichorie"@de,
+        "Chicorée-Wurzeln"@de,
+        "Chicorée Wurzelanbau"@de,
+        "Salatzichorie"@de,
+        "Bleichzichorie"@de,
+        "Treibzichorie"@de,
+        "Brüsseler Endivie"@de,
+        "Brüsseler Salat"@de,
         "Chicory roots for forcing"@en,
+        "Witloof chicory"@en,
         "Racines de chicorée witloof"@fr,
-        "Radici di cicoria da forzatura"@it ;
-    rdfs:subClassOf cultivationtype:17 .
+        "Chicorée witloof"@fr,
+        "Chicorée-endive"@fr,
+        "Radici di cicoria da forzatura"@it,
+        "Cicoria belga"@it ;
+    schema:description "Anbau von Chicorée im Feld. Die Kultur wird wie eine Hackfrucht geführt: Gesät wird im Frühjahr, geerntet wird im Herbst die Wurzel. Das Blattgemüse entsteht erst danach, wenn die Sprosse im Dunkeln aus den Wurzeln getrieben werden. Das Treiben findet ausserhalb des Feldes statt und gehört nicht zu diesem Nutzungstyp, sondern zur landwirtschaftlichen Produktion in Gebäuden. Der Nutzungstyp zählt deshalb zu den Hackfrüchten und nicht zum Freilandgemüse, auch wenn die Nährstoffbilanz die Kultur in der Tabelle «Freilandgemüse» führt."@de ;
+    rdfs:subClassOf cultivationtype:17,
+        cultivationtype:95 .
 
 cultivationtype:548 a eCH-0265:CultivationType ;
     schema:name "Buchweizen"@de,
@@ -4381,14 +4559,16 @@ cultivationtype:1047 a eCH-0265:CultivationType ;
         "Early planted leek"@en,
         "Poireau plantation précoce"@fr, 
         "Porro piantagione precoce"@it ;
-    rdfs:subClassOf cultivationtype:323 .
+    rdfs:subClassOf cultivationtype:323,
+        cultivationtype:24 .
 
 cultivationtype:1048 a eCH-0265:CultivationType ;
     schema:name "Lauch spät gepflanzt"@de, 
         "Late planted leek"@en,
         "Poireau plantation tardive"@fr, 
         "Porro piantagione tardiva"@it ;
-    rdfs:subClassOf cultivationtype:323 .
+    rdfs:subClassOf cultivationtype:323,
+        cultivationtype:24 .
 
 cultivationtype:1049 a eCH-0265:CultivationType ;
     schema:name "Lauch geschützter Anbau"@de, 
@@ -4402,14 +4582,16 @@ cultivationtype:1050 a eCH-0265:CultivationType ;
         "Leeks sown"@en,
         "Poireau semé"@fr, 
         "Porro seminato"@it ;
-    rdfs:subClassOf cultivationtype:323 .
+    rdfs:subClassOf cultivationtype:323,
+        cultivationtype:24 .
 
 cultivationtype:1051 a eCH-0265:CultivationType ;
     schema:name "Lauch gepflanzt zur Überwinterung"@de,
         "Overwintered planted leek"@en,
         "Poireau planté pour hivernage"@fr,
         "Porro piantato per svernamento"@it ;
-    rdfs:subClassOf cultivationtype:323 .
+    rdfs:subClassOf cultivationtype:323,
+        cultivationtype:24 .
 
 cultivationtype:1052 a eCH-0265:CultivationType ;
     schema:name "Kleesamenproduktion"@de,
@@ -4468,7 +4650,8 @@ cultivationtype:1061 a eCH-0265:CultivationType ;
         "Marshmallow"@en,
         "Guimauve"@fr, 
         "Altea"@it ;
-    rdfs:subClassOf cultivationtype:553 .
+    rdfs:subClassOf cultivationtype:553,
+        cultivationtype:24 .
 
 cultivationtype:1062 a eCH-0265:CultivationType ;
     schema:name "Eisenkraut"@de, 
@@ -4545,14 +4728,16 @@ cultivationtype:1072 a eCH-0265:CultivationType ;
         "Parsley per additional cut"@en,
         "Persil par coupe supplémentaire"@fr,
         "Prezzemolo per ogni taglio supplementare"@it ;
-    rdfs:subClassOf cultivationtype:311 .
+    rdfs:subClassOf cultivationtype:311,
+        cultivationtype:24 .
 
 cultivationtype:1073 a eCH-0265:CultivationType ;
     schema:name "Petersilie bis zum ersten Schnitt"@de,
         "Parsley up to first cut"@en,
         "Persil jusqu'à la première coupe"@fr,
         "Prezzemolo fino al primo taglio"@it ;
-    rdfs:subClassOf cultivationtype:311 .
+    rdfs:subClassOf cultivationtype:311,
+        cultivationtype:24 .
 
 cultivationtype:1074 a eCH-0265:CultivationType ;
     schema:name "Kefen"@de,
@@ -4742,7 +4927,8 @@ cultivationtype:1098 a eCH-0265:CultivationType ;
         "Common mallow"@en,
         "Grande mauve"@fr,
         "Malva selvatica"@it ;
-    rdfs:subClassOf cultivationtype:553 .
+    rdfs:subClassOf cultivationtype:553,
+        cultivationtype:24 .
 
 cultivationtype:1099 a eCH-0265:CultivationType ;
     schema:name "Rucola 1 Schnitt geschützter Anbau"@de,
@@ -4777,28 +4963,32 @@ cultivationtype:1103 a eCH-0265:CultivationType ;
         "Various salad crops high yield"@en,
         "Salades diverses rendement élevé"@fr,
         "Insalate diverse resa elevata"@it ;
-    rdfs:subClassOf cultivationtype:320 .
+    rdfs:subClassOf cultivationtype:320,
+        cultivationtype:24 .
 
 cultivationtype:1104 a eCH-0265:CultivationType ;
     schema:name "Salate diverse mittlerer Ertrag"@de,
         "Various salad crops medium yield"@en,
         "Salades diverses rendement moyen"@fr,
         "Insalate diverse resa media"@it ;
-    rdfs:subClassOf cultivationtype:320 .
+    rdfs:subClassOf cultivationtype:320,
+        cultivationtype:24 .
 
 cultivationtype:1105 a eCH-0265:CultivationType ;
     schema:name "Wirz leicht"@de,
         "Savoy cabbage light"@en,
         "Chou de Milan léger"@fr,
         "Cavolo verza leggero"@it ;
-    rdfs:subClassOf cultivationtype:81 .
+    rdfs:subClassOf cultivationtype:81,
+        cultivationtype:24 .
 
 cultivationtype:1106 a eCH-0265:CultivationType ;
     schema:name "Wirz schwer"@de,
         "Savoy cabbage heavy"@en,
         "Chou de Milan lourd"@fr,
         "Cavolo verza pesante"@it ;
-    rdfs:subClassOf cultivationtype:81 .
+    rdfs:subClassOf cultivationtype:81,
+        cultivationtype:24 .
 
 cultivationtype:1107 a eCH-0265:CultivationType ;
     schema:name "Streueland und Torfland"@de,
@@ -4848,21 +5038,24 @@ cultivationtype:1114 a eCH-0265:CultivationType ;
         "Spinach 1 cut sown after mid-April"@en,
         "Épinard 1 coupe semé après la mi-avril"@fr,
         "Spinaci 1 taglio seminato dopo la metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:24 .
 
 cultivationtype:1115 a eCH-0265:CultivationType ;
     schema:name "Spinat 2 Schnitte nach Mitte April gesät"@de,
         "Spinach 2 cuts sown after mid-April"@en,
         "Épinard 2 coupes semé après la mi-avril"@fr,
         "Spinaci 2 tagli seminato dopo la metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:24 .
 
 cultivationtype:1116 a eCH-0265:CultivationType ;
     schema:name "Spinat 2 Schnitte vor Mitte April gesät"@de,
         "Spinach 2 cuts sown before mid-April"@en,
         "Épinard 2 coupes semé avant la mi-avril"@fr,
         "Spinaci 2 tagli seminato prima della metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:24 .
 
 cultivationtype:1117 a eCH-0265:CultivationType ;
     schema:name "Spinat Industrie 1 Schnitt vor Mitte April gesät"@de,
@@ -4912,7 +5105,8 @@ cultivationtype:1122 a eCH-0265:CultivationType ;
         "Spinach 1 cut sown before mid-April"@en,
         "Épinard 1 coupe semé avant la mi-avril"@fr,
         "Spinaci 1 taglio seminato prima della metà di aprile"@it ;
-    rdfs:subClassOf cultivationtype:250 .
+    rdfs:subClassOf cultivationtype:250,
+        cultivationtype:24 .
 
 cultivationtype:1123 a eCH-0265:CultivationType ;
     schema:name "Spinat geschützter Anbau"@de,
@@ -4936,7 +5130,8 @@ cultivationtype:1125 a eCH-0265:CultivationType ;
         "Storage cabbage"@en,
         "Chou pommé de garde"@fr,
         "Cavolo a testa da conservazione"@it ;
-    rdfs:subClassOf cultivationtype:413 .
+    rdfs:subClassOf cultivationtype:413,
+        cultivationtype:24 .
 
 cultivationtype:1126 a eCH-0265:CultivationType ;
     schema:name "Wenig intensiv genutzte Weiden"@de,
@@ -4983,7 +5178,8 @@ cultivationtype:1131 a eCH-0265:CultivationType ;
         "Sugarloaf chicory convenience"@en,
         "Chicorée pain de sucre convenience"@fr,
         "Cicoria pan di zucchero convenience"@it ;
-    rdfs:subClassOf cultivationtype:141 ;
+    rdfs:subClassOf cultivationtype:141,
+        cultivationtype:24 ;
     owl:disjointWith cultivationtype:142.
 
 cultivationtype:1132 a eCH-0265:CultivationType ;
@@ -5104,7 +5300,8 @@ cultivationtype:1147 a eCH-0265:CultivationType ;
         "Navets d'automne et de mai"@fr,
         "Rape autunnali e primaverili"@it ;
     schema:alternateName "Rüben Herbst-, Mai-"@de ;
-    rdfs:subClassOf cultivationtype:56 .
+    rdfs:subClassOf cultivationtype:56,
+        cultivationtype:24 .
 
 cultivationtype:1149 a eCH-0265:CultivationType ;
     schema:name "Bibernelle"@de,
@@ -5112,7 +5309,8 @@ cultivationtype:1149 a eCH-0265:CultivationType ;
         "Pimprenelle"@fr,
         "Pimpinella"@it ;
     schema:alternateName "Pimpinelle"@de ;
-    rdfs:subClassOf cultivationtype:553 .
+    rdfs:subClassOf cultivationtype:553,
+        cultivationtype:24 .
 
 cultivationtype:1150 a eCH-0265:CultivationType ;
     schema:name "Ehrenpreis"@de,
@@ -5164,7 +5362,8 @@ cultivationtype:1157 a eCH-0265:CultivationType ;
         "Winter spinach 2 cuts"@en,
         "Épinard d'hiver 2 coupes"@fr,
         "Spinaci invernali 2 tagli"@it ;
-    rdfs:subClassOf cultivationtype:1207 .
+    rdfs:subClassOf cultivationtype:1207,
+        cultivationtype:24 .
 
 cultivationtype:1158 a eCH-0265:CultivationType ;
     schema:name "Alternative Strauchbeeren"@de,
@@ -5328,7 +5527,8 @@ cultivationtype:1177 a eCH-0265:CultivationType ;
         "Chou de Bruxelles troncs exportés"@fr,
         "Cavoli di Bruxelles fusto principale asportato"@it ;
     schema:description "Rosenkohl, bei dem die Strünke mit der Ernte vom Feld abgeführt werden und nicht als Ernterückstand zurückbleiben."@de ;
-    rdfs:subClassOf cultivationtype:473 .
+    rdfs:subClassOf cultivationtype:473,
+        cultivationtype:24 .
 
 cultivationtype:1180 a eCH-0265:CultivationType ;
     schema:name "Aprikosenanlage hoher Ertrag"@de,
@@ -5342,21 +5542,24 @@ cultivationtype:1181 a eCH-0265:CultivationType ;
         "Cauliflower standard"@en,
         "Chou-fleur standard"@fr,
         "Cavolfiore standard"@it ;
-    rdfs:subClassOf cultivationtype:111 .
+    rdfs:subClassOf cultivationtype:111,
+        cultivationtype:24 .
 
 cultivationtype:1182 a eCH-0265:CultivationType ;
     schema:name "Blumenkohl früh"@de,
         "Early cauliflower"@en,
         "Chou-fleur précoce"@fr,
         "Cavolfiore precoce"@it ;
-    rdfs:subClassOf cultivationtype:111 .
+    rdfs:subClassOf cultivationtype:111,
+        cultivationtype:24 .
 
 cultivationtype:1183 a eCH-0265:CultivationType ;
     schema:name "Blumenkohl Verarbeitung"@de,
         "Processing cauliflower"@en,
         "Chou-fleur d'industrie"@fr,
         "Cavolfiore da industria"@it ;
-    rdfs:subClassOf cultivationtype:111 .
+    rdfs:subClassOf cultivationtype:111,
+        cultivationtype:24 .
 
 cultivationtype:1185 a eCH-0265:CultivationType ;
     schema:name "Brombeeren 2.0 kg/m2"@de,
@@ -5384,28 +5587,32 @@ cultivationtype:1188 a eCH-0265:CultivationType ;
         "Herbs annual large"@en,
         "Herbes annuelles grandes"@fr,
         "Erbe aromatiche annuali grandi"@it ;
-    rdfs:subClassOf cultivationtype:1286 .
+    rdfs:subClassOf cultivationtype:1286,
+        cultivationtype:24 .
 
 cultivationtype:1189 a eCH-0265:CultivationType ;
     schema:name "Kräuter 1-jährig mittel"@de,
         "Herbs annual medium"@en,
         "Herbes annuelles moyennes"@fr,
         "Erbe aromatiche annuali medie"@it ;
-    rdfs:subClassOf cultivationtype:1286 .
+    rdfs:subClassOf cultivationtype:1286,
+        cultivationtype:24 .
 
 cultivationtype:1190 a eCH-0265:CultivationType ;
     schema:name "Kräuter 1-jährig mittel-gross"@de,
         "Herbs annual medium-large"@en,
         "Herbes annuelles moyennes-grandes"@fr,
         "Erbe aromatiche annuali medio-grandi"@it ;
-    rdfs:subClassOf cultivationtype:1286 .
+    rdfs:subClassOf cultivationtype:1286,
+        cultivationtype:24 .
 
 cultivationtype:1191 a eCH-0265:CultivationType ;
     schema:name "Kräuter 1-jährig klein"@de,
         "Herbs annual small"@en,
         "Herbes annuelles petites"@fr,
         "Erbe aromatiche annuali piccole"@it ;
-    rdfs:subClassOf cultivationtype:1286 .
+    rdfs:subClassOf cultivationtype:1286,
+        cultivationtype:24 .
 
 cultivationtype:1192 a eCH-0265:CultivationType ;
     schema:name "Kräuter mehrjährig mittel-gross"@de,
@@ -5454,7 +5661,8 @@ cultivationtype:1208 a eCH-0265:CultivationType ;
         "Radishes 10 bunches/m2"@en,
         "Radis 10 bottes/m2"@fr,
         "Ravanelli 10 mazzi/m2"@it ;
-    rdfs:subClassOf cultivationtype:243 .
+    rdfs:subClassOf cultivationtype:243,
+        cultivationtype:24 .
 
 cultivationtype:1209 a eCH-0265:CultivationType ;
     schema:name "Rettich 18 Stk/m2 geschützter Anbau"@de,
@@ -5475,7 +5683,8 @@ cultivationtype:1211 a eCH-0265:CultivationType ;
         "Radish 8-9 pcs/m2"@en,
         "Radis blanc 8-9 pces/m2"@fr,
         "Ramolaccio 8-9 pz/m2"@it ;
-    rdfs:subClassOf cultivationtype:264 .
+    rdfs:subClassOf cultivationtype:264,
+        cultivationtype:24 .
 
 cultivationtype:1212 a eCH-0265:CultivationType ;
     schema:name "Himbeeren 1.5 kg/m2"@de,
@@ -5552,28 +5761,32 @@ cultivationtype:1224 a eCH-0265:CultivationType ;
         "Winter spinach 1 cut"@en,
         "Épinards d'hiver 1 coupe"@fr,
         "Spinaci invernali 1 taglio"@it ;
-    rdfs:subClassOf cultivationtype:1207 .
+    rdfs:subClassOf cultivationtype:1207,
+        cultivationtype:24 .
 
 cultivationtype:1225 a eCH-0265:CultivationType ;
     schema:name "Busch- und Handpflückbohnen"@de,
         "Bush or hand-picked beans"@en,
         "Haricots nains cueillis à la main"@fr,
         "Fagioli nani raccolti a mano"@it ;
-    rdfs:subClassOf cultivationtype:476 .
+    rdfs:subClassOf cultivationtype:476,
+        cultivationtype:24 .
 
 cultivationtype:1226 a eCH-0265:CultivationType ;
     schema:name "Karotten Verarbeitung und Lager hoher Ertrag"@de,
         "Carrots processing storage high yield"@en,
         "Carottes transformation garde haut rendement"@fr,
         "Carote trasformazione conservazione alta resa"@it ;
-    rdfs:subClassOf cultivationtype:107 .
+    rdfs:subClassOf cultivationtype:107,
+        cultivationtype:24 .
 
 cultivationtype:1227 a eCH-0265:CultivationType ;
     schema:name "Karotten Verarbeitung und Lager mittlerer Ertrag"@de,
         "Carrots processing storage medium yield"@en,
         "Carottes transformation garde rendement moyen"@fr,
         "Carote trasformazione conservazione resa media"@it ;
-    rdfs:subClassOf cultivationtype:107 .
+    rdfs:subClassOf cultivationtype:107,
+        cultivationtype:24 .
 
 cultivationtype:1228 a eCH-0265:CultivationType ;
     schema:name "Karotten Pariser"@de,
@@ -5589,7 +5802,8 @@ cultivationtype:1229 a eCH-0265:CultivationType ;
         "Carrots bunched early"@en,
         "Carottes en bottes précoces"@fr,
         "Carote a mazzi precoci"@it ;
-    rdfs:subClassOf cultivationtype:107 .
+    rdfs:subClassOf cultivationtype:107,
+        cultivationtype:24 .
 
 cultivationtype:1230 a eCH-0265:CultivationType ;
     schema:name "Sellerie Suppen- 40 Stk/m2 geschützter Anbau"@de,
@@ -5691,7 +5905,8 @@ cultivationtype:1251 a eCH-0265:CultivationType ;
         "Cabbage for processing sauerkraut"@en,
         "Chou à choucroute"@fr,
         "Cavolo per crauti"@it ;
-    rdfs:subClassOf cultivationtype:413 .
+    rdfs:subClassOf cultivationtype:413,
+        cultivationtype:24 .
 
 cultivationtype:1252 a eCH-0265:CultivationType ;
     schema:name "Schnittblumen gross"@de,
@@ -5726,7 +5941,8 @@ cultivationtype:1257 a eCH-0265:CultivationType ;
         "Arugula 1 cut"@en,
         "Roquette 1 coupe"@fr,
         "Rucola 1 taglio"@it ;
-    rdfs:subClassOf cultivationtype:278 .
+    rdfs:subClassOf cultivationtype:278,
+        cultivationtype:24 .
 
 cultivationtype:1258 a eCH-0265:CultivationType ;
     schema:name "Endivie Herbst- geschützter Anbau"@de,
@@ -5740,14 +5956,16 @@ cultivationtype:1259 a eCH-0265:CultivationType ;
         "Endive high yield"@en,
         "Endive à haut rendement"@fr,
         "Indivia ad alta resa"@it ;
-    rdfs:subClassOf cultivationtype:141 .
+    rdfs:subClassOf cultivationtype:141,
+        cultivationtype:24 .
 
 cultivationtype:1260 a eCH-0265:CultivationType ;
     schema:name "Endivie mittlerer Ertrag"@de,
         "Endive medium yield"@en,
         "Endive à rendement moyen"@fr,
         "Indivia a resa media"@it ;
-    rdfs:subClassOf cultivationtype:141 .
+    rdfs:subClassOf cultivationtype:141,
+        cultivationtype:24 .
 
 cultivationtype:1262 a eCH-0265:CultivationType ;
     schema:name "Corn-Cob-Mix"@de,
@@ -5780,14 +5998,16 @@ cultivationtype:1267 a eCH-0265:CultivationType ;
         "Fennel seeds 1-year"@en,
         "Graines de fenouil annuelles"@fr,
         "Semi di finocchio annuali"@it ;
-    rdfs:subClassOf cultivationtype:1266 .
+    rdfs:subClassOf cultivationtype:1266,
+        cultivationtype:24 .
 
 cultivationtype:1268 a eCH-0265:CultivationType ;
     schema:name "Rucola 2 Schnitte"@de,
         "Arugula 2 cuts"@en,
         "Roquette 2 coupes"@fr,
         "Rucola 2 tagli"@it ;
-    rdfs:subClassOf cultivationtype:278 .
+    rdfs:subClassOf cultivationtype:278,
+        cultivationtype:24 .
 
 cultivationtype:1269 a eCH-0265:CultivationType ;
     schema:name "Fenchelsamen mehrjährig"@de,
@@ -5801,7 +6021,8 @@ cultivationtype:1270 a eCH-0265:CultivationType ;
         "Early cabbage under foil"@en,
         "Chou précoce sous film"@fr,
         "Cavolo precoce sotto pellicola"@it ;
-    rdfs:subClassOf cultivationtype:413 .
+    rdfs:subClassOf cultivationtype:413,
+        cultivationtype:24 .
 
 cultivationtype:1273 a eCH-0265:CultivationType ;
     schema:name "Stachelbeeren 2.5 kg/m2"@de,

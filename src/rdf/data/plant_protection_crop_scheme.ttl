@@ -411,7 +411,7 @@ pp:130 a eCH-0265:PlantProtectionCrop ;
         "chicorée witloof (chicorée-endive)"@fr,
         "Cicoria belga"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:130 .
+    eCH-0265:exactMatch cultivationtype:547 .
 
 pp:131 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;
