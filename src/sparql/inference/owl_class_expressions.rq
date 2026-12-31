@@ -99,7 +99,10 @@ WHERE  {
 # is ruled out like this, 'Spargel' must be 'Freilandgemüse'.
 #
 # The query, from the outside in:
-#   - take each class X below a union and each operand of it as a candidate;
+#   - take each class X below a union and each operand of it as a candidate.
+#     The union may be anonymous, as the parent of a named class; the second
+#     branch reaches it for the sub-classes of that named class, which rule 1
+#     does not place below an anonymous class;
 #   - MINUS: drop the candidates that X is disjoint with. Disjointness is
 #     inherited: it is enough that a super-class of X and a super-class of
 #     the candidate are stated as disjoint;
@@ -113,10 +116,20 @@ WHERE  {
   {
     SELECT ?class ?operands (SAMPLE(?open) AS ?operand)
     WHERE {
-      ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+      { ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands }
+      UNION
+      { ?anonymous owl:unionOf ?operands .
+        FILTER(isBlank(?anonymous))
+        ?named rdfs:subClassOf ?anonymous .
+        ?class rdfs:subClassOf ?named }
       ?operands rdf:rest*/rdf:first ?open .
       MINUS {
-        ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+        { ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands }
+        UNION
+        { ?anonymous owl:unionOf ?operands .
+          FILTER(isBlank(?anonymous))
+          ?named rdfs:subClassOf ?anonymous .
+          ?class rdfs:subClassOf ?named }
         ?operands rdf:rest*/rdf:first ?open .
         ?class rdfs:subClassOf? ?a .
         ?open rdfs:subClassOf? ?b .

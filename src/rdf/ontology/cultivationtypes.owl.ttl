@@ -87,8 +87,8 @@ cultivationtype:4 a eCH-0265:CultivationType ;
         "Areas planted with vines, including productive and young vines."@en,
         "Surfaces plantées de vignes, y compris les vignes en production et les jeunes vignes."@fr,
         "Superfici coltivate a vite, comprese le viti in produzione e le viti giovani."@it ;
-    rdfs:subClassOf cultivationtype:465 ;
-    owl:unionOf ( cultivationtype:701 cultivationtype:735 ) .
+    skos:editorialNote "Not defined as the union of the direct payment types 701 and 735: a third code for vines exists (717), so the two do not exhaust the type by their meaning."@en ;
+    rdfs:subClassOf cultivationtype:465 .
 
 cultivationtype:5 a eCH-0265:CultivationType ;
     schema:name "Obstanlagen"@de,
@@ -173,7 +173,8 @@ cultivationtype:14 a eCH-0265:CultivationType ;
         "Growing of cereal species of the grass family (Poaceae), such as wheat, barley, rye, oats or spelt. As a rule, the grains are harvested as food or feed."@en,
         "Culture d'espèces céréalières de la famille des graminées (Poaceae), comme le blé, l'orge, le seigle, l'avoine ou l'épeautre. En règle générale, les grains sont récoltés pour l'alimentation humaine ou animale."@fr,
         "Coltivazione di specie cerealicole della famiglia delle graminacee (Poaceae), come frumento, orzo, segale, avena o spelta. Di regola si raccoglie la granella per l'alimentazione umana o animale."@it ;
-    rdfs:subClassOf cultivationtype:466 .
+    rdfs:subClassOf cultivationtype:466 ;
+    owl:disjointWith cultivationtype:16 .
 
 cultivationtype:15 a eCH-0265:CultivationType ;
     schema:name "Leguminosen"@de,
@@ -242,11 +243,7 @@ cultivationtype:22 a eCH-0265:CultivationType ;
         "Culture maraîchère"@fr,
         "Orticoltura"@it ;
     rdfs:subClassOf cultivationtype:464, cultivationtype:1171 ;
-    owl:unionOf (
-        cultivationtype:23
-        cultivationtype:24
-        cultivationtype:540
-    ) .
+    owl:unionOf ( cultivationtype:23 cultivationtype:24 ) .
 
 cultivationtype:23 a eCH-0265:CultivationType ;
     schema:name "Gemüsekulturen in geschütztem Anbau"@de,
@@ -1402,7 +1399,8 @@ cultivationtype:198 a eCH-0265:CultivationType ;
         "Prugno"@it ;
     schema:alternateName "Pruneau"@fr ;
     skos:hiddenLabel "prunier (pruneau)"@fr ;
-    rdfs:subClassOf cultivationtype:113 .
+    rdfs:subClassOf cultivationtype:113 ;
+    owl:disjointWith cultivationtype:259 .
 
 cultivationtype:199 a eCH-0265:CultivationType ;
     schema:name "Zier- und Sportrasen"@de,
@@ -2790,7 +2788,8 @@ cultivationtype:469 a eCH-0265:CultivationType ;
     schema:alternateName "Freilandbeeren"@de,
         "Freiland-Beeren"@de ;
     rdfs:subClassOf cultivationtype:471 ;
-    owl:unionOf ( cultivationtype:551 cultivationtype:705 ) .
+    owl:unionOf ( cultivationtype:551 cultivationtype:705 ) ;
+    owl:disjointWith cultivationtype:470 .
 
 cultivationtype:470 a eCH-0265:CultivationType ;
     schema:name "Beerenkulturen in geschütztem Anbau"@de,
@@ -2813,7 +2812,7 @@ cultivationtype:471 a eCH-0265:CultivationType ;
         "Coltivazione di bacche per la produzione di derrate alimentari."@it ;
     skos:editorialNote "Corresponds to the scope of berry growing in the plant protection register, which is decisive for the assessment of residues."@en ;
     rdfs:subClassOf cultivationtype:465 ;
-    owl:unionOf ( cultivationtype:470 cultivationtype:551 cultivationtype:469 ) .
+    owl:unionOf ( cultivationtype:470 cultivationtype:469 ) .
 
 cultivationtype:472 a eCH-0265:CultivationType ;
     schema:name "Aprikose"@de,
@@ -3052,7 +3051,8 @@ cultivationtype:509 a eCH-0265:CultivationType ;
         "Growing of rice on open land."@en,
         "Culture de riz en plein champ."@fr,
         "Coltivazione di riso in pieno campo."@it ;
-    rdfs:subClassOf cultivationtype:14 .
+    rdfs:subClassOf cultivationtype:14 ;
+    owl:unionOf ( cultivationtype:520 cultivationtype:529 ) .
 
 cultivationtype:510 a eCH-0265:CultivationType ;
     schema:name "Hartweizen"@de,
@@ -3345,7 +3345,9 @@ cultivationtype:540 a eCH-0265:CultivationType ;
         "chickpea"@en,
         "pois chiche"@fr,
         "cece"@it ;
-    rdfs:subClassOf cultivationtype:15 .
+    skos:editorialNote "The plant protection register lists chickpeas under vegetable growing. The type is therefore below «Gemüse, Kräuter und Kürbisgewächse» (1171), but not below «Gemüsebau» (22): the direct payment crop is an arable grain legume."@en ;
+    rdfs:subClassOf cultivationtype:15,
+        cultivationtype:1171 .
 
 cultivationtype:541 a eCH-0265:CultivationType ;
     schema:name "Tabak"@de,
@@ -3364,7 +3366,9 @@ cultivationtype:542 a eCH-0265:CultivationType ;
         "Growing of millet, without sorghum."@en,
         "Culture de millet, sans le sorgho."@fr,
         "Coltivazione di miglio, senza il sorgo."@it ;
-    rdfs:subClassOf cultivationtype:14 .
+    skos:editorialNote "The union of grain and whole-plant use holds for a harvested crop: either the grain or the whole plant is harvested."@en ;
+    rdfs:subClassOf cultivationtype:14 ;
+    owl:unionOf ( cultivationtype:578 cultivationtype:579 ) .
 
 cultivationtype:543 a eCH-0265:CultivationType ;
     schema:name "Siliertes Getreide"@de,
@@ -3433,9 +3437,9 @@ cultivationtype:547 a eCH-0265:CultivationType ;
         "Growing of chicory in the field. It is sown in spring, and the root is harvested in autumn. The leaf vegetable only develops afterwards, when the roots are forced in the dark, which belongs to «Agricultural production inside buildings»."@en,
         "Culture de chicorée en plein champ. Le semis a lieu au printemps et la racine est récoltée en automne. Le légume-feuille ne se forme qu'ensuite, lors du forçage des racines à l'obscurité, qui relève de la «Production agricole en bâtiments»."@fr,
         "Coltivazione di cicoria in campo. La semina avviene in primavera e la radice è raccolta in autunno. L'ortaggio a foglia si forma solo in seguito, con la forzatura delle radici al buio, che rientra nella «Produzione agricola in edifici»."@it ;
-    skos:editorialNote "Placed below root crops and not below open-field vegetables, because the field crop is grown like a root crop; the nutrient balance lists it in the table of open-field vegetables (see #577)."@en ;
+    skos:editorialNote "Placed below root crops and not below open-field vegetables, because the field crop is grown like a root crop; the nutrient balance lists it in the table of open-field vegetables. For the same reason it is below «Gemüse, Kräuter und Kürbisgewächse» (1171) and not below «Gemüsebau» (22): a vegetable crop on arable land would be an open-field vegetable."@en ;
     rdfs:subClassOf cultivationtype:17,
-        cultivationtype:95 .
+        cultivationtype:1171 .
 
 cultivationtype:548 a eCH-0265:CultivationType ;
     schema:name "Buchweizen"@de,
@@ -3450,7 +3454,9 @@ cultivationtype:549 a eCH-0265:CultivationType ;
         "Sorgho"@fr,
         "Sorgo"@it ;
     skos:hiddenLabel "Sorgho commun"@fr ;
-    rdfs:subClassOf cultivationtype:14 .
+    skos:editorialNote "The union of grain and whole-plant use holds for a harvested crop: either the grain or the whole plant is harvested."@en ;
+    rdfs:subClassOf cultivationtype:14 ;
+    owl:unionOf ( cultivationtype:580 cultivationtype:581 ) .
 
 cultivationtype:550 a eCH-0265:CultivationType ;
     schema:name "Übrige Ackerfläche"@de,
@@ -4158,6 +4164,7 @@ cultivationtype:701 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Reben"@de,
         "Vignes"@fr,
         "Vigna"@it ;
+    rdfs:subClassOf cultivationtype:4 ;
     owl:disjointWith cultivationtype:735 .
 
 cultivationtype:702 a eCH-0265:CultivationType ;
@@ -4386,7 +4393,8 @@ cultivationtype:722 a eCH-0265:CultivationType ;
         "Vivai viticoli"@it ;
     skos:hiddenLabel "Baumschule von Reben"@de,
         "Pépinière viticoles"@fr ;
-    rdfs:subClassOf cultivationtype:750 .
+    rdfs:subClassOf cultivationtype:750,
+        cultivationtype:1065 .
 
 cultivationtype:723 a eCH-0265:CultivationType ;
     schema:name "Baumschulen von Obst und Beeren"@de,
@@ -4394,7 +4402,8 @@ cultivationtype:723 a eCH-0265:CultivationType ;
         "Pépinière de fruits et de baies"@fr,
         "Vivaio di alberi da frutto e bacche"@it ;
     skos:hiddenLabel "Baumschule von Obst und Beeren"@de ;
-    rdfs:subClassOf cultivationtype:750 .
+    rdfs:subClassOf cultivationtype:750,
+        cultivationtype:1065 .
 
 cultivationtype:724 a eCH-0265:CultivationType ;
     schema:name "Übrige Baumschulen für Rosen und Zierstauden"@de,
@@ -4404,7 +4413,8 @@ cultivationtype:724 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Übrige Baumschulen (Rosen, Zierstauden, usw.)"@de,
         "Autres pépinières (rosiers, plantes ornementales, etc.)"@fr,
         "Altri vivai (rose, arbusti ornamentali, ecc.)"@it ;
-    rdfs:subClassOf cultivationtype:750 .
+    rdfs:subClassOf cultivationtype:750,
+        cultivationtype:1065 .
 
 cultivationtype:725 a eCH-0265:CultivationType ;
     schema:name "Permakultur"@de,
@@ -4442,6 +4452,7 @@ cultivationtype:735 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Reben (regionsspezifische Biodiversitätsförderfläche)"@de,
         "Vignes (surfaces de promotion de la biodiversité spécifiques à la région)"@fr,
         "Vigna (superfici per la promozione della biodiversità specifiche di una regione)"@it ;
+    rdfs:subClassOf cultivationtype:4 ;
     eCH-0265:managementIntensity intensity:Extensive .
 
 cultivationtype:736 a eCH-0265:CultivationType ;
@@ -4703,7 +4714,7 @@ cultivationtype:895 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Übrige Flächen innerhalb der LN, beitragsberechtigt"@de,
         "Autres surfaces dans la SAU donnant droit aux contributions"@fr,
         "Altre superfici all'interno della SAU, aventi diritto ai contributi"@it ;
-    skos:editorialNote "The direct payment list names code 895 «Übrige Flächen innerhalb der LN, beitragsberechtigt», which is the former name of code 897. According to the FOAG document «Minimale Geodatenmodelle Landwirtschaftliche Bewirtschaftung» of 1 June 2012, code 895 was «Weitere ökologische Ausgleichsflächen in der LN»; the German name of this type follows that source. The names in the other languages, the name of the crop and the parent of this type are not corrected yet (see #579)."@en ;
+    skos:editorialNote "The direct payment list names code 895 «Übrige Flächen innerhalb der LN, beitragsberechtigt», which is the former name of code 897. According to the FOAG document «Minimale Geodatenmodelle Landwirtschaftliche Bewirtschaftung» of 1 June 2012, code 895 was «Weitere ökologische Ausgleichsflächen in der LN»; the German name of this type follows that source. The names in the other languages, the name of the crop and the parent of this type are not corrected yet."@en ;
     rdfs:subClassOf cultivationtype:21 .
 
 cultivationtype:897 a eCH-0265:CultivationType ;
@@ -5627,8 +5638,8 @@ cultivationtype:1065 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Baumschule"@de,
         "pépinière"@fr,
         "Vivaio"@it ;
-    rdfs:subClassOf eCH-0265:Cultivation ;
-    owl:unionOf ( cultivationtype:722 cultivationtype:723 cultivationtype:724 ) .
+    skos:editorialNote "Not defined as the union of the direct payment types for nurseries, because one of them is a residual type («Übrige …»). Nurseries are permanent crops (Art. 22 para. 1 let. g LBV)."@en ;
+    rdfs:subClassOf cultivationtype:6 .
 
 cultivationtype:1066 a eCH-0265:CultivationType ;
     schema:name "Baumschulen für den Erwerbsobstbau mit hoher Pflanzendichte"@de,
@@ -7208,7 +7219,7 @@ cultivationtype:1240 a eCH-0265:CultivationType ;
         "Growing of German chamomile as a medicinal plant."@en,
         "Culture de camomille vraie comme plante médicinale."@fr,
         "Coltivazione di camomilla comune come pianta medicinale."@it ;
-    skos:editorialNote "The nutrient balance calculation service lists it under permanent crops although the plant is annual; the classification follows this source (see #571)."@en ;
+    skos:editorialNote "The nutrient balance calculation service lists it under permanent crops although the plant is annual; the classification follows this source."@en ;
     rdfs:subClassOf cultivationtype:83, cultivationtype:706 .
 
 cultivationtype:1242 a eCH-0265:CultivationType ;
