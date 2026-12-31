@@ -43,23 +43,7 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         "Nutzungstyp"@de ;
     rdfs:comment "Die Kernklasse für die Klassifikation von «Kulturen», bzw. Landnutzungen. Eine (teilweise) Übersetzung anderer Kulturarten ist über die mit dieser Klasse modellierte Hierarchie möglich. Für die allgemeine Hierarchiemodellierung wird das [*RDF-Schema* (RDFS)](https://www.w3.org/TR/rdf-schema/) sowie die [*Web Ontology Language* (OWL)](https://www.w3.org/TR/owl-guide/) verwendet."@de ;
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:intersectionOf owl:unionOf owl:equivalentClass skos:exactMatch skos:broadMatch skos:narrowMatch eCH-0265:managementIntensity schema:image ) ;
-    # Require AT LEAST ONE of the following relationships:
-    # - a parent class (rdfs:subClassOf),
-    # - an intersection definition (owl:intersectionOf),
-    # - or being part of a parent's unionOf list (^owl:unionOf).
-    sh:or (
-        [ sh:property [ sh:path rdfs:subClassOf ; sh:minCount 1 ] ]
-        [ sh:property [ sh:path owl:intersectionOf ; sh:minCount 1 ] ]
-        [ sh:property [ 
-            sh:path (
-                [ sh:inversePath rdf:first ]
-                [ sh:zeroOrMorePath [ sh:inversePath rdf:rest ] ]
-                [ sh:inversePath owl:unionOf ]
-            ) ; 
-            sh:minCount 1 
-        ] ]
-    ) ;
+    sh:ignoredProperties ( rdf:type skos:exactMatch skos:broadMatch skos:narrowMatch eCH-0265:managementIntensity schema:image ) ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:message "A concept of a crop list that points to this cultivation type is named {`?value`}. The cultivation type must carry this name in the same language, as `schema:name`, `schema:alternateName` or `skos:hiddenLabel`."@en,
@@ -164,17 +148,55 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
         sh:order 7 ;
         sh:name "Parent cultivation type"@en,
             "Übergeordneter Nutzungstyp"@de ;
+        sh:description "Ein Nutzungstyp, zu dem jede Nutzung dieses Typs ebenfalls gehört. Statt eines Nutzungstyps kann eine anonyme Klasse mit einer Liste (`owl:unionOf`) stehen: Jede Nutzung dieses Typs gehört dann zu einem der aufgezählten Nutzungstypen (unvollständige Vereinigung). Jeder Nutzungstyp hat mindestens einen übergeordneten Typ; die obersten sind `eCH-0265:Cultivation` untergeordnet."@de,
+            "A cultivation type to which every cultivation of this type belongs as well. Instead of a cultivation type, the value can be an anonymous class with a list (`owl:unionOf`): every cultivation of this type then belongs to one of the listed cultivation types (incomplete union). Every cultivation type has at least one parent; the top ones are sub-classes of `eCH-0265:Cultivation`."@en ;
         sh:path rdfs:subClassOf ;
+        sh:minCount 1 ;
         sh:or (
             [ sh:class eCH-0265:CultivationType ]
             [ sh:hasValue eCH-0265:Cultivation ]
-            [ 
+            [
                 sh:nodeKind sh:BlankNode ;
-                sh:class owl:Class ]
+                sh:class owl:Class ;
+                sh:property [ sh:path owl:unionOf ; sh:minCount 1 ; sh:maxCount 1 ] ;
+                sh:property [ sh:path owl:intersectionOf ; sh:maxCount 0 ] ;
+                sh:property [
+                    sh:path ( owl:unionOf [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+                    sh:class eCH-0265:CultivationType ;
+                    sh:nodeKind sh:IRI ;
+                    sh:minCount 2 ;
+                ] ;
+            ]
         ) ;
     ],
     [
         sh:order 8 ;
+        sh:name "Definition by other cultivation types"@en,
+            "Definition durch andere Nutzungstypen"@de ;
+        sh:description "Sagt, dass der Nutzungstyp genau einer Kombination anderer Nutzungstypen entspricht. Der Wert ist immer eine anonyme Klasse mit genau einer Liste von mindestens zwei Nutzungstypen: `owl:intersectionOf` (der Typ ist, was allen aufgezählten Typen gemeinsam ist) oder `owl:unionOf` (der Typ besteht aus nichts anderem als den aufgezählten Typen; vollständige Vereinigung). `owl:intersectionOf` und `owl:unionOf` stehen nie direkt am Nutzungstyp."@de,
+            "States that the cultivation type is exactly a combination of other cultivation types. The value is always an anonymous class with exactly one list of at least two cultivation types: `owl:intersectionOf` (the type is what all listed types have in common) or `owl:unionOf` (the type is nothing but the listed types; complete union). `owl:intersectionOf` and `owl:unionOf` are never placed directly on the cultivation type."@en ;
+        sh:path owl:equivalentClass ;
+        sh:maxCount 2 ;
+        sh:nodeKind sh:BlankNode ;
+        sh:class owl:Class ;
+        # The anonymous class carries exactly one list, of at least two cultivation types.
+        sh:and (
+            [
+                sh:xone (
+                    [ sh:property [ sh:path owl:intersectionOf ; sh:minCount 1 ; sh:maxCount 1 ] ]
+                    [ sh:property [ sh:path owl:unionOf ; sh:minCount 1 ; sh:maxCount 1 ] ]
+                ) ;
+                sh:property [
+                    sh:path ( [ sh:alternativePath ( owl:intersectionOf owl:unionOf ) ] [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+                    sh:class eCH-0265:CultivationType ;
+                    sh:nodeKind sh:IRI ;
+                    sh:minCount 2 ;
+                ] ;
+            ]
+        ) ;
+    ],
+    [
+        sh:order 9 ;
         sh:name "Disjunkter Nutzungstyp"@de,
             "Disjoint cultivation type"@en ;
         sh:path owl:disjointWith ;

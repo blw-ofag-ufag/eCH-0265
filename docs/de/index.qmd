@@ -765,6 +765,7 @@ class "eCH-0265:CultivationType" as CT {
   skos:definition : rdf:langString [0..3]
   schema:description : rdf:langString [0..4]
   skos:editorialNote : rdf:langString [0..1]
+  owl:equivalentClass : owl:Class [0..2]
 }
 
 DZK --> DZC : skos:broader [0..1]
