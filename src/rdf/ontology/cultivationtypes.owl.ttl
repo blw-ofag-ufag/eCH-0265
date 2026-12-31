@@ -253,11 +253,8 @@ cultivationtype:23 a eCH-0265:CultivationType ;
         "Vegetable crops in protected cultivation"@en,
         "Cultures maraîchères sous abri"@fr,
         "Colture orticole in coltura protetta"@it ;
-    rdfs:subClassOf cultivationtype:22 ;
-    owl:unionOf (
-        cultivationtype:801
-        cultivationtype:806
-    ) .
+    owl:intersectionOf ( cultivationtype:22 cultivationtype:7 ) ;
+    owl:unionOf ( cultivationtype:801 cultivationtype:806 ) .
 
 cultivationtype:24 a eCH-0265:CultivationType ;
     schema:name "Freilandgemüse"@de,
@@ -1889,7 +1886,8 @@ cultivationtype:276 a eCH-0265:CultivationType ;
         "Greenhouse cucumbers"@en,
         "Concombre de serre"@fr,
         "Cetriolo olandese"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:32 ) .
+    skos:editorialNote "Defined as cucumbers in protected cultivation: the term «Gewächshaus» of the plant protection register is read as protected cultivation in general."@en ;
+    owl:intersectionOf ( cultivationtype:32 cultivationtype:7 ) .
 
 cultivationtype:277 a eCH-0265:CultivationType ;
     schema:name "Zwiebeln"@de,
@@ -2535,6 +2533,19 @@ cultivationtype:361 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:325,
         cultivationtype:24 .
 
+cultivationtype:362 a eCH-0265:CultivationType ;
+    schema:name "Bodenkultur"@de,
+        "Soil culture"@en,
+        "Culture en terre"@fr,
+        "Coltura al suolo"@it ;
+    schema:alternateName "Erdkultur"@de ;
+    schema:description "Anbau im gewachsenen Boden, im Unterschied zum bodenunabhängigen Anbau auf Substrat, Pflanztischen oder -gestellen."@de,
+        "Growing in the native soil, as opposed to soilless growing on substrate, tables or racks."@en,
+        "Culture dans le sol naturel, à la différence de la culture hors-sol sur substrat, sur tables ou sur étagères."@fr,
+        "Coltivazione nel terreno naturale, a differenza della coltivazione fuori suolo su substrato, su tavoli o su scaffali."@it ;
+    skos:editorialNote "The nutrient balance uses «Erdkultur» and «Bodenkultur» for this feature; French («culture en terre») and Italian («coltura al suolo») have one term for both, so they are treated as the same. The LBV has no definition. The direct payments say «im gewachsenen Boden» (codes 811 and 813)."@en ;
+    rdfs:subClassOf eCH-0265:Cultivation .
+
 cultivationtype:400 a eCH-0265:CultivationType ;
     schema:name "Baby-Leaf"@de,
         "Baby-Leaf"@en,
@@ -2786,7 +2797,7 @@ cultivationtype:470 a eCH-0265:CultivationType ;
         "Protected berry cultivation"@en,
         "Cultures de baies sous abri"@fr,
         "Coltivazione protetta di bacche"@it ;
-    rdfs:subClassOf cultivationtype:830 .
+    rdfs:subClassOf cultivationtype:7 .
 
 cultivationtype:471 a eCH-0265:CultivationType ;
     schema:name "Beerenbau"@de,
@@ -4483,7 +4494,8 @@ cultivationtype:801 a eCH-0265:CultivationType ;
         "Cultures maraîchères sous abri avec fondations permanentes"@fr,
         "Colture orticole in serre con fondamenta fisse"@it ;
     skos:hiddenLabel "Cultures maraîchères sous serres avec fondations permanentes"@fr ;
-    rdfs:subClassOf cultivationtype:830, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:7,
+        cultivationtype:465 .
 
 cultivationtype:802 a eCH-0265:CultivationType ;
     schema:name "Übrige Spezialkulturen in Gewächshäusern mit festem Fundament"@de,
@@ -4491,7 +4503,8 @@ cultivationtype:802 a eCH-0265:CultivationType ;
         "Autres cultures spécialisées en serres à fondations fixes"@fr,
         "Altre colture speciali in serre con fondamenta fisse"@it ;
     skos:hiddenLabel "Autres cultures spéciales sous serres avec fondations permanentes"@fr ;
-    rdfs:subClassOf cultivationtype:830, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:7,
+        cultivationtype:465 .
 
 cultivationtype:803 a eCH-0265:CultivationType ;
     schema:name "Gärtnerische Kulturen in Gewächshäusern mit festem Fundament"@de,
@@ -4499,7 +4512,7 @@ cultivationtype:803 a eCH-0265:CultivationType ;
         "Cultures horticoles sous abri avec fondations permanentes"@fr,
         "Floricoltura in serre con fondamenta fisse"@it ;
     skos:hiddenLabel "Cultures horticoles sous serres avec fondations permanentes"@fr ;
-    rdfs:subClassOf cultivationtype:830 .
+    rdfs:subClassOf cultivationtype:7 .
 
 cultivationtype:804 a eCH-0265:CultivationType ;
     schema:name "Beerenkulturen in Gewächshäusern mit festem Fundament"@de,
@@ -4526,7 +4539,8 @@ cultivationtype:806 a eCH-0265:CultivationType ;
         "Vegetable crops in protected cultivation without permanent foundations"@en,
         "Cultures maraîchères sous abri sans fondations permanentes"@fr,
         "Colture orticole in serre senza fondamenta fisse"@it ;
-    rdfs:subClassOf cultivationtype:830, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:7,
+        cultivationtype:465 .
 
 cultivationtype:807 a eCH-0265:CultivationType ;
     schema:name "Übrige Spezialkulturen in geschütztem Anbau ohne festes Fundament"@de,
@@ -4534,7 +4548,8 @@ cultivationtype:807 a eCH-0265:CultivationType ;
         "Autres cultures spéciales sous abri sans fondations permanentes"@fr,
         "Altre colture speciali in serre senza fondamenta fisse"@it ;
     skos:hiddenLabel "Altre colture speciali coltivate al coperto senza fondamenta fisse"@it ;
-    rdfs:subClassOf cultivationtype:830, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:7,
+        cultivationtype:465 .
 
 cultivationtype:808 a eCH-0265:CultivationType ;
     schema:name "Gärtnerische Kulturen in geschütztem Anbau ohne festes Fundament"@de,
@@ -4542,14 +4557,14 @@ cultivationtype:808 a eCH-0265:CultivationType ;
         "Cultures horticoles sous abri sans fondations permanentes"@fr,
         "Floricoltura in serre senza fondamenta fisse"@it ;
     skos:hiddenLabel "Floricoltura al coperto senza fondamenta fisse"@it ;
-    rdfs:subClassOf cultivationtype:830 .
+    rdfs:subClassOf cultivationtype:7 .
 
 cultivationtype:810 a eCH-0265:CultivationType ;
     schema:name "Pilze in geschütztem Anbau mit festem Fundament"@de,
         "Mushrooms in protected cultivation with permanent foundations"@en,
         "Champignons sous abri avec fondations permanentes"@fr,
         "Funghi coltivati al coperto con fondamenta fisse"@it ;
-    rdfs:subClassOf cultivationtype:830 .
+    rdfs:subClassOf cultivationtype:7 .
 
 cultivationtype:811 a eCH-0265:CultivationType ;
     schema:name "Gemüsekulturen in geschütztem Anbau ohne festes Fundament im gewachsenen Boden"@de,
@@ -4559,7 +4574,9 @@ cultivationtype:811 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Gemüsekulturen in geschütztem Anbau ohne festes Fundament, im gewachsenen Boden"@de,
         "Cultures maraîchères sous abri sans fondations permanentes, sur sol naturel"@fr,
         "Colture orticole coltivate al coperto senza fondamenta fisse, nel terreno naturale"@it ;
-    rdfs:subClassOf cultivationtype:806, cultivationtype:465 .
+    rdfs:subClassOf cultivationtype:806,
+        cultivationtype:465,
+        cultivationtype:362 .
 
 cultivationtype:812 a eCH-0265:CultivationType ;
     schema:name "Gemüsekulturen in geschütztem Anbau ohne festes Fundament auf Pflanztischen oder -gestellen"@de,
@@ -4580,7 +4597,8 @@ cultivationtype:813 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Beerenkulturen in geschütztem Anbau ohne festes Fundament, im gewachsenen Boden"@de,
         "Cultures de petits fruits sous abri sans fondations permanentes, sur sol naturel"@fr,
         "Colture di bacche coltivate al coperto senza fondamenta fisse, nel terreno naturale"@it ;
-    rdfs:subClassOf cultivationtype:470 .
+    rdfs:subClassOf cultivationtype:470,
+        cultivationtype:362 .
 
 cultivationtype:814 a eCH-0265:CultivationType ;
     schema:name "Beerenkulturen in geschütztem Anbau ohne festes Fundament auf Pflanztischen oder -gestellen"@de,
@@ -4621,7 +4639,7 @@ cultivationtype:848 a eCH-0265:CultivationType ;
         "Other protected crops with permanent foundations"@en,
         "Autres cultures sous abri avec fondations permanentes"@fr,
         "Altre colture coltivate al coperto con fondamenta fisse"@it ;
-    rdfs:subClassOf cultivationtype:830 .
+    rdfs:subClassOf cultivationtype:7 .
 
 cultivationtype:849 a eCH-0265:CultivationType ;
     schema:name "Nicht beitragsberechtigte übrige Kulturen in geschütztem Anbau ohne festes Fundament"@de,
@@ -4631,7 +4649,7 @@ cultivationtype:849 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Übrige Kulturen in geschütztem Anbau ohne festes Fundament, nicht beitragsberechtigt"@de,
         "Autres cultures sous abri sans fondations permanentes ne donnant pas droit aux contributions"@fr,
         "Altre colture coltivate al coperto senza fondamenta fisse, non aventi diritto ai contributi"@it ;
-    rdfs:subClassOf cultivationtype:7 .
+    rdfs:subClassOf cultivationtype:840 .
 
 cultivationtype:851 a eCH-0265:CultivationType ;
     schema:name "Streueflächen in der landwirtschaftlichen Nutzfläche"@de,
@@ -5327,14 +5345,14 @@ cultivationtype:1033 a eCH-0265:CultivationType ;
     owl:disjointWith cultivationtype:497 .
 
 cultivationtype:1036 a eCH-0265:CultivationType ;
-    schema:name "Aubergine als Erdkultur im geschützten Anbau"@de,
+    schema:name "Aubergine als Bodenkultur im geschützten Anbau"@de,
         "Soil-grown aubergine in protected cultivation"@en,
-        "Aubergine en pleine terre en culture protégée"@fr,
-        "Melanzana in terra in coltura protetta"@it ;
+        "Aubergine en terre en culture protégée"@fr,
+        "Melanzana al suolo in coltura protetta"@it ;
     skos:hiddenLabel "Aubergine, Erdkultur (geschützter Anbau)"@de,
         "Aubergines, culture en terre, sous abri"@fr,
         "Melanzana, coltura al suolo (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:474 cultivationtype:23 ) .
+    owl:intersectionOf ( cultivationtype:474 cultivationtype:7 cultivationtype:362 ) .
 
 cultivationtype:1037 a eCH-0265:CultivationType ;
     schema:name "Bleichspargel"@de,
@@ -5402,7 +5420,7 @@ cultivationtype:1043 a eCH-0265:CultivationType ;
         "Chou-pomme, culture sous abri"@fr,
         "Cavolo rapa (colture protette)"@it ;
     rdfs:subClassOf cultivationtype:86,
-        cultivationtype:23 ;
+        cultivationtype:7 ;
     owl:disjointWith cultivationtype:1296 .
 
 cultivationtype:1044 a eCH-0265:CultivationType ;
@@ -5467,7 +5485,7 @@ cultivationtype:1049 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Lauch (geschützter Anbau)"@de,
         "Poireau, culture sous abri"@fr,
         "Porro (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:188 cultivationtype:7 ) .
+    owl:intersectionOf ( cultivationtype:323 cultivationtype:7 ) .
 
 cultivationtype:1050 a eCH-0265:CultivationType ;
     schema:name "Gesäter Lauch"@de,
@@ -5656,12 +5674,12 @@ cultivationtype:1070 a eCH-0265:CultivationType ;
 cultivationtype:1071 a eCH-0265:CultivationType ;
     schema:name "Paprika als Bodenkultur im geschützten Anbau"@de,
         "Soil-grown sweet pepper in protected cultivation"@en,
-        "Poivron en culture au sol en culture protégée"@fr,
-        "Peperone in coltura su suolo in coltura protetta"@it ;
+        "Poivron en terre en culture protégée"@fr,
+        "Peperone al suolo in coltura protetta"@it ;
     skos:hiddenLabel "Paprika, Bodenkulturen (geschützter Anbau)"@de,
         "Poivrons, culture en terre, sous abri"@fr,
         "Peperoni, coltura al suolo (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:23 cultivationtype:335 ) .
+    owl:intersectionOf ( cultivationtype:335 cultivationtype:7 cultivationtype:362 ) .
 
 cultivationtype:1072 a eCH-0265:CultivationType ;
     schema:name "Petersilie je weiterem Schnitt"@de,
@@ -5767,10 +5785,7 @@ cultivationtype:1081 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Bohnen Stangen- (geschützter Anbau)"@de,
         "Haricots à rame, culture sous abri"@fr,
         "Fagiolo rampicante (colture protette)"@it ;
-    owl:intersectionOf (
-        cultivationtype:201
-        cultivationtype:7
-    ) .
+    owl:intersectionOf ( cultivationtype:201 cultivationtype:7 ) .
 
 cultivationtype:1082 a eCH-0265:CultivationType ;
     schema:name "Zwetschgenanlage mit hohem Ertrag"@de,
@@ -5885,10 +5900,7 @@ cultivationtype:1094 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Portulak (geschützter Anbau)"@de,
         "Portulac, 1 coupe, culture sous abri"@fr,
         "Portulaca, (colture protette)"@it ;
-    owl:intersectionOf (
-        cultivationtype:75
-        cultivationtype:7
-    ) .
+    owl:intersectionOf ( cultivationtype:75 cultivationtype:7 ) .
 
 
 cultivationtype:1095 a eCH-0265:CultivationType ;
@@ -6203,10 +6215,7 @@ cultivationtype:1123 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Spinat (geschützter Anbau)"@de,
         "Épinards, culture sous abri"@fr,
         "Spinacio (colture protette)"@it ;
-    owl:intersectionOf (
-        cultivationtype:250
-        cultivationtype:7
-    ) .
+    owl:intersectionOf ( cultivationtype:250 cultivationtype:7 ) .
 
 cultivationtype:1124 a eCH-0265:CultivationType ;
     schema:name "Frühjahrsschnitt vor Wiesenumbruch"@de,
@@ -6337,10 +6346,7 @@ cultivationtype:1135 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Krautstiel (geschützter Anbau)"@de,
         "Bettes à côte, culture sous abri"@fr,
         "Coste (colture protette)"@it ;
-    owl:intersectionOf (
-        cultivationtype:321
-        cultivationtype:7
-    ) .
+    owl:intersectionOf ( cultivationtype:76 cultivationtype:7 ) .
 
 cultivationtype:1136 a eCH-0265:CultivationType ;
     schema:name "Virginie-Tabak"@de,
@@ -6395,15 +6401,15 @@ cultivationtype:1140 a eCH-0265:CultivationType ;
 cultivationtype:1141 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur im geschützten Anbau"@de,
         "Soil-grown tomatoes in protected cultivation"@en,
-        "Tomates en culture au sol en culture protégée"@fr,
-        "Pomodori in coltura su suolo in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:23 cultivationtype:85 ) .
+        "Tomates en terre en culture protégée"@fr,
+        "Pomodori al suolo in coltura protetta"@it ;
+    owl:intersectionOf ( cultivationtype:85 cultivationtype:7 cultivationtype:362 ) .
 
 cultivationtype:1142 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur mit hohem Ertrag im geschützten Anbau"@de,
         "Soil-grown tomatoes with high yield in protected cultivation"@en,
-        "Tomates en culture au sol à haut rendement en culture protégée"@fr,
-        "Pomodori in coltura su suolo ad alta resa in coltura protetta"@it ;
+        "Tomates en terre à haut rendement en culture protégée"@fr,
+        "Pomodori al suolo ad alta resa in coltura protetta"@it ;
     skos:hiddenLabel "Tomaten, Bodenkultur, hoher Ertrag (geschützter Anbau)"@de,
         "Tomates de pleine terre, haut rendement, sous abri"@fr,
         "Pomodori, coltura al suolo, resa elevata (colture protette)"@it ;
@@ -6412,8 +6418,8 @@ cultivationtype:1142 a eCH-0265:CultivationType ;
 cultivationtype:1143 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur mit tiefem Ertrag im geschützten Anbau"@de,
         "Soil-grown tomatoes with low yield in protected cultivation"@en,
-        "Tomates en culture au sol à faible rendement en culture protégée"@fr,
-        "Pomodori in coltura su suolo a bassa resa in coltura protetta"@it ;
+        "Tomates en terre à faible rendement en culture protégée"@fr,
+        "Pomodori al suolo a bassa resa in coltura protetta"@it ;
     skos:hiddenLabel "Tomaten, Bodenkulturen, tiefer Ertrag (geschützter Anbau)"@de,
         "Tomates, culture en terre sous abri, rendement faible"@fr,
         "Pomodori, coltura al suolo, resa bassa (colture protette)"@it ;
@@ -6422,8 +6428,8 @@ cultivationtype:1143 a eCH-0265:CultivationType ;
 cultivationtype:1144 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur mit mittlerem Ertrag im geschützten Anbau"@de,
         "Soil-grown tomatoes with medium yield in protected cultivation"@en,
-        "Tomates en culture au sol à rendement moyen en culture protégée"@fr,
-        "Pomodori in coltura su suolo a resa media in coltura protetta"@it ;
+        "Tomates en terre à rendement moyen en culture protégée"@fr,
+        "Pomodori al suolo a resa media in coltura protetta"@it ;
     skos:hiddenLabel "Tomaten, Bodenkulturen, mittlerer Ertrag (geschützter Anbau)"@de,
         "Tomates, culture en terre sous abri, moyen rendement"@fr,
         "Pomodori, coltura al suolo, resa media (colture protette)"@it ;
@@ -6432,8 +6438,8 @@ cultivationtype:1144 a eCH-0265:CultivationType ;
 cultivationtype:1145 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur mit sehr hohem Ertrag im geschützten Anbau"@de,
         "Soil-grown tomatoes with very high yield in protected cultivation"@en,
-        "Tomates en culture au sol à très haut rendement en culture protégée"@fr,
-        "Pomodori in coltura su suolo a resa molto alta in coltura protetta"@it ;
+        "Tomates en terre à très haut rendement en culture protégée"@fr,
+        "Pomodori al suolo a resa molto alta in coltura protetta"@it ;
     skos:hiddenLabel "Tomaten, Bodenkultur, sehr hoher Ertrag (geschützter Anbau)"@de,
         "Tomates de pleine terre, très haut rendement, sous abri"@fr,
         "Pomodori, coltura al suolo, resa molto elevata (colture protette)"@it ;
@@ -6623,7 +6629,14 @@ cultivationtype:1164 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Pattison, Kürbis (geschützter Anbau)"@de,
         "Pâtisson, courge, sous abri"@fr,
         "Zucca, patisson (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:1093 cultivationtype:23 ) .
+    schema:description "Anbau von Patisson und Speisekürbissen im geschützten Anbau, ohne Zucchetti."@de,
+        "Growing of pattypan squash and edible pumpkins in protected cultivation, without courgettes."@en,
+        "Culture de pâtissons et de courges comestibles en culture protégée, sans les courgettes."@fr,
+        "Coltivazione di patisson e zucche commestibili in coltura protetta, senza le zucchine."@it ;
+    skos:editorialNote "Stated as a sub-class of its two parents and not as their intersection, because courgettes are pumpkins too and have a row of their own in the nutrient balance; same pattern as the open-field type 1167. The parent is «Gemüsekulturen in geschütztem Anbau» (23) and not «Geschützter Anbau» (7), because «Kürbis» also covers oil pumpkins and is not below «Gemüsebau»."@en ;
+    rdfs:subClassOf cultivationtype:1093,
+        cultivationtype:23 ;
+    owl:disjointWith cultivationtype:225 .
 
 cultivationtype:1165 a eCH-0265:CultivationType ;
     schema:name "Gepflanzte Zucchetti in Sommer und Herbst"@de,
@@ -7154,7 +7167,9 @@ cultivationtype:1230 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Sellerie Suppen- 40 Stk/m2 (geschützter Anbau)"@de,
         "Célero feuille, 40 p/m2, culture sous abri"@fr,
         "Sedano per condimento, 40 pz/m2 (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:94 cultivationtype:7 ) .
+    skos:editorialNote "Stated as a sub-class of its two parents and not as their intersection, because the density of 40 pieces per m² is a further feature."@en ;
+    rdfs:subClassOf cultivationtype:272,
+        cultivationtype:7 .
 
 cultivationtype:1233 a eCH-0265:CultivationType ;
     schema:name "Cassis mit einem Ertrag von 3.5 kg pro m²"@de,
@@ -7177,11 +7192,11 @@ cultivationtype:1235 a eCH-0265:CultivationType ;
     rdfs:subClassOf cultivationtype:283 .
 
 cultivationtype:1236 a eCH-0265:CultivationType ;
-    schema:name "Gurken als Erdkultur im geschützten Anbau"@de,
+    schema:name "Gurken als Bodenkultur im geschützten Anbau"@de,
         "Soil-grown cucumbers in protected cultivation"@en,
-        "Concombres en pleine terre en culture protégée"@fr,
-        "Cetrioli in terra in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:32 cultivationtype:23 ) .
+        "Concombres en terre en culture protégée"@fr,
+        "Cetrioli al suolo in coltura protetta"@it ;
+    owl:intersectionOf ( cultivationtype:32 cultivationtype:7 cultivationtype:362 ) .
 
 
 cultivationtype:1240 a eCH-0265:CultivationType ;
@@ -7214,7 +7229,7 @@ cultivationtype:1243 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Kresse (geschützter Anbau)"@de,
         "Cresson, culture sous abri"@fr,
         "Crescione (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:152 ) .
+    owl:intersectionOf ( cultivationtype:152 cultivationtype:7 ) .
 
 cultivationtype:1244 a eCH-0265:CultivationType ;
     schema:name "Nüsslisalat im geschützten Anbau"@de,
@@ -7225,7 +7240,7 @@ cultivationtype:1244 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Nüsslisalat, Feldsalat (geschützter Anbau)"@de,
         "Mâche, salade culture sous abri"@fr,
         "Formentino (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:260 ) .
+    owl:intersectionOf ( cultivationtype:260 cultivationtype:7 ) .
 
 cultivationtype:1245 a eCH-0265:CultivationType ;
     schema:name "Schnittsalat im geschützten Anbau"@de,
@@ -7235,23 +7250,23 @@ cultivationtype:1245 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Schnittsalat (geschützter Anbau)"@de,
         "Salade à tondre, culture sous abri"@fr,
         "Insalata da taglio (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:328 ) .
+    owl:intersectionOf ( cultivationtype:328 cultivationtype:7 ) .
 
 cultivationtype:1246 a eCH-0265:CultivationType ;
-    schema:name "Gurken als Erdkultur mit 30 Stück pro m² im geschützten Anbau"@de,
+    schema:name "Gurken als Bodenkultur mit 30 Stück pro m² im geschützten Anbau"@de,
         "Soil-grown cucumbers with 30 pieces per m² in protected cultivation"@en,
-        "Concombres en pleine terre avec 30 pièces par m² en culture protégée"@fr,
-        "Cetrioli in terra con 30 pezzi per m² in coltura protetta"@it ;
+        "Concombres en terre avec 30 pièces par m² en culture protégée"@fr,
+        "Cetrioli al suolo con 30 pezzi per m² in coltura protetta"@it ;
     skos:hiddenLabel "Gurken 30 Stk/m2, Erdkultur (geschützter Anbau)"@de,
         "Concombres 30 p/m2, culture en terre, sous abri"@fr,
         "Cetriolo 30 pz/m2, coltura al suolo (colture protette)"@it ;
     rdfs:subClassOf cultivationtype:1236 .
 
 cultivationtype:1247 a eCH-0265:CultivationType ;
-    schema:name "Gurken als Erdkultur mit 50 Stück pro m² im geschützten Anbau"@de,
+    schema:name "Gurken als Bodenkultur mit 50 Stück pro m² im geschützten Anbau"@de,
         "Soil-grown cucumbers with 50 pieces per m² in protected cultivation"@en,
-        "Concombres en pleine terre avec 50 pièces par m² en culture protégée"@fr,
-        "Cetrioli in terra con 50 pezzi per m² in coltura protetta"@it ;
+        "Concombres en terre avec 50 pièces par m² en culture protégée"@fr,
+        "Cetrioli al suolo con 50 pezzi per m² in coltura protetta"@it ;
     skos:hiddenLabel "Gurken 50 Stk/m2, Erdkultur (geschützter Anbau)"@de,
         "Concombres 50 p/m2, culture en terre, sous abri"@fr,
         "Cetriolo 50 pz/m2, coltura al suolo (colture protette)"@it ;
@@ -7341,7 +7356,9 @@ cultivationtype:1258 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Endivie Herbst- (geschützter Anbau)"@de,
         "Endives d'automne, culture sous abri"@fr,
         "Scarola autunnale (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:141 ) .
+    skos:editorialNote "Stated as a sub-class of its two parents and not as their intersection, because the growing period in autumn is a further feature."@en ;
+    rdfs:subClassOf cultivationtype:179,
+        cultivationtype:7 .
 
 cultivationtype:1259 a eCH-0265:CultivationType ;
     schema:name "Endivie mit hohem Ertrag"@de,
