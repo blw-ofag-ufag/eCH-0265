@@ -311,7 +311,7 @@ nb:112 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo piuma"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:87 .
+    eCH-0265:exactMatch cultivationtype:343 .
 
 nb:113 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -430,7 +430,7 @@ nb:123 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo rapa"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:86 .
+    eCH-0265:exactMatch cultivationtype:1297 .
 
 nb:124 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -450,7 +450,7 @@ nb:125 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo navone"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:84 .
+    eCH-0265:exactMatch cultivationtype:342 .
 
 nb:126 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -530,7 +530,7 @@ nb:132 a eCH-0265:NutrientBalanceCrop ;
         "Porro"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:323 .
+    eCH-0265:exactMatch cultivationtype:1322 .
 
 nb:133 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -640,7 +640,7 @@ nb:142 a eCH-0265:NutrientBalanceCrop ;
         "Melone"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:297 .
+    eCH-0265:exactMatch cultivationtype:359 .
 
 nb:143 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -670,7 +670,7 @@ nb:145 a eCH-0265:NutrientBalanceCrop ;
         "Maggiorana"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:295 .
+    eCH-0265:exactMatch cultivationtype:358 .
 
 nb:146 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -720,7 +720,7 @@ nb:15 a eCH-0265:NutrientBalanceCrop ;
         "Barbabietole"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:151 .
+    eCH-0265:exactMatch cultivationtype:349 .
 
 nb:150 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -810,7 +810,7 @@ nb:158 a eCH-0265:NutrientBalanceCrop ;
         "Cipolle"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:277 .
+    eCH-0265:exactMatch cultivationtype:357 .
 
 nb:159 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -859,7 +859,7 @@ nb:162 a eCH-0265:NutrientBalanceCrop ;
         "Pak Choi"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:325 .
+    eCH-0265:exactMatch cultivationtype:361 .
 
 nb:163 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -899,7 +899,7 @@ nb:166 a eCH-0265:NutrientBalanceCrop ;
         "Prezzemolo, radici"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:306 .
+    eCH-0265:exactMatch cultivationtype:360 .
 
 nb:167 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -1029,7 +1029,7 @@ nb:178 a eCH-0265:NutrientBalanceCrop ;
         "Piantaggine"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:206 .
+    eCH-0265:exactMatch cultivationtype:353 .
 
 nb:179 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -1219,7 +1219,7 @@ nb:195 a eCH-0265:NutrientBalanceCrop ;
         "Pastinaca"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:129 .
+    eCH-0265:exactMatch cultivationtype:346 .
 
 nb:196 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -1279,7 +1279,7 @@ nb:20 a eCH-0265:NutrientBalanceCrop ;
         "Scorzonera"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:92 .
+    eCH-0265:exactMatch cultivationtype:344 .
 
 nb:200 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -1908,7 +1908,7 @@ nb:257 a eCH-0265:NutrientBalanceCrop ;
         "Mais dolce"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:189 .
+    eCH-0265:exactMatch cultivationtype:352 .
 
 nb:258 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -1938,7 +1938,7 @@ nb:26 a eCH-0265:NutrientBalanceCrop ;
         "Santoreggia"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:157 .
+    eCH-0265:exactMatch cultivationtype:350 .
 
 nb:260 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2147,7 +2147,7 @@ nb:279 a eCH-0265:NutrientBalanceCrop ;
         "Cima di rapa"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:132 .
+    eCH-0265:exactMatch cultivationtype:347 .
 
 nb:28 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2267,7 +2267,7 @@ nb:29 a eCH-0265:NutrientBalanceCrop ;
         "Broccolo"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:153 .
+    eCH-0265:exactMatch cultivationtype:1318 .
 
 nb:290 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2377,7 +2377,7 @@ nb:3 a eCH-0265:NutrientBalanceCrop ;
         "Piccoli frutti arbustivi alternativi (aronia, sambuco, goji,…)"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:PRMCR ;
-    eCH-0265:exactMatch cultivationtype:1158 .
+    eCH-0265:exactMatch cultivationtype:1321 .
 
 nb:30 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2547,7 +2547,7 @@ nb:32 a eCH-0265:NutrientBalanceCrop ;
         "Basilico"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:106 .
+    eCH-0265:exactMatch cultivationtype:345 .
 
 nb:33 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2667,7 +2667,7 @@ nb:43 a eCH-0265:NutrientBalanceCrop ;
         "Sedano rapa"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:158 .
+    eCH-0265:exactMatch cultivationtype:351 .
 
 nb:44 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2677,7 +2677,7 @@ nb:44 a eCH-0265:NutrientBalanceCrop ;
         "Sedano a coste"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:271 .
+    eCH-0265:exactMatch cultivationtype:355 .
 
 nb:45 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2697,7 +2697,7 @@ nb:46 a eCH-0265:NutrientBalanceCrop ;
         "Coste"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:76 .
+    eCH-0265:exactMatch cultivationtype:1295 .
 
 nb:47 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2717,7 +2717,7 @@ nb:48 a eCH-0265:NutrientBalanceCrop ;
         "Cavolo cinese"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:59 .
+    eCH-0265:exactMatch cultivationtype:1319 .
 
 nb:49 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -2917,7 +2917,7 @@ nb:66 a eCH-0265:NutrientBalanceCrop ;
         "Aneto"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:231 .
+    eCH-0265:exactMatch cultivationtype:354 .
 
 nb:67 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -3017,7 +3017,7 @@ nb:75 a eCH-0265:NutrientBalanceCrop ;
         "Finocchio"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:273 .
+    eCH-0265:exactMatch cultivationtype:356 .
 
 nb:76 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -3176,7 +3176,7 @@ nb:9 a eCH-0265:NutrientBalanceCrop ;
         "Insalate asiatiche (Brassicaceae)"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:139 .
+    eCH-0265:exactMatch cultivationtype:348 .
 
 nb:90 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;
@@ -3206,7 +3206,7 @@ nb:92 a eCH-0265:NutrientBalanceCrop ;
         "Aglio"@it ;
     eCH-0265:cultivationCategory nb:SPECIAL ;
     eCH-0265:cultivationSubCategory nb:OUTVG ;
-    eCH-0265:exactMatch cultivationtype:39 .
+    eCH-0265:exactMatch cultivationtype:341 .
 
 nb:93 a eCH-0265:NutrientBalanceCrop ;
     skos:inScheme nb: ;

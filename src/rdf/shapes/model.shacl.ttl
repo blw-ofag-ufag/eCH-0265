@@ -60,6 +60,34 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
             sh:minCount 1 
         ] ]
     ) ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A concept of a crop list that points to this cultivation type is named {`?value`}. The cultivation type must carry this name in the same language, as `schema:name`, `schema:alternateName` or `skos:hiddenLabel`."@en,
+            "Ein Konzept einer Kulturliste, das auf diesen Nutzungstyp verweist, heisst {`?value`}. Der Nutzungstyp muss diesen Namen in derselben Sprache führen, als `schema:name`, `schema:alternateName` oder `skos:hiddenLabel`."@de ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            PREFIX eCH-0265: <https://agriculture.ld.admin.ch/eCH-0265/2/>
+            SELECT $this ?value
+            WHERE {
+                ?concept eCH-0265:exactMatch $this ;
+                    schema:name ?value .
+                BIND (LCASE(REPLACE(REPLACE(STR(?value), "^ +| +$", ""), " +", " ")) AS ?name)
+                FILTER NOT EXISTS {
+                    $this schema:name|schema:alternateName|skos:hiddenLabel ?label .
+                    FILTER (LANG(?label) = LANG(?value) && LCASE(STR(?label)) = ?name)
+                }
+            }
+        """ ;
+    ] ;
+    sh:or (
+        [ sh:property [ sh:path schema:description ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path schema:description ; sh:minCount 4 ] ]
+    ) ;
+    sh:or (
+        [ sh:property [ sh:path skos:definition ; sh:maxCount 0 ] ]
+        [ sh:property [ sh:path skos:definition ; sh:minCount 3 ] ]
+    ) ;
     sh:property
     [
         sh:order 1 ;
@@ -87,18 +115,53 @@ eCH-0265:CultivationType a sh:NodeShape, rdfs:Class ;
     ],
     [
         sh:order 3 ;
+        sh:path skos:hiddenLabel ;
+        sh:name "Hidden label"@en,
+            "Verstecktes Label"@de ;
+        sh:description "Eine Bezeichnung, unter der die Nutzungsart gefunden werden soll, die aber nicht angezeigt wird. Hier stehen die Namen der Kulturlisten in ihrer ursprünglichen Schreibweise, sofern sie vom Namen der Nutzungsart abweichen, zum Beispiel «Lauch, gesät» für «Gesäter Lauch». Echte Synonyme stehen im Alias."@de,
+            "A label under which the cultivation type should be found but which is not displayed. It holds the names of the crop lists in their original spelling where they differ from the name of the cultivation type, for example «Lauch, gesät» for «Gesäter Lauch». True synonyms belong in the alternate name."@en ;
+        sh:nodeKind sh:Literal ;
+        sh:datatype rdf:langString ;
+    ],
+    [
+        sh:order 4 ;
+        sh:path skos:definition ;
+        sh:name "Definition"@en,
+            "Definition"@de ;
+        sh:description "Die rechtliche Definition des Nutzungstyps aus der Landwirtschaftlichen Begriffsverordnung (LBV), wörtlich wiedergegeben und mit der Fundstelle am Schluss. Sie ist auf Deutsch, Französisch und Italienisch gegeben. Die Eigenschaft ist Definitionen aus der LBV vorbehalten; eigene Erläuterungen stehen in der Beschreibung."@de,
+            "The legal definition of the cultivation type from the Ordinance on Agricultural Terminology (LBV), quoted word for word and with the citation at the end. It is given in German, French and Italian. The property is reserved for definitions from the LBV; explanations in our own words belong in the description."@en ;
+        sh:nodeKind sh:Literal ;
+        sh:datatype rdf:langString ;
+        sh:languageIn ( "de" "fr" "it" ) ;
+        sh:uniqueLang true ;
+    ],
+    [
+        sh:order 5 ;
         sh:path schema:description ;
         sh:name "Description"@en,
             "Beschreibung"@de ;
-        sh:description "Falls der Name der Nutzungsart nicht selbsterklärend ist, kann eine weiterführende Beschreibung beigelegt werden."@de,
-            "If the name of the cultivation type is not self-explanatory, a further description can be supplied."@en ;
+        sh:description "Falls der Name der Nutzungsart nicht selbsterklärend ist, kann eine weiterführende Beschreibung beigelegt werden. Sie sagt, was der Nutzungstyp bedeutet, und ist wie der Name viersprachig übersetzt (de, fr, it, en)."@de,
+            "If the name of the cultivation type is not self-explanatory, a further description can be supplied. It states what the cultivation type means and is, like the name, translated in four languages (de, fr, it, en)."@en ;
+        sh:maxCount 4 ;
         sh:nodeKind sh:Literal ;
         sh:datatype rdf:langString ;
         sh:languageIn ( "de" "fr" "it" "en" ) ;
         sh:uniqueLang true ;
     ],
     [
-        sh:order 5 ;
+        sh:order 6 ;
+        sh:path skos:editorialNote ;
+        sh:name "Editorial note"@en,
+            "Redaktionelle Anmerkung"@de ;
+        sh:description "Eine Anmerkung für die Personen, welche die Referenztaxonomie pflegen, etwa die Begründung einer Einordnung oder ein Hinweis auf eine Kulturliste. Sie ist nicht für die Anzeige gegenüber Nutzerinnen und Nutzern gedacht."@de,
+            "A note for the people who maintain the reference taxonomy, for example the reason for a classification or a remark on a crop list. It is not meant to be shown to users. At most one note is allowed per cultivation type, and it is written in English."@en ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:Literal ;
+        sh:datatype rdf:langString ;
+        sh:languageIn ( "en" ) ;
+    ],
+    [
+        sh:order 7 ;
         sh:name "Parent cultivation type"@en,
             "Übergeordneter Nutzungstyp"@de ;
         sh:path rdfs:subClassOf ;
@@ -228,12 +291,38 @@ eCH-0265:DirectPaymentAreaCategory a sh:NodeShape, rdfs:Class ;
         ],
         [
             sh:order 3 ;
+            sh:name "Identifikator"@de,
+                "Identifier"@en ;
+            sh:minCount 1 ;
+            sh:maxCount 1 ;
+            sh:path schema:identifier ;
+            sh:nodeKind sh:Literal ;
+            sh:datatype xsd:string ;
+        ],
+        [
+            sh:order 3 ;
             sh:name "Name"@de,
                 "Name"@en ;
-            sh:minCount 1 ;
             sh:path schema:name ;
             sh:nodeKind sh:Literal ;
+            sh:minCount 3 ;
+            sh:maxCount 3 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+        ],
+        [
+            sh:order 4 ;
+            sh:name "Beschreibung"@de,
+                "Description"@en ;
+            sh:description "Definition der Flächenkategorie im Wortlaut der Landwirtschaftlichen Begriffsverordnung (LBV), sofern diese eine enthält."@de,
+                "Definition of the area category in the wording of the Swiss Ordinance on Agricultural Terminology (LBV), where it contains one."@en ;
+            sh:path schema:description ;
+            sh:nodeKind sh:Literal ;
+            sh:minCount 0 ;
+            sh:maxCount 3 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+            sh:uniqueLang true ;
         ],
         eCH-0265:cultivationType .
 
@@ -319,10 +408,26 @@ eCH-0265:DirectPaymentCrop a sh:NodeShape, rdfs:Class ;
             sh:name "Name"@de,
                 "Name"@en ;
             sh:description "Die offizielle Bezeichnung dieser Direktzahlungskultur, abgeglichen mit der Landwirtschaftlichen Begriffsverordnung (LBV)."@de ;
-            sh:minCount 1 ;
             sh:path schema:name ;
             sh:nodeKind sh:Literal ;
+            sh:minCount 3 ;
+            sh:maxCount 3 ;
             sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+        ],
+        [
+            sh:order 4 ;
+            sh:name "Beschreibung"@de,
+                "Description"@en ;
+            sh:description "Definition der Direktzahlungskultur im Wortlaut der Landwirtschaftlichen Begriffsverordnung (LBV), sofern diese eine enthält."@de,
+                "Definition of the direct payment crop in the wording of the Swiss Ordinance on Agricultural Terminology (LBV), where it contains one."@en ;
+            sh:path schema:description ;
+            sh:nodeKind sh:Literal ;
+            sh:minCount 0 ;
+            sh:maxCount 3 ;
+            sh:datatype rdf:langString ;
+            sh:languageIn ( "de" "fr" "it" ) ;
+            sh:uniqueLang true ;
         ],
         eCH-0265:cultivationType,
         [

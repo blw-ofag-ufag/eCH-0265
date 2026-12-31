@@ -104,7 +104,7 @@ Die Direktzahlungskulturen kommen auch bei der gesamtschweizerischen räumlichen
 Die Kantone erfassen diese Geodaten gemäss dem minimalen Geodatenmodell 153.1 «Nutzungsflächen» und stellen die Daten via dem interkantonalen Portal geodienste.ch zur Verfügung.
 Die dabei verwendeten Kulturkategorien sind als XML-File auf <https://models.geo.admin.ch/BLW/> publiziert, wobei weitere (aggregierende) Kulturkategorien definiert wurden und die Gültigkeitsangaben nicht deckungsgleich zu denjenigen der Direktzahlungskulturen der Strukturdatenerhebung (AGIS) sind.
 
-Die Direktzahlungskulturen sind selbst in acht Flächenkategorien eingeteilt (@tbl-directpaymentcrops-categories).
+Die Direktzahlungskulturen sind selbst in neun Flächenkategorien eingeteilt (@tbl-directpaymentcrops-categories).
 Eine Mehrheit dieser Kategorien wird explizit in der landwirtschaftlichen Begriffsverordnung (LBV) definiert.
 
 | N  | Kategorie | Definition | Beispiele     |
@@ -116,7 +116,8 @@ Eine Mehrheit dieser Kategorien wird explizit in der landwirtschaftlichen Begrif
 | 6  | Weitere Flächen innerhalb der landwirtschaftlichen Nutzfläche | | «Streueflächen innerhalb der landwirtschaftlichen Nutzfläche», «Hecken-, Feld- und Ufergehölze (mit Pufferstreifen) (regionsspezifische Biodiversitätsförderfläche)» |
 | 11 | Flächen ausserhalb der landwirtschaftlichen Nutzfläche | | «Wald», «Trockenmauern», «Hausgärten» |
 | 5  | Flächen im Sömmerungsgebiet | [Art. 24 LBV](https://www.fedlex.admin.ch/eli/cc/1999/13/de#art_24) | «Sömmerungsweiden», «Artenreiche Grün- und Streueflächen im Sömmerungsgebiet» |
-| 9  | Andere Elemente | | «Hochstammfeldobstbäume», «Nussbäume», «Einheimische standortgerechte Einzelbäume und Alleen» |
+| 7  | Bäume | | «Hochstammfeldobstbäume», «Nussbäume», «Einheimische standortgerechte Einzelbäume und Alleen» |
+| 2  | Andere Elemente | | «Andere Elemente (regionsspezifische Biodiversitätsförderfläche)», «Andere Elemente (Landschaftsqualität)» |
 
 : Übersicht zu den Direktzahlungskulturen. Aufgeführt ist deren Anzahl (N) je Kulturkategorie (Kategorie) mit Referenzen auf die geltende Definition in der landwirtschaftlichen Begriffsverordnung (LBV), wo möglich. {#tbl-directpaymentcrops-categories tbl-colwidths="[5,35,20,40]"}
 
@@ -366,7 +367,7 @@ Sie unterscheiden sich nicht nur darin, *wie* sie ihre Kulturen gliedern, sonder
 |:--|:--|:--|:--|
 | Zweck | Beitragsberechtigung von Flächen | Normierter Nährstoffbedarf je Kultur | Zulassung von Pflanzenschutzmitteln je Kultur |
 | Klassiert werden | Jede Fläche eines Betriebs, einschliesslich Einzelelementen wie Bäumen oder Hecken | Kulturen und reine Bilanzpositionen wie «Zwischenfutter» | Anwendungsbereiche von Pflanzenschutzmitteln, von der einzelnen Kultur bis zu Gruppen wie «Offene Ackerfläche» |
-| Struktur | Eine Ebene mit acht Flächenkategorien | Zwei unabhängige Gruppierungen mit drei Kategorien und acht Unterkategorien | Polyhierarchie mit bis zu sechs Ebenen und bis zu zwei Übergruppen je Kultur |
+| Struktur | Eine Ebene mit neun Flächenkategorien | Zwei unabhängige Gruppierungen mit drei Kategorien und acht Unterkategorien | Polyhierarchie mit bis zu sechs Ebenen und bis zu zwei Übergruppen je Kultur |
 | Identifikator | Numerischer Direktzahlungscode | Alphanumerischer Code (z.B. `CROP_ABRGS`) | Technischer Schlüssel (UUID) |
 | Sprachen | Deutsch, Französisch, Italienisch | Deutsch | Deutsch, Französisch, Italienisch, teilweise Englisch |
 | Maschinenlesbare Quelle | Nein | Ja (API des NBBS) | Ja (PSM-V) |
@@ -472,7 +473,7 @@ Sie geht auf das Konzept `CultivationType` der Vorversion zurück [@eCH-0265:1.0
 Die Nutzungstypen sind über Oberbegriffe hierarchisch geordnet:
 «Sommergerste» ist ein Unterbegriff von «Gerste» und von «Sommergetreide», diese sind Unterbegriffe von «Getreide», und über mehrere Stufen führt die Hierarchie bis zur «Ackerfläche» und zur «Landwirtschaftlichen Nutzfläche».
 Ein Nutzungstyp kann mehrere Oberbegriffe haben, und die Hierarchie ist je nach Ast unterschiedlich tief.
-An der Spitze stehen vier Wurzeln: die landwirtschaftliche Nutzfläche (LN), die Flächen ausserhalb der LN, die Sömmerungsfläche und die Einzelelemente wie Bäume und Hecken.
+An der Spitze stehen vier Wurzeln: die landwirtschaftliche Nutzfläche (LN), die Flächen ausserhalb der LN, die Sömmerungsfläche und andere Elemente wie Bäume und Hecken.
 Zusammengesetzte Nutzungstypen wie «Gewächshausgurken» sind als Schnittmenge ihrer Bestandteile definiert, hier von «Gurken» und «Geschützter Anbau», und erben damit die Einordnung beider.
 
 Die Referenztaxonomie ist bewusst kein weiteres fachliches Kategorisierungssystem; sie trägt keine agronomischen oder rechtlichen Eigenschaften.
@@ -722,11 +723,14 @@ hide circle
 hide empty members
 
 class "eCH-0265:DirectPaymentAreaCategory" as DZC {
-  schema:name : rdf:langString [1..*]
+  schema:identifier : xsd:string [1..1]
+  schema:name : rdf:langString [3..3]
+  schema:description : rdf:langString [0..3]
 }
 class "eCH-0265:DirectPaymentCrop" as DZK {
   schema:identifier : xsd:string [1..1]
-  schema:name : rdf:langString [1..*]
+  schema:name : rdf:langString [3..3]
+  schema:description : rdf:langString [0..3]
   schema:validFrom : xsd:integer [0..1]
   schema:validThrough : xsd:integer [0..1]
 }
@@ -757,7 +761,10 @@ class "eCH-0265:Area" as FL {
 class "eCH-0265:CultivationType" as CT {
   schema:name : rdf:langString [4..*]
   schema:alternateName : rdf:langString [0..*]
-  schema:description : rdf:langString [0..*]
+  skos:hiddenLabel : rdf:langString [0..*]
+  skos:definition : rdf:langString [0..3]
+  schema:description : rdf:langString [0..4]
+  skos:editorialNote : rdf:langString [0..1]
 }
 
 DZK --> DZC : skos:broader [0..1]

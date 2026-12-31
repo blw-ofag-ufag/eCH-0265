@@ -361,7 +361,7 @@ pp:126 a eCH-0265:PlantProtectionCrop ;
         "pommier"@fr,
         "Melo"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:702 .
+    eCH-0265:exactMatch cultivationtype:126 .
 
 pp:127 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;
@@ -411,7 +411,7 @@ pp:130 a eCH-0265:PlantProtectionCrop ;
         "chicorée witloof (chicorée-endive)"@fr,
         "Cicoria belga"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:130 .
+    eCH-0265:exactMatch cultivationtype:547 .
 
 pp:131 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;
@@ -714,7 +714,7 @@ pp:159 a eCH-0265:PlantProtectionCrop ;
         "poirier"@fr,
         "Pero"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:703 .
+    eCH-0265:exactMatch cultivationtype:159 .
 
 pp:16 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;
@@ -2035,7 +2035,7 @@ pp:285 a eCH-0265:PlantProtectionCrop ;
         "arboriculture en général"@fr,
         "Frutticoltura in generale"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:5 .
+    eCH-0265:exactMatch cultivationtype:285 .
 
 pp:286 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;
@@ -2820,7 +2820,7 @@ pp:50 a eCH-0265:PlantProtectionCrop ;
         "fruits à noyaux"@fr,
         "Frutta a nocciolo"@it ;
     schema:version 0 ;
-    eCH-0265:exactMatch cultivationtype:704 .
+    eCH-0265:exactMatch cultivationtype:50 .
 
 pp:51 a eCH-0265:PlantProtectionCrop ;
     skos:inScheme pp: ;

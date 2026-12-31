@@ -15,6 +15,7 @@
 @prefix dcat:            <http://www.w3.org/ns/dcat#> .
 @prefix dcterms:         <http://purl.org/dc/terms/> .
 @prefix frequency:       <https://publications.europa.eu/resource/authority/frequency/> .
+@prefix rdfs:            <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema:          <http://schema.org/> .
 @prefix skos:            <http://www.w3.org/2004/02/skos/core#> .
 @prefix vcard:           <http://www.w3.org/2006/vcard/ns#> .
@@ -41,21 +42,28 @@ dp: a eCH-0265:DirectPaymentCropScheme ;
             vcard:hasEmail "info@blw.admin.ch"
         ] ;
     dcat:theme theme:administration,
-        theme:agriculture .
+        theme:agriculture ;
+    rdfs:seeAlso <https://www.blw.admin.ch/dam/fr/sd-web/QYLa6wGfdK8G/2026%20Merkblatt%20Nr.%206.2%20Fl%C3%A4chenkatalog%20und%20Beitragsberechtigung.pdf>,
+        <https://www.blw.admin.ch/dam/fr/sd-web/I0HgxMlJ71oY/2027%20Merkblatt%20Nr.%206.2%20Fl%C3%A4chenkatalog%20und%20Beitragsberechtigung.pdf> .
 
 # ==============================================================================
 # Flächenkategorie Direktzahlung
 # ==============================================================================
 
 dp:1 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "arable" ;
     schema:name "Ackerfläche"@de,
         "Terres cultivées"@fr,
         "Superficie coltiva"@it ;
+    schema:description "Als Ackerfläche gilt die Fläche, welche in eine Fruchtfolge einbezogen ist. Sie setzt sich aus der offenen Ackerfläche und den Kunstwiesen zusammen (Art. 18 Abs. 1 LBV)."@de,
+        "Par terres assolées, on entend les terres soumises à la rotation culturale (assolement). Elles se composent des terres ouvertes et des prairies temporaires (art. 18, al. 1, OTerm)."@fr,
+        "Per superficie coltiva s’intende la superficie sottoposta a rotazione. È composta dalla superficie coltiva aperta e dai prati temporanei (art. 18 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:1 .
 
 dp:7 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "protected" ;
     schema:name "Geschützter Anbau"@de,
         "Cultures protégées"@fr,
         "Colture protette tutto l’anno"@it ;
@@ -64,6 +72,7 @@ dp:7 a eCH-0265:DirectPaymentAreaCategory ;
     eCH-0265:exactMatch cultivationtype:7 .
 
 dp:10 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "otherarable" ;
     schema:name "Weitere Flächen innerhalb der landwirtschaftlichen Nutzfläche"@de,
         "Autres surfaces comprises dans la surface agricole utile"@fr,
         "Altre superfici all’interno della superficie agricola utile"@it ;
@@ -72,6 +81,7 @@ dp:10 a eCH-0265:DirectPaymentAreaCategory ;
     eCH-0265:exactMatch cultivationtype:10 .
 
 dp:12 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "nonarable" ;
     schema:name "Flächen ausserhalb der landwirtschaftlichen Nutzfläche"@de,
         "Surfaces en dehors de la surface agricole utile"@fr,
         "Superfici fuori della superficie agricola utilizzata"@it ;
@@ -80,24 +90,58 @@ dp:12 a eCH-0265:DirectPaymentAreaCategory ;
     eCH-0265:exactMatch cultivationtype:12 .
 
 dp:13 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "summering" ;
     schema:name "Sömmerungsfläche"@de,
         "Surface d’estivage"@fr,
         "Superfici d’estivazione"@it ;
+    schema:description "Als Sömmerungsfläche gelten: a. die Gemeinschaftsweiden; b. die Sömmerungsweiden; c. die Heuwiesen, deren Ertrag für die Zufütterung während der Sömmerung verwendet wird (Art. 24 Abs. 1 LBV)."@de,
+        "Par surfaces d’estivage, on entend: a. les pâturages communautaires; b. les pâturages d’estivage; c. les prairies de fauche dont l’herbe récoltée sert à l’affouragement durant l’estivage (art. 24, al. 1, OTerm)."@fr,
+        "Per superficie d’estivazione si intendono: a. i pascoli comunitari; b. i pascoli d’estivazione; c. i prati da sfalcio il cui raccolto serve al foraggiamento degli animali durante l’estivazione (art. 24 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:13 .
 
 dp:20 a eCH-0265:DirectPaymentAreaCategory ;
-    schema:name "Einzelelemente"@de ;
+    schema:identifier "other" ;
+    schema:name "Andere Elemente"@de,
+        "Autres éléments"@fr,
+        "Altri elementi"@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:20 .
 
 dp:21 a eCH-0265:DirectPaymentAreaCategory ;
-    schema:name "Dauergrünfläche"@de ;
+    schema:identifier "grass" ;
+    schema:name "Dauergrünfläche"@de,
+        "Surfaces herbagères permanentes"@fr,
+        "Superficie permanentemente inerbita"@it ;
+    schema:description "Als Dauergrünfläche gilt die mit Gräsern und Kräutern bewachsene Fläche ausserhalb der Sömmerungsflächen. Sie besteht seit mehr als sechs Jahren als Dauerwiese oder als Dauerweide (Art. 19 Abs. 1 LBV)."@de,
+        "Par surfaces herbagères permanentes, on entend les surfaces couvertes de graminées et d’herbacées qui sont situées en dehors des surfaces d’estivage. Elles existent sous la forme de prairies ou de pâturages depuis plus de six ans (art. 19, al. 1, OTerm)."@fr,
+        "Per superficie permanentemente inerbita s’intende la superficie coperta di graminacee ed erbacee situata al di fuori delle superfici d’estivazione. Essa esiste da oltre sei anni come prato permanente o pascolo permanente (art. 19 cpv. 1 OTerm)."@it ;
     skos:topConceptOf dp: ;
     skos:inScheme dp: ;
     eCH-0265:exactMatch cultivationtype:21 .
+
+dp:467 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "perennial" ;
+    schema:name "Dauerkulturen"@de,
+        "Surfaces de cultures pérennes"@fr,
+        "Superfici con colture perenni"@it ;
+    schema:description "Als Dauerkulturen gelten: a. Reben; b. Obstanlagen; c. mehrjährige Beerenkulturen; d. mehrjährige Gewürz- und Medizinalpflanzen; e. Hopfen; f. mehrjährige Gemüsekulturen wie Spargel, Rhabarber und Pilze im Freiland; g. gärtnerische Freilandkulturen wie Baumschulen und Forstgärten ausserhalb des Waldareals; h. gepflegte Selven von Edelkastanien mit höchstens 100 Bäumen je Hektare; i. mehrjährige Kulturen wie Christbäume und Chinaschilf (Miscanthus); j. mehrjährige Nutzgehölze (Art. 22 Abs. 1 LBV)."@de,
+        "Par cultures pérennes, on entend: a. les vignes; b. les cultures fruitières; c. les cultures de baies pluriannuelles; d. les plantes aromatiques et médicinales pluriannuelles; e. le houblon; f. les cultures maraîchères pluriannuelles, telles que les asperges, la rhubarbe et les champignons en pleine terre; g. les cultures horticoles de plein champ, telles que les pépinières horticoles et forestières en dehors des zones boisées; h. les châtaigneraies entretenues comptant au maximum 100 arbres par hectare; i. les cultures pluriannuelles, telles que les sapins de Noël et le roseau de Chine (Miscanthus); j. les buissons de production pluriannuels (art. 22, al. 1, OTerm)."@fr,
+        "Per colture perenni s’intendono: a. vigneti; b. frutteti; c. colture pluriennali di bacche; d. piante medicinali e aromatiche pluriennali; e. luppolo; f. colture pluriennali di ortaggi quali asparagi, rabarbaro e funghi in pieno campo; g. colture floriorticole in pieno campo quali vivai e arboreti al di fuori delle superfici boschive; h. selve curate di castagni con al massimo 100 alberi per ettaro; i. colture pluriennali quali alberi di Natale e canne (Miscanthus); j. boschetti utili pluriennali (art. 22 cpv. 1 OTerm)."@it ;
+    skos:topConceptOf dp: ;
+    skos:inScheme dp: ;
+    eCH-0265:exactMatch cultivationtype:467 .
+
+dp:1320 a eCH-0265:DirectPaymentAreaCategory ;
+    schema:identifier "tree" ;
+    schema:name "Bäume"@de,
+        "Arbres"@fr,
+        "Alberi"@it ;
+    skos:topConceptOf dp: ;
+    skos:inScheme dp: ;
+    eCH-0265:exactMatch cultivationtype:1320 .
 
 # ==============================================================================
 # Direktzahlungskulturen
@@ -966,6 +1010,9 @@ dp:601 a eCH-0265:DirectPaymentCrop ;
     schema:name "Kunstwiesen (ohne Weiden)"@de,
         "Prairies artificielles (sans les pâturages)"@fr,
         "Prati temporanei (senza pascoli)"@it ;
+    schema:description "Als Kunstwiese gilt die als Wiese angesäte Fläche, die innerhalb einer Fruchtfolge während mindestens einer Vegetationsperiode bewirtschaftet wird (Art. 18 Abs. 3 LBV)."@de,
+        "Par prairies temporaires, on entend les prairies ensemencées qui sont exploitées pendant un cycle de végétation au moins dans le cadre de l’assolement (art. 18, al. 3, OTerm)."@fr,
+        "Per prato temporaneo s’intende la superficie seminata a prato che nell’ambito di una rotazione viene sfruttata durante almeno un ciclo vegetativo (art. 18 cpv. 3 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:1 ;
@@ -1036,6 +1083,9 @@ dp:618 a eCH-0265:DirectPaymentCrop ;
     schema:name "Waldweiden (ohne bewaldete Fläche)"@de,
         "Pâturages boisés (sans surfaces boisées)"@fr,
         "Pascoli boschivi (senza i boschi)"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:21 ;
@@ -1087,6 +1137,9 @@ dp:625 a eCH-0265:DirectPaymentCrop ;
     schema:name "Waldweiden (ohne bewaldete Fläche)"@de,
         "Pâturages boisés (sans surfaces boisées)"@fr,
         "Pascoli boschivi (senza i boschi)"@it ;
+    schema:description "Als Waldweiden gelten die bestockten Weiden (Wytweiden) nach Artikel 2 der Waldverordnung vom 30. November 1992 (Art. 19 Abs. 4 LBV)."@de,
+        "Les pâturages boisés sont des surfaces sur lesquelles alternent des peuplements boisés et des pâturages sans couvert au sens de l’art. 2 de l’ordonnance du 30 novembre 1992 sur les forêts (art. 19, al. 4, OTerm)."@fr,
+        "Per pascoli boschivi si intendono i pascoli alberati di cui all’articolo 2 dell’ordinanza del 30 novembre 1992 sulle foreste (art. 19 cpv. 4 OTerm)."@it ;
     schema:validFrom "2009-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:21 ;
@@ -1202,6 +1255,7 @@ dp:701 a eCH-0265:DirectPaymentCrop ;
         "Vigna"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:701 .
 
 dp:702 a eCH-0265:DirectPaymentCrop ;
@@ -1211,6 +1265,7 @@ dp:702 a eCH-0265:DirectPaymentCrop ;
         "Frutteto (mele)"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:702 .
 
 dp:703 a eCH-0265:DirectPaymentCrop ;
@@ -1220,6 +1275,7 @@ dp:703 a eCH-0265:DirectPaymentCrop ;
         "Frutteto (pere)"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:703 .
 
 dp:704 a eCH-0265:DirectPaymentCrop ;
@@ -1229,6 +1285,7 @@ dp:704 a eCH-0265:DirectPaymentCrop ;
         "Frutteto (frutta a nocciolo)"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:704 .
 
 dp:705 a eCH-0265:DirectPaymentCrop ;
@@ -1238,6 +1295,7 @@ dp:705 a eCH-0265:DirectPaymentCrop ;
         "Bacche pluriennali"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:705 .
 
 dp:706 a eCH-0265:DirectPaymentCrop ;
@@ -1247,6 +1305,7 @@ dp:706 a eCH-0265:DirectPaymentCrop ;
         "Piante aromatiche e medicinali pluriennali"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:706 .
 
 dp:707 a eCH-0265:DirectPaymentCrop ;
@@ -1256,6 +1315,7 @@ dp:707 a eCH-0265:DirectPaymentCrop ;
         "Materie prime rinnovabili pluriennali (Miscanthus sin., ecc.)"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:707 .
 
 dp:708 a eCH-0265:DirectPaymentCrop ;
@@ -1265,6 +1325,7 @@ dp:708 a eCH-0265:DirectPaymentCrop ;
         "Luppolo"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:708 .
 
 dp:709 a eCH-0265:DirectPaymentCrop ;
@@ -1274,6 +1335,7 @@ dp:709 a eCH-0265:DirectPaymentCrop ;
         "Rabarbaro"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:709 .
 
 dp:710 a eCH-0265:DirectPaymentCrop ;
@@ -1283,6 +1345,7 @@ dp:710 a eCH-0265:DirectPaymentCrop ;
         "Asparagi"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:710 .
 
 dp:711 a eCH-0265:DirectPaymentCrop ;
@@ -1292,6 +1355,7 @@ dp:711 a eCH-0265:DirectPaymentCrop ;
         "Funghi (in pieno campo)"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:711 .
 
 dp:712 a eCH-0265:DirectPaymentCrop ;
@@ -1301,6 +1365,7 @@ dp:712 a eCH-0265:DirectPaymentCrop ;
         "Alberelli di Natale"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:712 .
 
 dp:713 a eCH-0265:DirectPaymentCrop ;
@@ -1310,6 +1375,7 @@ dp:713 a eCH-0265:DirectPaymentCrop ;
         "Vivai forestali fuori delle zone forestali"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:713 .
 
 dp:714 a eCH-0265:DirectPaymentCrop ;
@@ -1319,6 +1385,7 @@ dp:714 a eCH-0265:DirectPaymentCrop ;
         "Arbusti, arboscelli e cespugli ornamentali"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:714 .
 
 dp:715 a eCH-0265:DirectPaymentCrop ;
@@ -1329,6 +1396,7 @@ dp:715 a eCH-0265:DirectPaymentCrop ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     schema:validThrough "2022-12-31"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:715 .
 
 dp:716 a eCH-0265:DirectPaymentCrop ;
@@ -1339,6 +1407,7 @@ dp:716 a eCH-0265:DirectPaymentCrop ;
     schema:validFrom "2011-01-01"^^xsd:date ;
     schema:validThrough "2013-12-31"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:716 .
 
 dp:717 a eCH-0265:DirectPaymentCrop ;
@@ -1348,6 +1417,7 @@ dp:717 a eCH-0265:DirectPaymentCrop ;
         "Vigneti con biodiversità naturale"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:717 .
 
 dp:718 a eCH-0265:DirectPaymentCrop ;
@@ -1357,6 +1427,7 @@ dp:718 a eCH-0265:DirectPaymentCrop ;
         "Tartufaie"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:718 .
 
 dp:719 a eCH-0265:DirectPaymentCrop ;
@@ -1366,6 +1437,7 @@ dp:719 a eCH-0265:DirectPaymentCrop ;
         "Coltivazioni di gelsi (foraggiamento dei bachi da seta)"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:719 .
 
 dp:720 a eCH-0265:DirectPaymentCrop ;
@@ -1375,6 +1447,7 @@ dp:720 a eCH-0265:DirectPaymentCrop ;
         "Selve curate (castagni)"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:720 .
 
 dp:721 a eCH-0265:DirectPaymentCrop ;
@@ -1384,6 +1457,7 @@ dp:721 a eCH-0265:DirectPaymentCrop ;
         "Floricoltura di pieno campo pluriennale (non in serra)"@it ;
     schema:validFrom "2015-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:721 .
 
 dp:722 a eCH-0265:DirectPaymentCrop ;
@@ -1393,6 +1467,7 @@ dp:722 a eCH-0265:DirectPaymentCrop ;
         "Vivai viticoli"@it ;
     schema:validFrom "2016-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:722 .
 
 dp:723 a eCH-0265:DirectPaymentCrop ;
@@ -1402,6 +1477,7 @@ dp:723 a eCH-0265:DirectPaymentCrop ;
         "Vivaio di alberi da frutto e bacche"@it ;
     schema:validFrom "2023-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:723 .
 
 dp:724 a eCH-0265:DirectPaymentCrop ;
@@ -1411,6 +1487,7 @@ dp:724 a eCH-0265:DirectPaymentCrop ;
         "Altri vivai (rose, arbusti ornamentali, ecc.)"@it ;
     schema:validFrom "2023-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:724 .
 
 dp:725 a eCH-0265:DirectPaymentCrop ;
@@ -1420,6 +1497,7 @@ dp:725 a eCH-0265:DirectPaymentCrop ;
         "Permacultura (miscelazione su piccola scala di diverse colture con più del 50 % di colture speciali)"@it ;
     schema:validFrom "2020-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:725 .
 
 dp:731 a eCH-0265:DirectPaymentCrop ;
@@ -1429,6 +1507,7 @@ dp:731 a eCH-0265:DirectPaymentCrop ;
         "Altri frutteti (kiwi, sambuco, ecc.)"@it ;
     schema:validFrom "2009-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:731 .
 
 dp:735 a eCH-0265:DirectPaymentCrop ;
@@ -1438,6 +1517,7 @@ dp:735 a eCH-0265:DirectPaymentCrop ;
         "Vigna (superfici per la promozione della biodiversità specifiche di una regione)"@it ;
     schema:validFrom "2016-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:735 .
 
 dp:736 a eCH-0265:DirectPaymentCrop ;
@@ -1445,8 +1525,12 @@ dp:736 a eCH-0265:DirectPaymentCrop ;
     schema:name "Mehrjährige Nutzgehölze"@de,
         "Buissons de production pluriannuels"@fr,
         "Boschetti utili pluriennali"@it ;
+    schema:description "Als mehrjährige Nutzgehölze gelten auf der landwirtschaftlichen Nutzfläche angelegte geschlossene Gehölzstreifen aus Sträuchern und allenfalls einzelnen Bäumen: a. die mindestens ein und höchstens sechs Meter breit sind; b. deren Abstand zum nächsten Gehölzstreifen auf der Längsseite mindestens zehn Meter beträgt; und c. die genutzt werden: 1. zur Gewinnung von Produkten zur menschlichen Ernährung, 2. zur Fütterung oder zum Schutz der Tiere, oder 3. zur Produktion von Grünschnitzeln (Art. 22 Abs. 3 LBV)."@de,
+        "Par buissons de production pluriannuels, on entend des bandes boisées fermées mises en place sur la surface agricole utile et composées de buissons et éventuellement d’arbres isolés: a. qui mesurent au moins un et au plus six mètres de largeur; b. dont la distance par rapport à la bande boisée la plus proche sur le côté longitudinal est d’au moins dix mètres, et c. qui sont utilisées pour: 1. produire des denrées destinées à l’alimentation humaine, 2. nourrir ou protéger les animaux, ou 3. produire du bois raméal fragmenté (art. 22, al. 3, OTerm)."@fr,
+        "Per boschetti utili pluriennali s’intendono le strisce di boschetti compatte, predisposte sulla superficie agricola utile, composte di arbusti ed eventualmente di singoli alberi: a. larghe almeno 1 e al massimo 6 metri; b. la cui distanza dalla striscia di boschetti più vicina sul lato lungo è di almeno 10 metri; c. utilizzate per: 1. ottenere prodotti per l’alimentazione umana, 2. l’alimentazione o la protezione degli animali, o 3. la produzione di cippato di ramaglie fresche (art. 22 cpv. 3 OTerm)."@it ;
     schema:validFrom "2027-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:736 .
 
 dp:797 a eCH-0265:DirectPaymentCrop ;
@@ -1456,6 +1540,7 @@ dp:797 a eCH-0265:DirectPaymentCrop ;
         "Altre superfici con colture perenni, aventi diritto ai contributi"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:797 .
 
 dp:798 a eCH-0265:DirectPaymentCrop ;
@@ -1465,6 +1550,7 @@ dp:798 a eCH-0265:DirectPaymentCrop ;
         "Altre superfici con colture perenni, non aventi diritto ai contributi"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
+    skos:broader dp:467 ;
     eCH-0265:exactMatch cultivationtype:798 .
 
 dp:801 a eCH-0265:DirectPaymentCrop ;
@@ -1797,7 +1883,7 @@ dp:921 a eCH-0265:DirectPaymentCrop ;
         "Alberi da frutto ad alto fusto nei campi"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:921 .
 
 dp:922 a eCH-0265:DirectPaymentCrop ;
@@ -1807,7 +1893,7 @@ dp:922 a eCH-0265:DirectPaymentCrop ;
         "Noci"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:922 .
 
 dp:923 a eCH-0265:DirectPaymentCrop ;
@@ -1817,7 +1903,7 @@ dp:923 a eCH-0265:DirectPaymentCrop ;
         "Castagni"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:923 .
 
 dp:924 a eCH-0265:DirectPaymentCrop ;
@@ -1827,7 +1913,7 @@ dp:924 a eCH-0265:DirectPaymentCrop ;
         "Alberi indigeni isolati adatti al luogo e viali alberati"@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:924 .
 
 dp:925 a eCH-0265:DirectPaymentCrop ;
@@ -1837,7 +1923,7 @@ dp:925 a eCH-0265:DirectPaymentCrop ;
         "Alberi isolati importanti"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:925 .
 
 dp:926 a eCH-0265:DirectPaymentCrop ;
@@ -1847,7 +1933,7 @@ dp:926 a eCH-0265:DirectPaymentCrop ;
         "Altri alberi"@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:926 .
 
 dp:927 a eCH-0265:DirectPaymentCrop ;
@@ -1857,7 +1943,7 @@ dp:927 a eCH-0265:DirectPaymentCrop ;
         "Altri alberi (superfici per la promozione della biodiversità specifiche di una regione)"@it ;
     schema:validFrom "2016-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    skos:broader dp:20 ;
+    skos:broader dp:1320 ;
     eCH-0265:exactMatch cultivationtype:927 .
 
 dp:928 a eCH-0265:DirectPaymentCrop ;
@@ -1885,6 +1971,9 @@ dp:930 a eCH-0265:DirectPaymentCrop ;
     schema:name "Sömmerungsweiden"@de,
         "Pâturages d'estivage"@fr,
         "Pascoli d'estivazione"@it ;
+    schema:description "Als Sömmerungsweiden gelten die Flächen mit ausschliesslicher Weidenutzung, die der Sömmerung von Tieren dienen und die zu einem Sömmerungsbetrieb gehören (Art. 26 LBV)."@de,
+        "Par pâturages d’estivage, on entend les surfaces utilisées exclusivement pour le pacage qui servent à estiver les animaux et qui font partie d’une exploitation d’estivage (art. 26 OTerm)."@fr,
+        "Per pascoli d’estivazione s’intendono le superfici destinate esclusivamente al pascolo, che servono all’estivazione di animali e fanno parte di un’azienda d’estivazione (art. 26 OTerm)."@it ;
     schema:validFrom "1999-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:13 ;
@@ -1905,6 +1994,9 @@ dp:933 a eCH-0265:DirectPaymentCrop ;
     schema:name "Gemeinschaftsweiden"@de,
         "Pâturages communautaires"@fr,
         "Pascoli comunitari"@it ;
+    schema:description "Gemeinschaftsweiden sind Flächen im Eigentum von öffentlich-rechtlichen oder privat-rechtlichen Körperschaften, die traditionell von verschiedenen Tierhaltern oder Tierhalterinnen gemeinsam als Weide genutzt werden und die zu einem Gemeinschaftsweidebetrieb gehören (Art. 25 LBV)."@de,
+        "Par pâturages communautaires, on entend les surfaces appartenant à une collectivité de droit public ou de droit privé, exploitées traditionnellement en commun comme pâturages par des détenteurs de bétail, qui font partie d’une exploitation de pâturages communautaires (art. 25 OTerm)."@fr,
+        "I pascoli comunitari sono superfici appartenenti a collettività di diritto pubblico o privato tradizionalmente sfruttate in comune come pascolo da diversi detentori di animali, che fanno parte di un’azienda con pascoli comunitari (art. 25 OTerm)."@it ;
     schema:validFrom "2014-01-01"^^xsd:date ;
     skos:inScheme dp: ;
     skos:broader dp:13 ;
@@ -1937,7 +2029,7 @@ dp:950 a eCH-0265:DirectPaymentCrop ;
         "Fasce di colture estensive in campicoltura"@it ;
     schema:validFrom "2023-01-01"^^xsd:date ;
     skos:inScheme dp: ;
-    eCH-0265:exactMatch cultivationtype:950 .
+    eCH-0265:exactMatch cultivationtype:555 .
 
 dp:998 a eCH-0265:DirectPaymentCrop ;
     schema:identifier "998" ;
