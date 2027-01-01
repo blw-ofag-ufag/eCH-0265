@@ -243,15 +243,15 @@ cultivationtype:22 a eCH-0265:CultivationType ;
         "Culture maraîchère"@fr,
         "Orticoltura"@it ;
     rdfs:subClassOf cultivationtype:464, cultivationtype:1171 ;
-    owl:unionOf ( cultivationtype:23 cultivationtype:24 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:23 cultivationtype:24 ) ] .
 
 cultivationtype:23 a eCH-0265:CultivationType ;
     schema:name "Gemüsekulturen in geschütztem Anbau"@de,
         "Vegetable crops in protected cultivation"@en,
         "Cultures maraîchères sous abri"@fr,
         "Colture orticole in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:22 cultivationtype:7 ) ;
-    owl:unionOf ( cultivationtype:801 cultivationtype:806 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:22 cultivationtype:7 ) ],
+        [ a owl:Class ; owl:unionOf ( cultivationtype:801 cultivationtype:806 ) ] .
 
 cultivationtype:24 a eCH-0265:CultivationType ;
     schema:name "Freilandgemüse"@de,
@@ -854,8 +854,8 @@ cultivationtype:113 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Zwetschge / Pflaume"@de,
         "prunier (pruneau/prune)"@fr,
         "Prugno/Susino"@it ;
-    owl:unionOf ( cultivationtype:259 cultivationtype:198 ) ;
-    rdfs:subClassOf cultivationtype:50 .
+    rdfs:subClassOf cultivationtype:50 ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:259 cultivationtype:198 ) ] .
 
 cultivationtype:114 a eCH-0265:CultivationType ;
     schema:name "Grünfläche"@de,
@@ -1119,7 +1119,7 @@ cultivationtype:153 a eCH-0265:CultivationType ;
         "Brocoli de plein champ"@fr,
         "Broccoli di pieno campo"@it ;
     schema:alternateName "Broccoli Freiland"@de ;
-    owl:intersectionOf (cultivationtype:154 cultivationtype:24) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:154 cultivationtype:24 ) ] .
 
 cultivationtype:154 a eCH-0265:CultivationType ;
     schema:name "Broccoli"@de,
@@ -1885,7 +1885,7 @@ cultivationtype:276 a eCH-0265:CultivationType ;
         "Concombre de serre"@fr,
         "Cetriolo olandese"@it ;
     skos:editorialNote "Defined as cucumbers in protected cultivation: the term «Gewächshaus» of the plant protection register is read as protected cultivation in general."@en ;
-    owl:intersectionOf ( cultivationtype:32 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:32 cultivationtype:7 ) ] .
 
 cultivationtype:277 a eCH-0265:CultivationType ;
     schema:name "Zwiebeln"@de,
@@ -2055,7 +2055,7 @@ cultivationtype:305 a eCH-0265:CultivationType ;
         "Betteraves à sucre et fourragère"@fr,
         "Barbabietole da foraggio e da zucchero"@it ;
     rdfs:subClassOf cultivationtype:17 ;
-    owl:unionOf ( cultivationtype:522 cultivationtype:523 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:522 cultivationtype:523 ) ] .
 
 cultivationtype:306 a eCH-0265:CultivationType ;
     schema:name "Wurzelpetersilie"@de,
@@ -2628,7 +2628,7 @@ cultivationtype:410 a eCH-0265:CultivationType ;
         "Pommes de terre"@fr,
         "Patate"@it ;
     rdfs:subClassOf cultivationtype:17 ;
-    owl:unionOf ( cultivationtype:88 cultivationtype:411 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:88 cultivationtype:411 ) ] .
 
 cultivationtype:411 a eCH-0265:CultivationType ;
     schema:name "Kartoffeln zur Pflanzgutproduktion"@de,
@@ -2756,7 +2756,7 @@ cultivationtype:466 a eCH-0265:CultivationType ;
         "Céréales"@fr,
         "Cereali"@it ;
     rdfs:subClassOf cultivationtype:1022 ;
-    owl:unionOf ( cultivationtype:14 cultivationtype:16 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:14 cultivationtype:16 ) ] .
 
 cultivationtype:467 a eCH-0265:CultivationType ;
     schema:name "Dauerkulturen"@de,
@@ -2788,7 +2788,7 @@ cultivationtype:469 a eCH-0265:CultivationType ;
     schema:alternateName "Freilandbeeren"@de,
         "Freiland-Beeren"@de ;
     rdfs:subClassOf cultivationtype:471 ;
-    owl:unionOf ( cultivationtype:551 cultivationtype:705 ) ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:551 cultivationtype:705 ) ] ;
     owl:disjointWith cultivationtype:470 .
 
 cultivationtype:470 a eCH-0265:CultivationType ;
@@ -2812,7 +2812,7 @@ cultivationtype:471 a eCH-0265:CultivationType ;
         "Coltivazione di bacche per la produzione di derrate alimentari."@it ;
     skos:editorialNote "Corresponds to the scope of berry growing in the plant protection register, which is decisive for the assessment of residues."@en ;
     rdfs:subClassOf cultivationtype:465 ;
-    owl:unionOf ( cultivationtype:470 cultivationtype:469 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:470 cultivationtype:469 ) ] .
 
 cultivationtype:472 a eCH-0265:CultivationType ;
     schema:name "Aprikose"@de,
@@ -2974,7 +2974,7 @@ cultivationtype:501 a eCH-0265:CultivationType ;
         "Growing of barley that is sown in spring and harvested in summer of the same year."@en,
         "Culture d'orge semée au printemps et récoltée en été de la même année."@fr,
         "Coltivazione di orzo seminato in primavera e raccolto nell'estate dello stesso anno."@it ;
-    owl:intersectionOf ( cultivationtype:498 cultivationtype:1000 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:498 cultivationtype:1000 ) ] .
 
 cultivationtype:502 a eCH-0265:CultivationType ;
     schema:name "Wintergerste"@de,
@@ -2986,7 +2986,7 @@ cultivationtype:502 a eCH-0265:CultivationType ;
         "Growing of barley that is sown in autumn and harvested the following summer after overwintering."@en,
         "Culture d'orge semée en automne et récoltée l'été suivant après l'hivernage."@fr,
         "Coltivazione di orzo seminato in autunno e raccolto l'estate successiva dopo lo svernamento."@it ;
-    owl:intersectionOf ( cultivationtype:19 cultivationtype:498 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:19 cultivationtype:498 ) ] .
 
 cultivationtype:504 a eCH-0265:CultivationType ;
     schema:name "Hafer"@de,
@@ -3052,7 +3052,7 @@ cultivationtype:509 a eCH-0265:CultivationType ;
         "Culture de riz en plein champ."@fr,
         "Coltivazione di riso in pieno campo."@it ;
     rdfs:subClassOf cultivationtype:14 ;
-    owl:unionOf ( cultivationtype:520 cultivationtype:529 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:520 cultivationtype:529 ) ] .
 
 cultivationtype:510 a eCH-0265:CultivationType ;
     schema:name "Hartweizen"@de,
@@ -3368,7 +3368,7 @@ cultivationtype:542 a eCH-0265:CultivationType ;
         "Coltivazione di miglio, senza il sorgo."@it ;
     skos:editorialNote "The union of grain and whole-plant use holds for a harvested crop: either the grain or the whole plant is harvested."@en ;
     rdfs:subClassOf cultivationtype:14 ;
-    owl:unionOf ( cultivationtype:578 cultivationtype:579 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:578 cultivationtype:579 ) ] .
 
 cultivationtype:543 a eCH-0265:CultivationType ;
     schema:name "Siliertes Getreide"@de,
@@ -3456,7 +3456,7 @@ cultivationtype:549 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Sorgho commun"@fr ;
     skos:editorialNote "The union of grain and whole-plant use holds for a harvested crop: either the grain or the whole plant is harvested."@en ;
     rdfs:subClassOf cultivationtype:14 ;
-    owl:unionOf ( cultivationtype:580 cultivationtype:581 ) .
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( cultivationtype:580 cultivationtype:581 ) ] .
 
 cultivationtype:550 a eCH-0265:CultivationType ;
     schema:name "Übrige Ackerfläche"@de,
@@ -5105,7 +5105,7 @@ cultivationtype:1007 a eCH-0265:CultivationType ;
         "Winter wheat"@en,
         "Blé d'automne"@fr,
         "Frumento autunnale"@it ;
-    owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) ] .
 
 cultivationtype:1008 a eCH-0265:CultivationType ;
     schema:name "Wintergerste ohne Nitratprojekt"@de,
@@ -5133,14 +5133,14 @@ cultivationtype:1010 a eCH-0265:CultivationType ;
         "Winter oats"@en,
         "Avoine d'automne"@fr,
         "Avena autunnale"@it ;
-    owl:intersectionOf ( cultivationtype:504 cultivationtype:19 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:504 cultivationtype:19 ) ] .
 
 cultivationtype:1011 a eCH-0265:CultivationType ;
     schema:name "Sommerhafer"@de,
         "Spring oats"@en,
         "Avoine de printemps"@fr,
         "Avena primaverile"@it ;
-    owl:intersectionOf ( cultivationtype:504 cultivationtype:1000 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:504 cultivationtype:1000 ) ] .
 
 cultivationtype:1012 a eCH-0265:CultivationType ;
     schema:name "Winterroggen"@de,
@@ -5363,7 +5363,7 @@ cultivationtype:1036 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Aubergine, Erdkultur (geschützter Anbau)"@de,
         "Aubergines, culture en terre, sous abri"@fr,
         "Melanzana, coltura al suolo (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:474 cultivationtype:7 cultivationtype:362 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:474 cultivationtype:7 cultivationtype:362 ) ] .
 
 cultivationtype:1037 a eCH-0265:CultivationType ;
     schema:name "Bleichspargel"@de,
@@ -5496,7 +5496,7 @@ cultivationtype:1049 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Lauch (geschützter Anbau)"@de,
         "Poireau, culture sous abri"@fr,
         "Porro (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:323 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:323 cultivationtype:7 ) ] .
 
 cultivationtype:1050 a eCH-0265:CultivationType ;
     schema:name "Gesäter Lauch"@de,
@@ -5564,14 +5564,14 @@ cultivationtype:1056 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Bohnen, Verarbeitung-"@de,
         "Haricots pour la transformation"@fr,
         "Fagiolini per la trasformazione"@it ;
-    owl:intersectionOf ( cultivationtype:476 cultivationtype:546 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:476 cultivationtype:546 ) ] .
 
 cultivationtype:1057 a eCH-0265:CultivationType ;
     schema:name "Blattsalate im geschützten Anbau"@de,
         "Leaf lettuces in protected cultivation"@en,
         "Laitues en culture protégée"@fr,
         "Insalate a foglie in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:103 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:103 cultivationtype:7 ) ] .
 
 cultivationtype:1058 a eCH-0265:CultivationType ;
     schema:name "Kopfsalat sowie Eisbergsalat und Lollo im geschützten Anbau"@de,
@@ -5690,7 +5690,7 @@ cultivationtype:1071 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Paprika, Bodenkulturen (geschützter Anbau)"@de,
         "Poivrons, culture en terre, sous abri"@fr,
         "Peperoni, coltura al suolo (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:335 cultivationtype:7 cultivationtype:362 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:335 cultivationtype:7 cultivationtype:362 ) ] .
 
 cultivationtype:1072 a eCH-0265:CultivationType ;
     schema:name "Petersilie je weiterem Schnitt"@de,
@@ -5740,10 +5740,7 @@ cultivationtype:1076 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Erbsen, Verarbeitung-"@de,
         "Petits pois pour transformation"@fr,
         "Piselli, per la trasformazione"@it ;
-    owl:intersectionOf (
-        cultivationtype:191
-        cultivationtype:546
-    ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:191 cultivationtype:546 ) ] .
 
 cultivationtype:1077 a eCH-0265:CultivationType ;
     schema:name "Pfirsichanlage mit hohem Ertrag"@de,
@@ -5796,7 +5793,7 @@ cultivationtype:1081 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Bohnen Stangen- (geschützter Anbau)"@de,
         "Haricots à rame, culture sous abri"@fr,
         "Fagiolo rampicante (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:201 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:201 cultivationtype:7 ) ] .
 
 cultivationtype:1082 a eCH-0265:CultivationType ;
     schema:name "Zwetschgenanlage mit hohem Ertrag"@de,
@@ -5891,10 +5888,7 @@ cultivationtype:1092 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Petersilie (geschützter Anbau)"@de,
         "Persil, culture sous abri"@fr,
         "Prezzemolo (colture protette)"@it ;
-    owl:intersectionOf (
-        cultivationtype:311
-        cultivationtype:7
-    ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:311 cultivationtype:7 ) ] .
 
 cultivationtype:1093 a eCH-0265:CultivationType ;
     schema:name "Kürbis"@de,
@@ -5911,7 +5905,7 @@ cultivationtype:1094 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Portulak (geschützter Anbau)"@de,
         "Portulac, 1 coupe, culture sous abri"@fr,
         "Portulaca, (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:75 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:75 cultivationtype:7 ) ] .
 
 
 cultivationtype:1095 a eCH-0265:CultivationType ;
@@ -6226,7 +6220,7 @@ cultivationtype:1123 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Spinat (geschützter Anbau)"@de,
         "Épinards, culture sous abri"@fr,
         "Spinacio (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:250 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:250 cultivationtype:7 ) ] .
 
 cultivationtype:1124 a eCH-0265:CultivationType ;
     schema:name "Frühjahrsschnitt vor Wiesenumbruch"@de,
@@ -6357,7 +6351,7 @@ cultivationtype:1135 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Krautstiel (geschützter Anbau)"@de,
         "Bettes à côte, culture sous abri"@fr,
         "Coste (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:76 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:76 cultivationtype:7 ) ] .
 
 cultivationtype:1136 a eCH-0265:CultivationType ;
     schema:name "Virginie-Tabak"@de,
@@ -6414,7 +6408,7 @@ cultivationtype:1141 a eCH-0265:CultivationType ;
         "Soil-grown tomatoes in protected cultivation"@en,
         "Tomates en terre en culture protégée"@fr,
         "Pomodori al suolo in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:85 cultivationtype:7 cultivationtype:362 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:85 cultivationtype:7 cultivationtype:362 ) ] .
 
 cultivationtype:1142 a eCH-0265:CultivationType ;
     schema:name "Tomaten als Bodenkultur mit hohem Ertrag im geschützten Anbau"@de,
@@ -6667,7 +6661,7 @@ cultivationtype:1166 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Zucchetti (geschützter Anbau)"@de,
         "Courgette, sous abri"@fr,
         "Zucchina (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:225 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:225 cultivationtype:7 ) ] .
 
 cultivationtype:1167 a eCH-0265:CultivationType ;
     schema:name "Patisson und Kürbis"@de,
@@ -7207,7 +7201,7 @@ cultivationtype:1236 a eCH-0265:CultivationType ;
         "Soil-grown cucumbers in protected cultivation"@en,
         "Concombres en terre en culture protégée"@fr,
         "Cetrioli al suolo in coltura protetta"@it ;
-    owl:intersectionOf ( cultivationtype:32 cultivationtype:7 cultivationtype:362 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:32 cultivationtype:7 cultivationtype:362 ) ] .
 
 
 cultivationtype:1240 a eCH-0265:CultivationType ;
@@ -7230,7 +7224,7 @@ cultivationtype:1242 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Schnittlauch Kultur (geschützter Anbau)"@de,
         "Ciboulette, culture sous abri"@fr,
         "Erba cipollina coltura (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:7 cultivationtype:219 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:7 cultivationtype:219 ) ] .
 
 cultivationtype:1243 a eCH-0265:CultivationType ;
     schema:name "Kresse im geschützten Anbau"@de,
@@ -7240,7 +7234,7 @@ cultivationtype:1243 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Kresse (geschützter Anbau)"@de,
         "Cresson, culture sous abri"@fr,
         "Crescione (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:152 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:152 cultivationtype:7 ) ] .
 
 cultivationtype:1244 a eCH-0265:CultivationType ;
     schema:name "Nüsslisalat im geschützten Anbau"@de,
@@ -7251,7 +7245,7 @@ cultivationtype:1244 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Nüsslisalat, Feldsalat (geschützter Anbau)"@de,
         "Mâche, salade culture sous abri"@fr,
         "Formentino (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:260 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:260 cultivationtype:7 ) ] .
 
 cultivationtype:1245 a eCH-0265:CultivationType ;
     schema:name "Schnittsalat im geschützten Anbau"@de,
@@ -7261,7 +7255,7 @@ cultivationtype:1245 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Schnittsalat (geschützter Anbau)"@de,
         "Salade à tondre, culture sous abri"@fr,
         "Insalata da taglio (colture protette)"@it ;
-    owl:intersectionOf ( cultivationtype:328 cultivationtype:7 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:328 cultivationtype:7 ) ] .
 
 cultivationtype:1246 a eCH-0265:CultivationType ;
     schema:name "Gurken als Bodenkultur mit 30 Stück pro m² im geschützten Anbau"@de,
@@ -7565,7 +7559,7 @@ cultivationtype:1289 a eCH-0265:CultivationType ;
     skos:hiddenLabel "Zwischenfutter (herbstgesäte KW), ha"@de,
         "Dérobée mél. Fourrages et semis d'août de PT, ha"@fr,
         "Colture intercalari (seminate in autunno su p. temp.), ha"@it ;
-    owl:intersectionOf ( cultivationtype:1146 cultivationtype:1291 ) .
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( cultivationtype:1146 cultivationtype:1291 ) ] .
 
 cultivationtype:1290 a eCH-0265:CultivationType ;
     schema:name "Zwischenfutter ohne Kunstwiese"@de,

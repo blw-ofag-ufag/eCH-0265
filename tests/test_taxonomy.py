@@ -3,7 +3,9 @@ The reference taxonomy of cultivation types
 (src/rdf/ontology/cultivationtypes.owl.ttl) is an OWL class hierarchy. The
 build does not run an OWL reasoner; the rules of
 src/sparql/inference/owl_class_expressions.rq derive what follows from the
-intersections, unions and disjointness statements of the taxonomy.
+intersections, unions and disjointness statements of the taxonomy. A
+definition is an anonymous class linked with owl:equivalentClass; a class can
+also be a sub-class of an anonymous union ("is one of these").
 
 The first tests show, on a small example, what the rules are expected to
 derive. The last test checks the built graph: no cultivation type may be a
@@ -35,11 +37,12 @@ ex:Protected rdfs:subClassOf ex:Crop .
 ex:Field rdfs:subClassOf ex:Crop .
 
 # An intersection, and a class that is a sub-class of both operands
-ex:ProtectedVegetable owl:intersectionOf ( ex:Vegetable ex:Protected ) .
+ex:ProtectedVegetable owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( ex:Vegetable ex:Protected ) ] .
 ex:GreenhouseTomato rdfs:subClassOf ex:Vegetable , ex:Protected .
 
-# A union whose operands share a super-class, and a sub-class of an anonymous union
-ex:Berry owl:unionOf ( ex:Strawberry ex:Raspberry ) .
+# A complete union whose operands share a super-class, and a sub-class of an
+# anonymous union with the same operands
+ex:Berry owl:equivalentClass [ a owl:Class ; owl:unionOf ( ex:Strawberry ex:Raspberry ) ] .
 ex:Strawberry rdfs:subClassOf ex:Fruit .
 ex:Raspberry rdfs:subClassOf ex:Fruit .
 ex:Fruit rdfs:subClassOf ex:Crop .
@@ -47,7 +50,7 @@ ex:WoodlandStrawberry rdfs:subClassOf [ a owl:Class ; owl:unionOf ( ex:Strawberr
 
 # A union with disjoint operands: asparagus is a vegetable crop, but neither
 # protected (owl:disjointWith on a super-class) nor a pulse (owl:AllDisjointClasses)
-ex:VegetableCrop owl:unionOf ( ex:ProtectedCrop ex:FieldCrop ex:Pulse ) .
+ex:VegetableCrop owl:equivalentClass [ a owl:Class ; owl:unionOf ( ex:ProtectedCrop ex:FieldCrop ex:Pulse ) ] .
 ex:ProtectedCrop rdfs:subClassOf ex:Protected .
 ex:Pulse rdfs:subClassOf ex:Arable .
 ex:Perennial owl:disjointWith ex:Protected .
@@ -58,6 +61,16 @@ ex:GreenAsparagus rdfs:subClassOf ex:Asparagus .
 # Two operands are left for rhubarb: nothing follows
 ex:Rhubarb rdfs:subClassOf ex:VegetableCrop .
 ex:Rhubarb owl:disjointWith ex:Pulse .
+
+# An incomplete union: a garden strawberry is a protected crop or a field crop,
+# but these two are wider than garden strawberries. The alpine strawberry is
+# perennial, so it cannot be a protected crop.
+ex:GardenStrawberry rdfs:subClassOf [ a owl:Class ; owl:unionOf ( ex:ProtectedCrop ex:FieldCrop ) ] .
+ex:AlpineStrawberry rdfs:subClassOf ex:GardenStrawberry , ex:Perennial .
+
+# The short form of OWL 1, without owl:equivalentClass, is not read
+ex:FieldVegetable owl:intersectionOf ( ex:Vegetable ex:Field ) .
+ex:FieldCarrot rdfs:subClassOf ex:Vegetable , ex:Field .
 """
 
 
@@ -90,6 +103,7 @@ def sub_class(sub, super_):
     ("WoodlandStrawberry", "Berry", "a sub-class of a union is a sub-class of a named union with the same operands"),
     ("Asparagus", "FieldCrop", "the only operand of the union that the class is not disjoint with"),
     ("GreenAsparagus", "FieldCrop", "disjointness is inherited by sub-classes"),
+    ("AlpineStrawberry", "FieldCrop", "the exclusion reaches the sub-classes of a class below an incomplete union"),
 ])
 def test_rules_derive(graphs, sub, super_, reason):
     assert sub_class(sub, super_) in graphs[0], f"not inferred ({reason})"
@@ -100,6 +114,9 @@ def test_rules_derive(graphs, sub, super_, reason):
     ("Carrot", "ProtectedVegetable", "a sub-class of one operand only is not a sub-class of the intersection"),
     ("Rhubarb", "FieldCrop", "two operands of the union are left"),
     ("Rhubarb", "ProtectedCrop", "two operands of the union are left"),
+    ("GardenStrawberry", "FieldCrop", "two operands of the incomplete union are left"),
+    ("FieldCrop", "GardenStrawberry", "the operands of an incomplete union are not sub-classes of the class"),
+    ("FieldCarrot", "FieldVegetable", "the short form without owl:equivalentClass is not read"),
 ])
 def test_rules_do_not_derive(graphs, sub, super_, reason):
     assert sub_class(sub, super_) not in graphs[0], f"wrongly inferred ({reason})"

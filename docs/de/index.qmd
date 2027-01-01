@@ -709,7 +709,7 @@ Sie führt für jede Klasse die zulässigen Eigenschaften mit Pfad, Typ und Kard
 #show figure.where(kind: "quarto-float-fig"): set figure(placement: none)
 ```
 
-```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben. Nicht dargestellt ist die Zuordnung der Kulturen zu ihrem Konzeptschema (`skos:inScheme`). Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie; eine Nutzung ist eine Instanz eines Nutzungstyps auf einer oder mehreren Flächen." width="100%"}
+```{.plantuml #fig-uml fig-cap="UML-Klassendiagramm des Datenmodells von eCH-0265. Attribute sind mit Datentyp und Kardinalität angegeben. Nicht dargestellt sind die Zuordnung der Kulturen zu ihrem Konzeptschema (`skos:inScheme`) und die OWL-Aussagen der Referenztaxonomie (`owl:equivalentClass`, `owl:disjointWith`); zwischen den Nutzungstypen ist nur `rdfs:subClassOf` gezeigt. Alle Kulturen verweisen über `eCH-0265:exactMatch` auf höchstens einen Nutzungstyp der Referenztaxonomie; eine Nutzung ist eine Instanz eines Nutzungstyps auf einer oder mehreren Flächen." width="100%"}
 ' Manuell aus src/rdf/shapes/model.shacl.ttl abgeleitet.
 ' Bei Änderungen an den SHACL-Shapes ist dieses Diagramm nachzuführen.
 !pragma layout smetana
@@ -772,7 +772,7 @@ DZK --> CT : eCH-0265:\nexactMatch [0..1]
 DZC --> CT : eCH-0265:\nexactMatch [0..1]
 PSK ---> CT : eCH-0265:\nexactMatch [0..1]
 PSK --> PSK : skos:broader\n[0..2]
-CT --> CT : rdfs:subClassOf,\nowl:disjointWith\n[0..*]
+CT --> CT : rdfs:subClassOf\n[0..*]
 NBK -up-> CT : eCH-0265:\nexactMatch [0..1]
 NBK --> NBC : eCH-0265:\ncultivationCategory [1..1]
 NBK --> NBS : eCH-0265:\ncultivationSubCategory [1..1]

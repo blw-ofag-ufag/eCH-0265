@@ -3,10 +3,19 @@
 # triple is derived.
 #
 # Some cultivation types (src/rdf/ontology/cultivationtypes.owl.ttl) are
-# defined by other classes, as an intersection (⊓) or a union (⊔):
+# defined by other classes, as an intersection (⊓) or a union (⊔). The
+# definition is an anonymous class, linked with owl:equivalentClass:
 #
-#     cultivationtype:1007 owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) .
-#     cultivationtype:4    owl:unionOf        ( cultivationtype:701 cultivationtype:735 ) .
+#     cultivationtype:1007 owl:equivalentClass [ a owl:Class ;
+#         owl:intersectionOf ( cultivationtype:492 cultivationtype:19 ) ] .
+#     cultivationtype:509  owl:equivalentClass [ a owl:Class ;
+#         owl:unionOf ( cultivationtype:520 cultivationtype:529 ) ] .
+#
+# A type may also be a sub-class of an anonymous union, without being
+# defined by it ("is one of these"):
+#
+#     cultivationtype:223  rdfs:subClassOf [ a owl:Class ;
+#         owl:unionOf ( cultivationtype:470 cultivationtype:551 ) ] .
 #
 # The six rules derive the sub-class relations (⊑) that follow from these
 # definitions and from the disjointness statements. The mappings between the
@@ -42,7 +51,7 @@ WHERE  {
 #     X = A ⊓ B   →   X ⊑ A, X ⊑ B
 INSERT { ?class rdfs:subClassOf ?operand }
 WHERE  {
-  ?class owl:intersectionOf/rdf:rest*/rdf:first ?operand .
+  ?class owl:equivalentClass/owl:intersectionOf/rdf:rest*/rdf:first ?operand .
   FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
 } ;
 
@@ -51,7 +60,7 @@ WHERE  {
 #     X = A ⊔ B   →   A ⊑ X, B ⊑ X
 INSERT { ?operand rdfs:subClassOf ?class }
 WHERE  {
-  ?class owl:unionOf/rdf:rest*/rdf:first ?operand .
+  ?class owl:equivalentClass/owl:unionOf/rdf:rest*/rdf:first ?operand .
   FILTER(isIRI(?class) && isIRI(?operand) && ?class != ?operand)
 } ;
 
@@ -62,7 +71,7 @@ WHERE  {
 # "No operand that ?sub is not a sub-class of" is the double FILTER NOT EXISTS.
 INSERT { ?sub rdfs:subClassOf ?class }
 WHERE  {
-  ?class owl:intersectionOf ?operands .
+  ?class owl:equivalentClass/owl:intersectionOf ?operands .
   ?operands rdf:first ?first .
   ?sub rdfs:subClassOf? ?first .
   FILTER(isIRI(?class) && isIRI(?sub) && ?sub != ?class)
@@ -76,10 +85,13 @@ WHERE  {
 #
 #     X ⊑ A ⊔ B, A ⊑ C, B ⊑ C   →   X ⊑ C
 #
-# X is the union itself or one of its sub-classes; the union may be anonymous.
+# X is defined as the union (owl:equivalentClass) or is a sub-class of an
+# anonymous union (rdfs:subClassOf). For the sub-classes of X the result
+# follows from rule 1.
 INSERT { ?class rdfs:subClassOf ?super }
 WHERE  {
-  ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands .
+  ?union owl:unionOf ?operands .
+  ?class owl:equivalentClass|rdfs:subClassOf ?union .
   ?operands rdf:first ?first .
   ?first rdfs:subClassOf ?super .
   FILTER(isIRI(?class) && isIRI(?super) && ?super != ?class)
@@ -100,9 +112,9 @@ WHERE  {
 #
 # The query, from the outside in:
 #   - take each class X below a union and each operand of it as a candidate.
-#     The union may be anonymous, as the parent of a named class; the second
-#     branch reaches it for the sub-classes of that named class, which rule 1
-#     does not place below an anonymous class;
+#     The union is always an anonymous class. Its holder is the named class
+#     that is defined by it (owl:equivalentClass) or that is a sub-class of
+#     it (rdfs:subClassOf); X is the holder or one of its sub-classes;
 #   - MINUS: drop the candidates that X is disjoint with. Disjointness is
 #     inherited: it is enough that a super-class of X and a super-class of
 #     the candidate are stated as disjoint;
@@ -116,20 +128,14 @@ WHERE  {
   {
     SELECT ?class ?operands (SAMPLE(?open) AS ?operand)
     WHERE {
-      { ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands }
-      UNION
-      { ?anonymous owl:unionOf ?operands .
-        FILTER(isBlank(?anonymous))
-        ?named rdfs:subClassOf ?anonymous .
-        ?class rdfs:subClassOf ?named }
+      ?union owl:unionOf ?operands .
+      ?holder owl:equivalentClass|rdfs:subClassOf ?union .
+      ?class rdfs:subClassOf? ?holder .
       ?operands rdf:rest*/rdf:first ?open .
       MINUS {
-        { ?class owl:unionOf|(rdfs:subClassOf/owl:unionOf) ?operands }
-        UNION
-        { ?anonymous owl:unionOf ?operands .
-          FILTER(isBlank(?anonymous))
-          ?named rdfs:subClassOf ?anonymous .
-          ?class rdfs:subClassOf ?named }
+        ?union owl:unionOf ?operands .
+        ?holder owl:equivalentClass|rdfs:subClassOf ?union .
+        ?class rdfs:subClassOf? ?holder .
         ?operands rdf:rest*/rdf:first ?open .
         ?class rdfs:subClassOf? ?a .
         ?open rdfs:subClassOf? ?b .
